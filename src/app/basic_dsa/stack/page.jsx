@@ -96,7 +96,7 @@ const StackVisualizer = () => {
     const applications = [
         { title: 'Expression Evaluation', description: 'Evaluating arithmetic expressions using stacks.', icon: <FiTarget size={20} className="text-pink-400" /> },
         { title: 'Function Call Management', description: 'Managing function calls and local variables in programming languages.', icon: <BsGraphUp size={20} className="text-blue-400" /> },
-        { title: 'Undo/Redo Mechanism', description: 'Implementing undo/redo functionality in applications.', icon: <FiLayers size={20} className="text-purple-400" /> },
+        { title: 'Undo/Redo Mechanism', description: 'Implementing undo/redo functionality in applications.', icon: <FiLayers size={20} className="text-primary-soft" /> },
         { title: 'Backtracking Algorithms', description: 'Supporting backtracking in algorithms like maze solving.', icon: <FiCpu size={20} className="text-green-400" /> },
     ];
 
@@ -229,7 +229,7 @@ const StackVisualizer = () => {
                         whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.3)" }}
                         whileTap={{ scale: 0.95 }}
                         onClick={clearStack}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-gray-700 to-gray-600 rounded-xl text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all duration-300"
+                        className="flex items-center justify-center gap-2 px-4 h-[44px] bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-sm text-sm font-semibold transition-all duration-200 align-self-center"
                     >
                         <FaRedo /> Clear
                     </motion.button>
@@ -274,7 +274,7 @@ const StackVisualizer = () => {
                             <motion.p
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                className="text-gray-400 text-xl font-medium"
+                                className="text-ink-mute dark:text-ink-mute-2 text-xl font-medium"
                             >
                                 Stack is empty. Push elements to visualize!
                             </motion.p>
@@ -291,7 +291,7 @@ const StackVisualizer = () => {
                 className="mt-12 w-full max-w-3xl bg-gray-800/80 p-8 rounded-3xl border border-cyan-500/30 shadow-2xl backdrop-blur-lg"
             >
                 <h2 className="text-3xl font-semibold mb-4 text-cyan-300 drop-shadow-md">Operation Log</h2>
-                <p className="text-gray-200 text-lg font-medium">{operation || 'No operations yet.'}</p>
+                <p className="text-ink dark:text-white text-lg font-medium">{operation || 'No operations yet.'}</p>
             </motion.div>
 
             {/* Explanation Section */}
@@ -311,7 +311,7 @@ const StackVisualizer = () => {
                     <motion.div
                         whileHover={{ scale: 1.1, rotate: 5 }}
                         transition={{ type: "spring", stiffness: 500 }}
-                        className="mb-4 p-4 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 shadow-lg shadow-purple-600/30"
+                        className="mb-4 p-4 rounded-full bg-primary shadow-sm"
                     >
                         <FiInfo className="text-white text-3xl" />
                     </motion.div>
@@ -329,7 +329,7 @@ const StackVisualizer = () => {
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
-                        <p className="text-gray-200 text-lg md:text-xl leading-relaxed text-center max-w-3xl mx-auto font-light">
+                        <p className="text-ink dark:text-white text-lg md:text-xl leading-relaxed text-center max-w-3xl mx-auto font-light">
                             A stack is a fundamental data structure based on the principle of Last-In-First-Out (LIFO). Elements are added (pushed) and removed (popped) from the top.
                         </p>
 
@@ -339,7 +339,7 @@ const StackVisualizer = () => {
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: 10 }}
-                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-indigo-900/90 text-purple-200 rounded-lg shadow-lg text-sm max-w-xs text-center"
+                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-white dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-lg shadow-lg text-sm max-w-xs text-center"
                                 >
                                     <FaRegLightbulb className="inline-block mr-2 text-yellow-300" size={16} />
                                     Stacks are simple and efficient for managing data in a LIFO order
@@ -358,7 +358,7 @@ const StackVisualizer = () => {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-700/30' : 'text-gray-300 hover:bg-gray-700/50'}`}
+                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-primary text-on-primary shadow-sm' : 'text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                             >
                                 <span>{tab.icon}</span>
                                 <span>{tab.label}</span>
@@ -399,19 +399,19 @@ const StackVisualizer = () => {
                                             { icon: <FiClock size={20} />, label: 'Time Complexity (Push)', value: 'O(1)', color: 'text-blue-400' },
                                             { icon: <FiClock size={20} />, label: 'Time Complexity (Pop)', value: 'O(1)', color: 'text-blue-400' },
                                             { icon: <FiLayers size={20} />, label: 'Space Complexity', value: 'O(n)', color: 'text-cyan-400' },
-                                            { icon: <FiCpu size={20} />, label: 'LIFO', value: 'Yes', color: 'text-indigo-400' },
+                                            { icon: <FiCpu size={20} />, label: 'LIFO', value: 'Yes', color: 'text-primary-soft' },
                                             { icon: <FiTarget size={20} />, label: 'Implementation', value: 'Arrays or Linked Lists', color: 'text-green-400' },
                                         ].map((item, idx) => (
                                             <motion.li
                                                 key={idx}
                                                 variants={itemVariants}
-                                                className="flex items-center gap-4 p-3 rounded-xl bg-gray-800/50 hover:bg-gray-700/50 transition duration-300"
+                                                className="flex items-center gap-4 p-3 rounded-sm bg-white dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft hover:bg-canvas-soft dark:hover:bg-canvas-night transition duration-300"
                                             >
                                                 <div className="p-2 rounded-lg bg-gray-700/70 text-blue-400">
                                                     {item.icon}
                                                 </div>
                                                 <div>
-                                                    <span className="block text-sm text-gray-400">{item.label}</span>
+                                                    <span className="block text-sm text-ink-mute dark:text-ink-mute-2">{item.label}</span>
                                                     <span className={`text-lg font-semibold ${item.color}`}>{item.value}</span>
                                                 </div>
                                             </motion.li>
@@ -437,15 +437,15 @@ const StackVisualizer = () => {
                                         ].map((item, idx) => (
                                             <motion.li key={idx} variants={itemVariants} className="flex items-start gap-3">
                                                 <div className="mt-1 min-w-[8px] h-2 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full"></div>
-                                                <p className="text-gray-200">{item}</p>
+                                                <p className="text-ink dark:text-white">{item}</p>
                                             </motion.li>
                                         ))}
                                     </ul>
                                     <motion.div
                                         variants={itemVariants}
-                                        className="mt-6 p-4 rounded-xl bg-indigo-900/30 border border-indigo-500/30"
+                                        className="mt-6 p-4 rounded-sm bg-primary/10 border border-primary-soft/30 text-ink dark:text-white"
                                     >
-                                        <p className="text-indigo-300 font-medium flex items-center">
+                                        <p className="text-primary-soft font-medium flex items-center">
                                             <FaRegLightbulb className="mr-2 text-yellow-300" size={16} />
                                             Stacks are essential for managing execution flow in programs and simplifying data handling.
                                         </p>
@@ -457,12 +457,12 @@ const StackVisualizer = () => {
                         {/* Pseudocode Tab */}
                         {activeTab === 'code' && (
                             <div className="space-y-4">
-                                <motion.div variants={itemVariants} className="bg-gray-800/70 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-indigo-500/30">
-                                    <h3 className="text-2xl font-semibold mb-4 text-indigo-300 flex items-center">
-                                        <FiCode className="mr-3 text-indigo-400" size={20} />
+                                <motion.div variants={itemVariants} className="bg-canvas-soft dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft rounded-lg p-6 transition-colors duration-200">
+                                    <h3 className="text-2xl font-semibold mb-4 text-primary-soft flex items-center">
+                                        <FiCode className="mr-3 text-primary-soft" size={20} />
                                         Pseudocode
                                     </h3>
-                                    <pre className="font-mono text-sm md:text-base text-gray-200 whitespace-pre-wrap bg-gray-700/30 p-4 rounded-lg overflow-x-auto">
+                                    <pre className="font-mono text-sm md:text-base text-ink dark:text-white whitespace-pre-wrap bg-gray-700/30 p-4 rounded-lg overflow-x-auto">
                                         {pseudocode}
                                     </pre>
                                 </motion.div>
@@ -478,7 +478,7 @@ const StackVisualizer = () => {
                                     <motion.button
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition-colors"
+                                        className="flex items-center gap-2 px-5 py-3 rounded-sm bg-primary hover:bg-primary-deep text-on-primary font-semibold text-xs py-2 px-3 transition-colors duration-150 shadow-sm transition-colors"
                                         onClick={handleShare}
                                     >
                                         <FiShare2 size={16} /> Share
@@ -502,7 +502,7 @@ const StackVisualizer = () => {
                                                 {app.icon}
                                                 <h4 className="text-lg font-semibold text-white ml-2">{app.title}</h4>
                                             </div>
-                                            <p className="text-gray-200">{app.description}</p>
+                                            <p className="text-ink dark:text-white">{app.description}</p>
                                         </motion.div>
                                     ))}
                                 </div>
@@ -512,7 +512,7 @@ const StackVisualizer = () => {
                         {/* Learn More Tab */}
                         {activeTab === 'learn' && (
                             <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
-                                <h3 className="text-2xl font-semibold mb-4 text-indigo-300">Learning Resources</h3>
+                                <h3 className="text-2xl font-semibold mb-4 text-primary-soft">Learning Resources</h3>
                                 <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-4">
                                     {resources.map((resource, idx) => (
                                         <motion.div
@@ -526,7 +526,7 @@ const StackVisualizer = () => {
                                                     <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-white hover:text-blue-300 transition-colors">
                                                         {resource.title}
                                                     </a>
-                                                    <p className="text-gray-300">{resource.description}</p>
+                                                    <p className="text-ink-mute dark:text-ink-mute-2">{resource.description}</p>
                                                 </div>
                                             </div>
                                         </motion.div>
@@ -563,7 +563,7 @@ const StackVisualizer = () => {
                                 className="w-full p-4 bg-gray-700/70 rounded-xl border border-teal-500/50 text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all duration-300 shadow-inner text-lg"
                                 rows="5"
                             />
-                            <p className="text-gray-400 text-sm mt-2">Note: Last value will be at the bottom</p>
+                            <p className="text-ink-mute dark:text-ink-mute-2 text-sm mt-2">Note: Last value will be at the bottom</p>
                             {inputError && <p className="text-red-400 text-sm mt-3">{inputError}</p>}
                             <div className="flex justify-end gap-4 mt-6">
                                 <motion.button

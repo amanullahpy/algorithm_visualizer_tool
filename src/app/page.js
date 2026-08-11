@@ -1,417 +1,341 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { FaSort, FaSearch, FaCodeBranch, FaGithub, FaLinkedin, FaTwitter, FaTable } from 'react-icons/fa';
-import { MdOutlineKeyboardArrowRight, MdSpeed, MdEmojiObjects, MdTimeline } from 'react-icons/md';
-import { RiLightbulbFlashLine, RiRocketLine } from 'react-icons/ri';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { FaSort, FaSearch, FaTable, FaGithub, FaPlay, FaSync } from 'react-icons/fa';
+import { MdOutlineKeyboardArrowRight, MdCode, MdSpeed, MdAutoGraph } from 'react-icons/md';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 
 const HomePage = () => {
-    const [activeAlgorithm, setActiveAlgorithm] = useState(0);
-    const [isVisible, setIsVisible] = useState(false);
+    const [mockActiveIndex, setMockActiveIndex] = useState(2);
+    const [mockArray, setMockArray] = useState([35, 60, 20, 85, 45, 95, 15, 70]);
+    const [mockStatus, setMockStatus] = useState("Comparing indices 2 and 3");
 
-    const { scrollYProgress } = useScroll();
-    const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
-    const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.9]);
-
-    const algorithms = [
-        "Bubble Sort",
-        "Quick Sort",
-        "Merge Sort",
-        "Binary Search",
-        "Depth-First Search",
-        "Breadth-First Search",
-    ];
-
+    // Simple animation loop for the product mockup to make it look active
     useEffect(() => {
-        const timer = setTimeout(() => setIsVisible(true), 500);
         const interval = setInterval(() => {
-            setActiveAlgorithm((prev) => (prev + 1) % algorithms.length);
-        }, 2500);
-
-        return () => {
-            clearTimeout(timer);
-            clearInterval(interval);
-        };
-    }, []);
-
-    const cardVariants = {
-        hidden: { opacity: 0, y: 50 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-        hover: { scale: 1.05, boxShadow: '0 25px 50px rgba(0, 0, 0, 0.4)', transition: { duration: 0.3 } },
-        tap: { scale: 0.95 },
-    };
-
-    const textVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-    };
-
-    const staggeredVariants = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
-    };
-
-    const featureVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-    };
+            setMockActiveIndex((prev) => (prev + 1) % 7);
+            setMockArray((prev) => {
+                const next = [...prev];
+                // Swap occasionally
+                if (Math.random() > 0.6) {
+                    const idx1 = Math.floor(Math.random() * 8);
+                    const idx2 = Math.floor(Math.random() * 8);
+                    [next[idx1], next[idx2]] = [next[idx2], next[idx1]];
+                    setMockStatus(`Swapping values at index ${idx1} and ${idx2}`);
+                } else {
+                    setMockStatus(`Comparing indices ${mockActiveIndex} and ${mockActiveIndex + 1}`);
+                }
+                return next;
+            });
+        }, 1800);
+        return () => clearInterval(interval);
+    }, [mockActiveIndex]);
 
     return (
         <>
             <Navbar />
-            <div className="min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900 to-black text-white flex flex-col items-center justify-start px-4 py-16 font-sans overflow-hidden">
-                {/* Hero Section with Enhanced Particle Background */}
-                <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-900/40 via-transparent to-transparent"></div>
-                    {Array.from({ length: 30 }).map((_, i) => (
-                        <motion.div
-                            key={i}
-                            className="absolute rounded-full bg-gradient-to-br from-indigo-500/30 to-purple-500/30"
-                            style={{
-                                width: Math.random() * 12 + 6,
-                                height: Math.random() * 12 + 6,
-                                left: `${Math.random() * 100}%`,
-                                top: `${Math.random() * 100}%`,
-                            }}
-                            animate={{
-                                y: [0, Math.random() * -120 - 60],
-                                x: [0, Math.random() * 50 - 25],
-                                opacity: [0, 0.5, 0],
-                            }}
-                            transition={{
-                                duration: Math.random() * 12 + 8,
-                                repeat: Infinity,
-                                repeatType: 'loop',
-                                ease: 'easeInOut',
-                            }}
-                        />
-                    ))}
-                </div>
-
-                <motion.section
-                    initial="hidden"
-                    animate="visible"
-                    variants={textVariants}
-                    style={{ opacity, scale }}
-                    className="text-center max-w-5xl mb-20 pt-24 relative z-10"
-                >
-                    <motion.h1
-                        className="text-5xl md:text-7xl font-extrabold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                    >
-                        Discover Algorithm Visualizations
-                    </motion.h1>
-
-                    <motion.div
-                        className="relative h-12 overflow-hidden mt-4"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.8 }}
-                    >
-                        <motion.div
-                            className="absolute w-full h-full flex flex-col items-center justify-center"
-                            animate={{ y: `-${activeAlgorithm * 100}%` }}
-                            transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-                        >
-                            {algorithms.map((algo, index) => (
-                                <div key={index} className="h-12 flex items-center justify-center">
-                                    <span className="text-2xl md:text-3xl font-mono text-indigo-300 drop-shadow-md">
-                                        {algo}
-                                    </span>
-                                </div>
-                            ))}
-                        </motion.div>
-                    </motion.div>
-
-                    <motion.p
-                        className="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed max-w-3xl mx-auto"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 1 }}
-                    >
-                        Embark on a journey through the realm of algorithms with stunning interactive visualizations. Master the art of computation with real-time animations and intuitive controls.
-                    </motion.p>
-
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                        <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-                            <Link
-                                href="#categories"
-                                className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-full text-lg font-semibold transition-all duration-300 shadow-xl shadow-indigo-900/40"
-                            >
-                                Start Exploring <MdOutlineKeyboardArrowRight className="ml-2 text-2xl" />
-                            </Link>
-                        </motion.div>
-
-                        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                            <Link
-                                href="#features"
-                                className="inline-flex items-center px-8 py-4 bg-transparent border-2 border-purple-500 hover:border-purple-400 rounded-full text-lg font-semibold transition-all duration-300 hover:bg-purple-500/10"
-                            >
-                                Learn More <RiLightbulbFlashLine className="ml-2 text-xl" />
-                            </Link>
-                        </motion.div>
+            <div className="min-h-screen bg-canvas dark:bg-canvas-night text-ink dark:text-white flex flex-col font-sans overflow-x-hidden pt-16 transition-colors duration-200">
+                
+                {/* Hero Section */}
+                <section className="relative w-full max-w-7xl mx-auto px-6 pt-24 pb-16 text-center z-10">
+                    {/* Emerald highlight tag */}
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary text-on-primary rounded-full text-xs font-semibold uppercase tracking-wider mb-6">
+                        <span className="w-1.5 h-1.5 rounded-full bg-on-primary animate-pulse" />
+                        Interactive Engine
                     </div>
-                </motion.section>
 
-                {/* Features Section */}
-                <section id="features" className="w-full max-w-6xl mb-24 px-4 relative z-10">
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="text-3xl md:text-5xl font-bold text-center text-indigo-300 mb-16 drop-shadow-lg"
-                    >
-                        Why Choose AlgoViz?
-                    </motion.h2>
+                    <h1 className="text-5xl md:text-7xl font-medium tracking-tight text-ink dark:text-white max-w-4xl mx-auto leading-[1.05] mb-6">
+                        Discover Algorithm <span className="text-primary">Visualizations</span>
+                    </h1>
 
-                    <motion.div
-                        variants={staggeredVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-                    >
-                        {[
-                            {
-                                icon: <MdSpeed className="text-5xl text-indigo-400" />,
-                                title: 'Intuitive Learning',
-                                description:
-                                    'Break down complex algorithms into digestible visuals, perfect for beginners and experts alike.',
-                            },
-                            {
-                                icon: <RiRocketLine className="text-5xl text-purple-400" />,
-                                title: 'Accelerated Mastery',
-                                description:
-                                    'Speed up your learning curve with dynamic animations that reveal algorithmic processes in action.',
-                            },
-                            {
-                                icon: <MdEmojiObjects className="text-5xl text-pink-400" />,
-                                title: 'Deeper Insights',
-                                description:
-                                    'Build a profound understanding of efficiency and logic through interactive experimentation.',
-                            },
-                            {
-                                icon: <MdTimeline className="text-5xl text-indigo-400" />,
-                                title: 'Step-by-Step Clarity',
-                                description:
-                                    'Trace every move of an algorithm with detailed, animated breakdowns of each operation.',
-                            },
-                            {
-                                icon: <FaCodeBranch className="text-5xl text-purple-400" />,
-                                title: 'Comparative Analysis',
-                                description:
-                                    'Evaluate algorithms side-by-side to see their performance differences in real time.',
-                            },
-                            {
-                                icon: <RiLightbulbFlashLine className="text-5xl text-pink-400" />,
-                                title: 'Real-World Relevance',
-                                description:
-                                    'Connect theory to practice by exploring how algorithms solve everyday computational challenges.',
-                            },
-                        ].map((feature, i) => (
-                            <motion.div
-                                key={i}
-                                variants={featureVariants}
-                                className="bg-gradient-to-br from-gray-800/70 to-gray-900/70 backdrop-blur-md p-6 rounded-2xl border border-indigo-500/40 hover:border-indigo-400 transition-all duration-300 shadow-lg"
-                            >
-                                <div className="flex items-center mb-4">
-                                    {feature.icon}
-                                    <h3 className="text-xl md:text-2xl font-semibold ml-4 text-white">{feature.title}</h3>
-                                </div>
-                                <p className="text-gray-300 text-sm md:text-base leading-relaxed">{feature.description}</p>
-                            </motion.div>
-                        ))}
-                    </motion.div>
+                    <p className="text-lg md:text-xl text-ink-mute dark:text-ink-mute-2 max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
+                        An open-source database of algorithms and data structures built for engineers. Analyze time complexities, inspect structures, and run visual trace logs.
+                    </p>
+
+                    {/* CTAs */}
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                        <Link
+                            href="/sorting"
+                            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-primary hover:bg-primary-deep text-on-primary font-medium rounded-sm text-sm transition-colors duration-200"
+                        >
+                            Start Visualizing <MdOutlineKeyboardArrowRight className="ml-1 text-lg" />
+                        </Link>
+                        <a
+                            href="https://github.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-white dark:bg-canvas-night hover:bg-canvas-soft dark:hover:bg-canvas-night-soft border border-hairline-strong dark:border-canvas-night-soft text-ink dark:text-white font-medium rounded-sm text-sm transition-colors duration-200"
+                        >
+                            <FaGithub className="mr-2 text-base" /> View Source
+                        </a>
+                    </div>
                 </section>
 
-                {/* Categories Section */}
-                <section id="categories" className="w-full max-w-7xl mb-24 px-4 relative z-10">
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="text-3xl md:text-5xl font-bold text-center text-indigo-300 mb-16 drop-shadow-lg"
-                    >
-                        Explore Visualization Categories
-                    </motion.h2>
+                {/* Dense Product UI Mockup (Supports Light & Dark Theme natively) */}
+                <section className="w-full max-w-5xl mx-auto px-6 mb-24">
+                    <div className="relative bg-white dark:bg-canvas-night rounded-lg border border-hairline dark:border-canvas-night-soft shadow-2xl overflow-hidden transition-colors duration-200">
+                        {/* Mockup Header/Chrome */}
+                        <div className="flex items-center justify-between px-4 py-3 bg-canvas-soft dark:bg-[#1e1e1e] border-b border-hairline dark:border-canvas-night-soft transition-colors duration-200">
+                            <div className="flex items-center gap-2">
+                                <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                                <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                                <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                                <span className="ml-3 text-xs font-mono text-ink-mute dark:text-ink-mute-2">visualizer_console_active.sh</span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <span className="inline-flex items-center px-1.5 py-0.5 bg-white dark:bg-[#202020] text-primary-deep dark:text-primary text-[10px] font-mono border border-hairline dark:border-canvas-night-soft rounded-sm transition-colors duration-200">
+                                    ESTIMATING COMPILATION
+                                </span>
+                            </div>
+                        </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+                        {/* Mockup Body Grid */}
+                        <div className="grid grid-cols-1 md:grid-cols-12 h-[380px] font-mono text-xs">
+                            {/* Left Pane (Algorithm Navigator) */}
+                            <div className="md:col-span-3 bg-canvas-soft dark:bg-[#171717] border-r border-hairline dark:border-canvas-night-soft p-4 flex flex-col justify-between transition-colors duration-200">
+                                <div>
+                                    <div className="text-[10px] font-semibold text-ink-mute dark:text-ink-mute-2 uppercase tracking-wider mb-3">Workspace</div>
+                                    <ul className="space-y-1.5 text-ink-mute dark:text-ink-mute-2">
+                                        <li className="flex items-center gap-2 p-1.5 rounded-sm bg-white dark:bg-[#202020] text-ink dark:text-white border border-hairline dark:border-canvas-night-soft transition-colors duration-200">
+                                            <FaSort className="text-primary text-[10px]" /> sorting/bubble_sort
+                                        </li>
+                                        <li className="flex items-center gap-2 p-1.5 rounded-sm hover:text-ink dark:hover:text-white hover:bg-white dark:hover:bg-[#202020] transition-colors duration-200">
+                                            <FaSearch className="text-[10px]" /> searching/binary_search
+                                        </li>
+                                        <li className="flex items-center gap-2 p-1.5 rounded-sm hover:text-ink dark:hover:text-white hover:bg-white dark:hover:bg-[#202020] transition-colors duration-200">
+                                            <FaTable className="text-[10px]" /> structures/linked_list
+                                        </li>
+                                        <li className="flex items-center gap-2 p-1.5 rounded-sm hover:text-ink dark:hover:text-white hover:bg-white dark:hover:bg-[#202020] transition-colors duration-200">
+                                            <FaTable className="text-[10px]" /> structures/binary_tree
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div className="text-[10px] text-ink-mute dark:text-ink-mute-2">
+                                    PID: 12480 · Status: OK
+                                </div>
+                            </div>
+
+                            {/* Middle Pane (Active Visualization) */}
+                            <div className="md:col-span-5 bg-white dark:bg-canvas-night p-5 flex flex-col justify-between border-r border-hairline dark:border-canvas-night-soft transition-colors duration-200">
+                                <div>
+                                    <div className="flex items-center justify-between mb-4">
+                                        <span className="text-ink dark:text-white font-medium">Interactive Graph</span>
+                                        <span className="text-[10px] text-primary-deep dark:text-primary">Bubble Sort</span>
+                                    </div>
+                                    
+                                    {/* Vertical Bar Chart */}
+                                    <div className="h-44 flex items-end justify-center gap-1.5 bg-canvas-soft dark:bg-[#171717] rounded-sm p-4 border border-hairline dark:border-canvas-night-soft transition-colors duration-200">
+                                        {mockArray.map((value, idx) => {
+                                            let barBg = "bg-hairline-strong dark:bg-ink-mute";
+                                            if (idx === mockActiveIndex) barBg = "bg-accent-purple"; // Purple (Active)
+                                            if (idx === mockActiveIndex + 1) barBg = "bg-accent-tomato"; // Tomato Red (Swapping)
+                                            if (mockActiveIndex === 0 && Math.random() > 0.8) barBg = "bg-primary"; // Primary (Done)
+                                            
+                                            return (
+                                                <div
+                                                    key={idx}
+                                                    className={`${barBg} rounded-t-sm w-8 transition-all duration-300 relative flex items-end justify-center`}
+                                                    style={{ height: `${value}%` }}
+                                                >
+                                                    <span className="text-[9px] text-white font-bold mb-1">{value}</span>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+
+                                {/* Live Terminal Feed */}
+                                <div className="bg-canvas-soft dark:bg-[#171717] border border-hairline dark:border-canvas-night-soft rounded-sm p-3 font-mono text-[10px] text-ink-mute dark:text-[#808080] transition-colors duration-200">
+                                    <span className="text-primary-deep dark:text-primary font-bold">$</span> {mockStatus}
+                                </div>
+                            </div>
+
+                            {/* Right Pane (Code Block) */}
+                            <div className="md:col-span-4 bg-canvas-soft dark:bg-[#171717] p-5 flex flex-col justify-between border-l border-hairline dark:border-canvas-night-soft transition-colors duration-200">
+                                <div>
+                                    <div className="flex items-center justify-between text-ink-mute dark:text-ink-mute-2 mb-3">
+                                        <span>pseudocode.py</span>
+                                        <MdCode size={14} className="text-ink dark:text-white" />
+                                    </div>
+                                    <pre className="text-[10px] text-ink-secondary dark:text-ink-mute-2 leading-relaxed overflow-x-auto whitespace-pre font-mono">
+{`def bubbleSort(arr):
+  n = len(arr)
+  for i in range(n):
+    swapped = False
+    for j in range(0, n-i-1):
+      if arr[j] > arr[j+1]:
+        arr[j], arr[j+1] = arr[j+1], arr[j]
+        swapped = True
+    if not swapped:
+      break`}
+                                    </pre>
+                                </div>
+                                <div className="flex items-center gap-2 pt-3 border-t border-hairline dark:border-canvas-night-soft text-[10px] text-ink-mute dark:text-ink-mute-2 transition-colors duration-200">
+                                    <MdAutoGraph className="text-primary-deep dark:text-primary" /> Complexity: O(n²)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Categories Grid Section */}
+                <section id="categories" className="w-full max-w-7xl mx-auto px-6 py-12 border-t border-hairline-cool dark:border-canvas-night-soft">
+                    <h2 className="text-3xl font-medium tracking-tight text-ink dark:text-white mb-12 text-center">
+                        Explore Visualizations
+                    </h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {/* Sorting Card */}
-                        <Link href="/sorting">
-                            <motion.div
-                                variants={cardVariants}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true }}
-                                whileHover="hover"
-                                whileTap="tap"
-                                className="bg-gradient-to-br from-indigo-800/90 to-indigo-600/90 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-indigo-500/60 flex flex-col text-center cursor-pointer transition-all duration-300 group h-full"
-                            >
-                                <div className="relative mb-6">
-                                    <FaSort className="text-7xl text-indigo-300 transition-all duration-300 group-hover:scale-110 group-hover:text-indigo-200" />
-                                    <motion.div
-                                        className="absolute -inset-6 rounded-full bg-indigo-500/20"
-                                        animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.5, 0.3] }}
-                                        transition={{ duration: 2, repeat: Infinity }}
-                                    />
-                                </div>
-                                <h3 className="text-2xl md:text-3xl font-semibold text-white mb-4">Sorting Algorithms</h3>
-                                <p className="text-gray-200 mb-6 text-sm md:text-base">
-                                    Watch sorting algorithms rearrange data with vibrant animations. Adjust speed, input custom arrays, and see time complexity in action.
-                                </p>
-                                <ul className="text-gray-300 text-sm md:text-base self-start text-left mb-6 space-y-2">
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-indigo-400 mr-2" /> Bubble Sort - O(n²)
-                                    </li>
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-indigo-400 mr-2" /> Merge Sort - O(n log n)
-                                    </li>
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-indigo-400 mr-2" /> Quick Sort - O(n log n)
-                                    </li>
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-indigo-400 mr-2" /> Heap Sort - O(n log n)
-                                    </li>
-                                </ul>
-                                <div className="mt-auto">
-                                    <span className="text-indigo-300 font-medium group-hover:underline group-hover:text-indigo-200 transition-all duration-300">
-                                        Explore Sorting →
-                                    </span>
-                                </div>
-                            </motion.div>
-                        </Link>
+                        <div className="bg-white dark:bg-[#1a1a1a] border border-hairline dark:border-canvas-night-soft p-8 rounded-lg flex flex-col shadow-sm hover:border-hairline-strong dark:hover:border-hairline transition-all duration-200">
+                            <div className="w-10 h-10 rounded-sm bg-canvas-soft dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft flex items-center justify-center mb-6">
+                                <FaSort className="text-lg text-ink dark:text-white" />
+                            </div>
+                            <h3 className="text-xl font-medium text-ink dark:text-white mb-3">Sorting Algorithms</h3>
+                            <p className="text-sm text-ink-mute dark:text-ink-mute-2 leading-relaxed mb-6">
+                                Watch sorting algorithms sort datasets in real-time. Adjust speeds, input custom numbers, and compare standard O(n log n) processes.
+                            </p>
+                            <ul className="space-y-2 mb-8 text-sm text-ink-secondary dark:text-ink-mute-2 self-start">
+                                <li className="flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Bubble Sort & Selection Sort
+                                </li>
+                                <li className="flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Merge Sort & Quicksort
+                                </li>
+                                <li className="flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Heap Sort & Bucket Sort
+                                </li>
+                            </ul>
+                            <div className="mt-auto pt-4 border-t border-hairline-cool dark:border-canvas-night-soft">
+                                <Link href="/sorting" className="text-sm font-medium text-ink dark:text-white hover:text-primary transition-colors flex items-center gap-1">
+                                    Explore Sorting →
+                                </Link>
+                            </div>
+                        </div>
 
                         {/* Searching Card */}
-                        <Link href="/searching">
-                            <motion.div
-                                variants={cardVariants}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true }}
-                                whileHover="hover"
-                                whileTap="tap"
-                                className="bg-gradient-to-br from-purple-800/90 to-purple-600/90 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-purple-500/60 flex flex-col text-center cursor-pointer transition-all duration-300 group h-full"
-                            >
-                                <div className="relative mb-6">
-                                    <FaSearch className="text-7xl text-purple-300 transition-all duration-300 group-hover:scale-110 group-hover:text-purple-200" />
-                                    <motion.div
-                                        className="absolute -inset-6 rounded-full bg-purple-500/20"
-                                        animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.5, 0.3] }}
-                                        transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
-                                    />
-                                </div>
-                                <h3 className="text-2xl md:text-3xl font-semibold text-white mb-4">Searching Algorithms</h3>
-                                <p className="text-gray-200 mb-6 text-sm md:text-base">
-                                    Dive into search algorithms with real-time tracking of comparisons and bounds. Customize targets and see efficiency visualized.
-                                </p>
-                                <ul className="text-gray-300 text-sm md:text-base self-start text-left mb-6 space-y-2">
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-purple-400 mr-2" /> Binary Search - O(log n)
-                                    </li>
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-purple-400 mr-2" /> Linear Search - O(n)
-                                    </li>
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-purple-400 mr-2" /> DFS - O(V + E)
-                                    </li>
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-purple-400 mr-2" /> BFS - O(V + E)
-                                    </li>
-                                </ul>
-                                <div className="mt-auto">
-                                    <span className="text-purple-300 font-medium group-hover:underline group-hover:text-purple-200 transition-all duration-300">
-                                        Explore Searching →
-                                    </span>
-                                </div>
-                            </motion.div>
-                        </Link>
+                        <div className="bg-white dark:bg-[#1a1a1a] border border-hairline dark:border-canvas-night-soft p-8 rounded-lg flex flex-col shadow-sm hover:border-hairline-strong dark:hover:border-hairline transition-all duration-200">
+                            <div className="w-10 h-10 rounded-sm bg-canvas-soft dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft flex items-center justify-center mb-6">
+                                <FaSearch className="text-lg text-ink dark:text-white" />
+                            </div>
+                            <h3 className="text-xl font-medium text-ink dark:text-white mb-3">Searching Algorithms</h3>
+                            <p className="text-sm text-ink-mute dark:text-ink-mute-2 leading-relaxed mb-6">
+                                Trace lookups, divide and conquer splits, and path traversals step-by-step. Visualize binary bounds and depth traversal.
+                            </p>
+                            <ul className="space-y-2 mb-8 text-sm text-ink-secondary dark:text-ink-mute-2 self-start">
+                                <li className="flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Binary Search & Linear Search
+                                </li>
+                                <li className="flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Jump Search & Exponential Search
+                                </li>
+                                <li className="flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Depth-First & Breadth-First Graph Traversal
+                                </li>
+                            </ul>
+                            <div className="mt-auto pt-4 border-t border-hairline-cool dark:border-canvas-night-soft">
+                                <Link href="/searching" className="text-sm font-medium text-ink dark:text-white hover:text-primary transition-colors flex items-center gap-1">
+                                    Explore Searching →
+                                </Link>
+                            </div>
+                        </div>
 
                         {/* Data Structures Card */}
-                        <Link href="/basic_dsa">
-                            <motion.div
-                                variants={cardVariants}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true }}
-                                whileHover="hover"
-                                whileTap="tap"
-                                className="bg-gradient-to-br from-pink-800/90 to-pink-600/90 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-pink-500/60 flex flex-col text-center cursor-pointer transition-all duration-300 group h-full"
-                            >
-                                <div className="relative mb-6">
-                                    <FaTable className="text-7xl text-pink-300 transition-all duration-300 group-hover:scale-110 group-hover:text-pink-200" />
-                                    <motion.div
-                                        className="absolute -inset-6 rounded-full bg-pink-500/20"
-                                        animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.5, 0.3] }}
-                                        transition={{ duration: 2, repeat: Infinity, delay: 0.6 }}
-                                    />
-                                </div>
-                                <h3 className="text-2xl md:text-3xl font-semibold text-white mb-4">Data Structures</h3>
-                                <p className="text-gray-200 mb-6 text-sm md:text-base">
-                                    Visualize the mechanics of data structures with interactive diagrams and animations for operations like insertion and deletion.
-                                </p>
-                                <ul className="text-gray-300 text-sm md:text-base self-start text-left mb-6 space-y-2">
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-pink-400 mr-2" /> Arrays - O(1) access
-                                    </li>
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-pink-400 mr-2" /> Linked Lists - O(n)
-                                    </li>
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-pink-400 mr-2" /> Stacks - O(1)
-                                    </li>
-                                    <li className="flex items-center">
-                                        <span className="h-2 w-2 rounded-full bg-pink-400 mr-2" /> Graphs - O(V + E)
-                                    </li>
-                                </ul>
-                                <div className="mt-auto">
-                                    <span className="text-pink-300 font-medium group-hover:underline group-hover:text-pink-200 transition-all duration-300">
-                                        Explore Data Structures →
-                                    </span>
-                                </div>
-                            </motion.div>
-                        </Link>
+                        <div className="bg-white dark:bg-[#1a1a1a] border border-hairline dark:border-canvas-night-soft p-8 rounded-lg flex flex-col shadow-sm hover:border-hairline-strong dark:hover:border-hairline transition-all duration-200">
+                            <div className="w-10 h-10 rounded-sm bg-canvas-soft dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft flex items-center justify-center mb-6">
+                                <FaTable className="text-lg text-ink dark:text-white" />
+                            </div>
+                            <h3 className="text-xl font-medium text-ink dark:text-white mb-3">Data Structures</h3>
+                            <p className="text-sm text-ink-mute dark:text-ink-mute-2 leading-relaxed mb-6">
+                                Visualize operations on lists, nodes, and trees. Perform interactive insertion, deletions, and tree re-balancing in memory.
+                            </p>
+                            <ul className="space-y-2 mb-8 text-sm text-ink-secondary dark:text-ink-mute-2 self-start">
+                                <li className="flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Array & Hash Table Blocks
+                                </li>
+                                <li className="flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Stack & Queue Operations
+                                </li>
+                                <li className="flex items-center gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Linked List & Binary Search Trees
+                                </li>
+                            </ul>
+                            <div className="mt-auto pt-4 border-t border-hairline-cool dark:border-canvas-night-soft">
+                                <Link href="/basic_dsa" className="text-sm font-medium text-ink dark:text-white hover:text-primary transition-colors flex items-center gap-1">
+                                    Explore Data Structures →
+                                </Link>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
-                {/* Footer Section */}
-                <footer className="w-full max-w-6xl mb-12 px-4 relative z-10">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="flex flex-col items-center text-center"
-                    >
-                        <h3 className="text-2xl md:text-3xl font-semibold text-indigo-300 mb-4">
-                            Connect With Us
-                        </h3>
-                        <p className="text-gray-400 mb-6 max-w-md">
-                            Follow us for updates, contribute to the project, or reach out with suggestions!
-                        </p>
-                        <div className="flex justify-center items-center space-x-8">
+                {/* Features Section */}
+                <section className="bg-canvas-soft dark:bg-[#1a1a1a] border-t border-b border-hairline-cool dark:border-canvas-night-soft py-20">
+                    <div className="w-full max-w-7xl mx-auto px-6">
+                        <div className="text-center max-w-2xl mx-auto mb-16">
+                            <h2 className="text-3xl font-medium tracking-tight text-ink dark:text-white mb-4">
+                                Engine Specifications
+                            </h2>
+                            <p className="text-sm text-ink-mute dark:text-ink-mute-2">
+                                A framework focused on technical precision, control, and code-level inspection.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
                             {[
-                                { href: 'https://github.com/your-github', icon: <FaGithub className="text-2xl" /> },
-                                { href: 'https://linkedin.com/in/your-linkedin', icon: <FaLinkedin className="text-2xl" /> },
-                                { href: 'https://twitter.com/your-twitter', icon: <FaTwitter className="text-2xl" /> },
-                            ].map((social, i) => (
-                                <motion.a
-                                    key={i}
-                                    href={social.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    whileHover={{ scale: 1.2, rotate: 10 }}
-                                    whileTap={{ scale: 0.9 }}
-                                    className="text-gray-400 hover:text-indigo-300 transition-all duration-300"
-                                >
-                                    {social.icon}
-                                </motion.a>
+                                {
+                                    icon: <MdSpeed size={24} className="text-ink dark:text-white" />,
+                                    title: "Interactive Speed Controls",
+                                    desc: "Adjust array sizing and step-delays on the fly. Pause executions to trace exact computational iterations."
+                                },
+                                {
+                                    icon: <MdCode size={24} className="text-ink dark:text-white" />,
+                                    title: "Pseudocode & Math Analysis",
+                                    desc: "Read simplified code outlines side-by-side with variables. Explore best, worst, and average complexities."
+                                },
+                                {
+                                    icon: <FaSync size={20} className="text-ink dark:text-white" />,
+                                    title: "Custom Data Inputs",
+                                    desc: "Run visualizers with your own test arrays, negative variables, or character sets. Build custom edge cases."
+                                }
+                            ].map((feat, idx) => (
+                                <div key={idx} className="flex gap-4">
+                                    <div className="flex-shrink-0 w-10 h-10 rounded-sm bg-canvas dark:bg-canvas-night border border-hairline-strong dark:border-canvas-night-soft flex items-center justify-center shadow-sm">
+                                        {feat.icon}
+                                    </div>
+                                    <div>
+                                        <h4 className="text-base font-semibold text-ink dark:text-white mb-2">{feat.title}</h4>
+                                        <p className="text-xs text-ink-mute dark:text-ink-mute-2 leading-relaxed">{feat.desc}</p>
+                                    </div>
+                                </div>
                             ))}
                         </div>
-                    </motion.div>
+                    </div>
+                </section>
+
+                {/* Footer Component */}
+                <footer className="bg-canvas dark:bg-canvas-night border-t border-hairline-cool dark:border-canvas-night-soft py-16">
+                    <div className="w-full max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div className="flex items-center gap-2">
+                            <div className="w-6 h-6 rounded-sm bg-ink dark:bg-white flex items-center justify-center shadow-sm">
+                                <svg viewBox="0 0 24 24" fill="none" className="w-3.5 h-3.5 text-primary dark:text-ink" stroke="currentColor" strokeWidth="2.5">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                </svg>
+                            </div>
+                            <span className="text-sm font-medium tracking-tight text-ink dark:text-white">
+                                AlgoViz<span className="text-primary font-bold">.</span>
+                            </span>
+                        </div>
+                        <p className="text-xs text-ink-mute dark:text-ink-mute-2">
+                            &copy; {new Date().getFullYear()} AlgoVizTool. Built with React and Tailwind CSS.
+                        </p>
+                        <div className="flex items-center gap-4">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-ink-mute dark:text-ink-mute-2 hover:text-ink dark:hover:text-white text-sm transition-colors">
+                                <FaGithub />
+                            </a>
+                        </div>
+                    </div>
                 </footer>
             </div>
         </>

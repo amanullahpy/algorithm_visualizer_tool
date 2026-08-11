@@ -283,20 +283,20 @@ const BucketSortVisualizer = () => {
         if (bucketIndex === bucketIdx && currentIndices.includes(elementIdx)) {
             return 'bg-gradient-to-t from-cyan-600 to-cyan-400 shadow-cyan-500/40';
         }
-        return 'bg-gradient-to-t from-purple-600 to-purple-400 shadow-purple-500/40';
+        return 'bg-gradient-to-t from-indigo-600 to-indigo-400 shadow-indigo-500/40';
     };
 
     return (
         <>
             <Navbar />
-            <div className="min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900 to-black text-white flex items-center justify-center px-4 py-24 max-sm:py-20 font-sans">
+            <div className="min-h-screen bg-canvas dark:bg-canvas-night text-ink dark:text-white flex items-center justify-center px-4 py-24 max-sm:py-20 font-sans transition-colors duration-200">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="w-full max-w-7xl bg-gray-800/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-indigo-600/40 overflow-hidden"
                 >
                     <div className="flex flex-col md:flex-row md:items-center justify-between mb-10">
-                        <h1 className="text-5xl font-extrabold text-center md:text-left bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 tracking-tight">
+                        <h1 className="text-5xl font-extrabold text-center md:text-left text-ink dark:text-white font-medium tracking-tight">
                             Bucket Sort Visualizer
                         </h1>
                         <div className="mt-4 md:mt-0 flex gap-3">
@@ -304,7 +304,7 @@ const BucketSortVisualizer = () => {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={toggleVisualization}
-                                className={`flex items-center justify-center gap-2 p-3 rounded-xl text-base font-semibold ${showLinkedList ? 'bg-pink-600' : 'bg-indigo-600'} hover:brightness-125 transition-all duration-300`}
+                                className={`flex items-center justify-center gap-2 h-[44px] px-4 rounded-sm text-xs font-semibold border transition-all duration-200 ${showLinkedList ? 'bg-primary text-on-primary hover:bg-primary-deep border-transparent' : 'bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft border-hairline dark:border-canvas-night-soft text-ink dark:text-white'}`}
                             >
                                 <FaExchangeAlt /> {showLinkedList ? 'Show Array' : 'Show Linked List'}
                             </motion.button>
@@ -312,7 +312,7 @@ const BucketSortVisualizer = () => {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setShowAlgoModal(true)}
-                                className="flex items-center justify-center gap-2 p-3 rounded-xl text-base font-semibold bg-blue-600 hover:brightness-125 transition-all duration-300"
+                                className="flex items-center justify-center gap-2 h-[44px] px-4 rounded-sm text-xs font-semibold bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink dark:text-white transition-all duration-200"
                             >
                                 <FaInfo /> Algorithm Details
                             </motion.button>
@@ -326,7 +326,7 @@ const BucketSortVisualizer = () => {
                             whileTap={{ scale: 0.95 }}
                             onClick={handleStart}
                             disabled={sorting || completed}
-                            className="flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-xl text-base font-semibold disabled:opacity-50 hover:brightness-125 transition-all duration-300"
+                            className="flex items-center justify-center gap-2 p-3 h-[44px] px-4 bg-primary hover:bg-primary-deep text-on-primary rounded-sm text-sm font-semibold transition-all duration-200 align-self-center disabled:opacity-50 hover:brightness-125 transition-all duration-300"
                         >
                             <FaPlay /> Start
                         </motion.button>
@@ -335,7 +335,7 @@ const BucketSortVisualizer = () => {
                             whileTap={{ scale: 0.95 }}
                             onClick={handlePause}
                             disabled={!sorting}
-                            className="flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-red-500 to-pink-500 rounded-xl text-base font-semibold disabled:opacity-50 hover:brightness-125 transition-all duration-300"
+                            className="flex items-center justify-center gap-2 p-3 h-[44px] px-4 bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-accent-tomato hover:text-accent-tomato rounded-sm text-sm font-semibold transition-all duration-200 align-self-center disabled:opacity-50 hover:brightness-125 transition-all duration-300"
                         >
                             <FaPause /> Pause
                         </motion.button>
@@ -343,7 +343,7 @@ const BucketSortVisualizer = () => {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             onClick={handleReset}
-                            className="flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-gray-600 to-gray-500 rounded-xl text-base font-semibold hover:brightness-125 transition-all duration-300"
+                            className="flex items-center justify-center gap-2 p-3 h-[44px] px-4 bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-sm text-sm font-semibold transition-all duration-200 align-self-center hover:brightness-125 transition-all duration-300"
                         >
                             <FaRedo /> Reset
                         </motion.button>
@@ -352,7 +352,7 @@ const BucketSortVisualizer = () => {
                             whileTap={{ scale: 0.95 }}
                             onClick={generateRandomArray}
                             disabled={sorting}
-                            className="flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-xl text-base font-semibold disabled:opacity-50 hover:brightness-125 transition-all duration-300"
+                            className="flex items-center justify-center gap-2 p-3 h-[44px] px-4 bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-sm text-sm font-semibold transition-all duration-200 align-self-center disabled:opacity-50 hover:brightness-125 transition-all duration-300"
                         >
                             <FaRandom /> Randomize
                         </motion.button>
@@ -361,12 +361,12 @@ const BucketSortVisualizer = () => {
                             whileTap={{ scale: 0.95 }}
                             onClick={() => setShowInputModal(true)}
                             disabled={sorting}
-                            className="flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl text-base font-semibold disabled:opacity-50 hover:brightness-125 transition-all duration-300"
+                            className="flex items-center justify-center gap-2 p-3 h-[44px] px-4 bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-sm text-sm font-semibold transition-all duration-200 align-self-center disabled:opacity-50 hover:brightness-125 transition-all duration-300"
                         >
                             <FaEdit /> Custom Input
                         </motion.button>
-                        <div className="flex items-center gap-2 p-3 bg-gray-700/50 rounded-xl">
-                            <MdSpeed className="text-indigo-400" />
+                        <div className="flex items-center gap-2 h-[44px] px-3 bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft rounded-sm">
+                            <MdSpeed className="text-primary-soft" />
                             <input
                                 type="range"
                                 min="1"
@@ -374,17 +374,17 @@ const BucketSortVisualizer = () => {
                                 value={speed}
                                 onChange={(e) => setSpeed(e.target.value)}
                                 disabled={sorting}
-                                className="w-full accent-indigo-500"
+                                className="w-full accent-primary"
                             />
-                            <span className="text-sm text-gray-300">{speed}ms</span>
+                            <span className="text-sm text-ink-mute dark:text-ink-mute-2">{speed}ms</span>
                         </div>
                     </div>
 
                     {/* Visualization Area */}
                     {!showLinkedList ? (
                         <div className="mb-10">
-                            <h2 className="text-2xl font-semibold text-indigo-300 mb-4">Array Visualization</h2>
-                            <div className="flex justify-center items-end h-96 bg-gray-900/50 rounded-xl p-4 border border-indigo-500/30">
+                            <h2 className="text-2xl font-semibold text-primary dark:text-primary-soft mb-4">Array Visualization</h2>
+                            <div className="flex justify-center items-end h-96 bg-canvas-soft dark:bg-[#1c1c1c] border border-hairline dark:border-canvas-night-soft rounded-lg p-4 transition-colors duration-200">
                                 {array.map((value, index) => (
                                     <motion.div
                                         key={index}
@@ -401,11 +401,11 @@ const BucketSortVisualizer = () => {
                         </div>
                     ) : (
                         <div className="mb-10">
-                            <h2 className="text-2xl font-semibold text-purple-300 mb-4">Linked List Buckets</h2>
-                            <div className="bg-gray-900/50 rounded-xl p-4 border border-purple-500/30">
+                            <h2 className="text-2xl font-semibold text-primary dark:text-primary-soft mb-4">Linked List Buckets</h2>
+                            <div className="bg-canvas-soft dark:bg-[#1c1c1c] border border-hairline dark:border-canvas-night-soft rounded-lg p-4 transition-colors duration-200">
                                 {linkedListBuckets.map((bucket, bIdx) => (
                                     <div key={bIdx} className="mb-4">
-                                        <h3 className="text-lg font-medium text-purple-400">Bucket {bIdx}</h3>
+                                        <h3 className="text-lg font-medium text-primary dark:text-primary-soft">Bucket {bIdx}</h3>
                                         <div className="flex flex-wrap gap-4 items-center">
                                             {bucket.length > 0 ? (
                                                 bucket.map((node, idx) => (
@@ -421,12 +421,12 @@ const BucketSortVisualizer = () => {
                                                             {node.value.toFixed(2)}
                                                         </div>
                                                         {node.next !== null && (
-                                                            <FaLink className="text-purple-400" />
+                                                            <FaLink className="text-primary dark:text-primary-soft" />
                                                         )}
                                                     </motion.div>
                                                 ))
                                             ) : (
-                                                <p className="text-gray-400">Empty</p>
+                                                <p className="text-ink-mute dark:text-ink-mute-2">Empty</p>
                                             )}
                                         </div>
                                     </div>
@@ -437,11 +437,11 @@ const BucketSortVisualizer = () => {
 
                     {/* Buckets Visualization */}
                     <div className="mb-10">
-                        <h2 className="text-2xl font-semibold text-purple-300 mb-4">Buckets</h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 bg-gray-900/50 rounded-xl p-4 border border-purple-500/30">
+                        <h2 className="text-2xl font-semibold text-primary dark:text-primary-soft mb-4">Buckets</h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 bg-canvas-soft dark:bg-[#1c1c1c] border border-hairline dark:border-canvas-night-soft rounded-lg p-4 transition-colors duration-200">
                             {buckets.map((bucket, bIdx) => (
                                 <div key={bIdx} className="flex flex-col items-center">
-                                    <span className="text-sm text-purple-400 mb-2">Bucket {bIdx}</span>
+                                    <span className="text-sm text-primary dark:text-primary-soft mb-2">Bucket {bIdx}</span>
                                     <div className="flex flex-wrap gap-2">
                                         {bucket.map((value, idx) => (
                                             <motion.div
@@ -462,23 +462,23 @@ const BucketSortVisualizer = () => {
                     {/* Statistics */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                         <div className="p-4 bg-gray-700/50 rounded-xl flex items-center gap-3">
-                            <FaChartBar className="text-indigo-400" />
+                            <FaChartBar className="text-primary-soft" />
                             <div>
-                                <p className="text-sm text-gray-300">Comparisons</p>
+                                <p className="text-sm text-ink-mute dark:text-ink-mute-2">Comparisons</p>
                                 <p className="text-lg font-semibold text-white">{comparisons}</p>
                             </div>
                         </div>
                         <div className="p-4 bg-gray-700/50 rounded-xl flex items-center gap-3">
-                            <FaExchangeAlt className="text-purple-400" />
+                            <FaExchangeAlt className="text-primary dark:text-primary-soft" />
                             <div>
-                                <p className="text-sm text-gray-300">Swaps</p>
+                                <p className="text-sm text-ink-mute dark:text-ink-mute-2">Swaps</p>
                                 <p className="text-lg font-semibold text-white">{swaps}</p>
                             </div>
                         </div>
                         <div className="p-4 bg-gray-700/50 rounded-xl flex items-center gap-3">
                             <MdSpeed className="text-teal-400" />
                             <div>
-                                <p className="text-sm text-gray-300">Speed</p>
+                                <p className="text-sm text-ink-mute dark:text-ink-mute-2">Speed</p>
                                 <p className="text-lg font-semibold text-white">{speed}ms</p>
                             </div>
                         </div>
@@ -500,7 +500,7 @@ const BucketSortVisualizer = () => {
                                     exit={{ scale: 0.9 }}
                                     className="bg-gray-800 p-6 rounded-xl w-full max-w-md border border-indigo-500/30"
                                 >
-                                    <h3 className="text-xl font-semibold text-indigo-300 mb-4">Custom Array Input</h3>
+                                    <h3 className="text-xl font-semibold text-primary dark:text-primary-soft mb-4">Custom Array Input</h3>
                                     <textarea
                                         value={customInput}
                                         onChange={(e) => setCustomInput(e.target.value)}
@@ -522,7 +522,7 @@ const BucketSortVisualizer = () => {
                                             whileHover={{ scale: 1.05 }}
                                             whileTap={{ scale: 0.95 }}
                                             onClick={handleCustomArray}
-                                            className="px-4 py-2 bg-indigo-600 rounded-lg hover:bg-indigo-700"
+                                            className="px-4 py-2 bg-primary rounded-lg hover:bg-indigo-700"
                                         >
                                             Apply
                                         </motion.button>

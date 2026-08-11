@@ -87,7 +87,7 @@ const BubbleSortExplanation = () => {
     const applications = [
         { title: 'Small Data Sorting', description: 'Efficiently sorts small lists where simplicity is preferred over speed.', icon: <FiTarget size={20} className="text-pink-400" /> },
         { title: 'Educational Tools', description: 'Used to teach sorting concepts due to its straightforward logic.', icon: <BsGraphUp size={20} className="text-blue-400" /> },
-        { title: 'Nearly Sorted Arrays', description: 'Performs well on nearly sorted data due to its adaptive nature.', icon: <FiLayers size={20} className="text-purple-400" /> },
+        { title: 'Nearly Sorted Arrays', description: 'Performs well on nearly sorted data due to its adaptive nature.', icon: <FiLayers size={20} className="text-primary-soft" /> },
         { title: 'Stable Sorting', description: 'Maintains relative order of equal elements in sorting tasks.', icon: <FiCpu size={20} className="text-green-400" /> },
     ];
 
@@ -103,21 +103,10 @@ const BubbleSortExplanation = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative mt-10 mx-auto max-w-6xl overflow-hidden"
+            className="relative mt-10 mx-auto max-w-6xl overflow-hidden bg-white dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft rounded-lg p-6 md:p-10 transition-colors duration-200 shadow-sm"
         >
-            {/* Glass morphism background with animated gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-900/30 via-indigo-800/20 to-pink-900/30 rounded-3xl backdrop-blur-lg z-0">
-                <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute -inset-[10px] opacity-30">
-                        <div className="absolute top-0 -left-40 w-80 h-80 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-                        <div className="absolute top-0 -right-40 w-80 h-80 bg-indigo-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-                        <div className="absolute bottom-40 left-20 w-80 h-80 bg-pink-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
-                    </div>
-                </div>
-            </div>
-
             {/* Content container */}
-            <div className="relative z-10 p-6 md:p-10 backdrop-blur-sm">
+            <div className="relative z-10">
                 {/* Header section with lightning icon */}
                 <motion.div
                     variants={containerVariants}
@@ -128,14 +117,14 @@ const BubbleSortExplanation = () => {
                     <motion.div
                         whileHover={{ scale: 1.1, rotate: 5 }}
                         transition={{ type: "spring", stiffness: 500 }}
-                        className="mb-4 p-4 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 shadow-lg shadow-purple-600/30"
+                        className="mb-4 p-4 rounded-full bg-primary shadow-sm"
                     >
                         <BsFillLightningFill className="text-white text-3xl" />
                     </motion.div>
 
                     <motion.h2
                         variants={itemVariants}
-                        className="text-4xl md:text-5xl font-extrabold mb-4 text-center bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-indigo-400 to-pink-400 tracking-tight"
+                        className="text-4xl md:text-5xl font-extrabold mb-4 text-center text-ink dark:text-white font-medium tracking-tight"
                     >
                         Bubble Sort Explained
                     </motion.h2>
@@ -146,8 +135,8 @@ const BubbleSortExplanation = () => {
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
-                        <p className="text-gray-200 text-lg md:text-xl leading-relaxed text-center max-w-3xl mx-auto font-light">
-                            Bubble Sort iteratively compares and swaps <span className="text-purple-300 font-semibold">adjacent elements</span>, pushing larger values to the end in each pass until the array is fully sorted.
+                        <p className="text-ink dark:text-white text-lg md:text-xl leading-relaxed text-center max-w-3xl mx-auto font-light">
+                            Bubble Sort iteratively compares and swaps <span className="text-primary dark:text-primary-soft font-semibold">adjacent elements</span>, pushing larger values to the end in each pass until the array is fully sorted.
                         </p>
 
                         <AnimatePresence>
@@ -156,7 +145,7 @@ const BubbleSortExplanation = () => {
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: 10 }}
-                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-indigo-900/90 text-purple-200 rounded-lg shadow-lg text-sm max-w-xs text-center"
+                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-white dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-lg shadow-lg text-sm max-w-xs text-center"
                                 >
                                     <FaRegLightbulb className="inline-block mr-2 text-yellow-300" size={16} />
                                     Bubble Sort is adaptive, stopping early if the array is already sorted
@@ -175,7 +164,7 @@ const BubbleSortExplanation = () => {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-700/30' : 'text-gray-300 hover:bg-gray-700/50'}`}
+                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-primary text-on-primary shadow-sm' : 'text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                             >
                                 <span>{tab.icon}</span>
                                 <span>{tab.label}</span>
@@ -205,29 +194,29 @@ const BubbleSortExplanation = () => {
                                 {/* Left section */}
                                 <motion.div
                                     variants={itemVariants}
-                                    className="bg-gradient-to-br from-gray-900/80 to-gray-800/80 p-6 rounded-2xl shadow-xl border border-purple-500/30 backdrop-blur-sm"
+                                    className="bg-canvas-soft dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft rounded-lg p-6 transition-colors duration-200"
                                 >
-                                    <h3 className="text-2xl font-semibold mb-6 text-purple-300 tracking-wide flex items-center">
-                                        <FiInfo className="mr-3 text-purple-400" size={20} />
+                                    <h3 className="text-2xl font-semibold mb-6 text-primary dark:text-primary-soft tracking-wide flex items-center">
+                                        <FiInfo className="mr-3 text-primary-soft" size={20} />
                                         Algorithm Characteristics
                                     </h3>
                                     <ul className="space-y-5">
                                         {[
-                                            { icon: <FiClock size={20} />, label: 'Time Complexity', value: 'O(n²) / O(n)', color: 'text-purple-400' },
-                                            { icon: <FiLayers size={20} />, label: 'Space Complexity', value: 'O(1)', color: 'text-indigo-400' },
+                                            { icon: <FiClock size={20} />, label: 'Time Complexity', value: 'O(n²) / O(n)', color: 'text-primary-soft' },
+                                            { icon: <FiLayers size={20} />, label: 'Space Complexity', value: 'O(1)', color: 'text-primary-soft' },
                                             { icon: <FiCpu size={20} />, label: 'Stability', value: 'Yes', color: 'text-blue-400' },
                                             { icon: <FiTarget size={20} />, label: 'Adaptive', value: 'Yes', color: 'text-green-400' },
                                         ].map((item, idx) => (
                                             <motion.li
                                                 key={idx}
                                                 variants={itemVariants}
-                                                className="flex items-center gap-4 p-3 rounded-xl bg-gray-800/50 hover:bg-gray-700/50 transition duration-300"
+                                                className="flex items-center gap-4 p-3 rounded-sm bg-white dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft hover:bg-canvas-soft dark:hover:bg-canvas-night transition duration-300"
                                             >
-                                                <div className="p-2 rounded-lg bg-gray-700/70 text-purple-400">
+                                                <div className="p-2 rounded-sm bg-canvas-soft dark:bg-canvas-night text-primary-soft dark:text-primary-soft">
                                                     {item.icon}
                                                 </div>
                                                 <div>
-                                                    <span className="block text-sm text-gray-400">{item.label}</span>
+                                                    <span className="block text-sm text-ink-mute dark:text-ink-mute-2">{item.label}</span>
                                                     <span className={`text-lg font-semibold ${item.color}`}>{item.value}</span>
                                                 </div>
                                             </motion.li>
@@ -238,10 +227,10 @@ const BubbleSortExplanation = () => {
                                 {/* Right section */}
                                 <motion.div
                                     variants={itemVariants}
-                                    className="bg-gradient-to-br from-gray-900/80 to-gray-800/80 p-6 rounded-2xl shadow-xl border border-purple-500/30 backdrop-blur-sm"
+                                    className="bg-canvas-soft dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft rounded-lg p-6 transition-colors duration-200"
                                 >
-                                    <h3 className="text-2xl font-semibold mb-6 text-purple-300 tracking-wide flex items-center">
-                                        <BsGraphUp className="mr-3 text-purple-400" size={20} />
+                                    <h3 className="text-2xl font-semibold mb-6 text-primary dark:text-primary-soft tracking-wide flex items-center">
+                                        <BsGraphUp className="mr-3 text-primary-soft" size={20} />
                                         Key Properties
                                     </h3>
                                     <ul className="space-y-4">
@@ -252,16 +241,16 @@ const BubbleSortExplanation = () => {
                                             "Simple but inefficient for large datasets",
                                         ].map((item, idx) => (
                                             <motion.li key={idx} variants={itemVariants} className="flex items-start gap-3">
-                                                <div className="mt-1 min-w-[8px] h-2 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full"></div>
-                                                <p className="text-gray-200">{item}</p>
+                                                <div className="mt-1 min-w-[8px] h-2 bg-primary rounded-full"></div>
+                                                <p className="text-ink dark:text-white">{item}</p>
                                             </motion.li>
                                         ))}
                                     </ul>
                                     <motion.div
                                         variants={itemVariants}
-                                        className="mt-6 p-4 rounded-xl bg-indigo-900/30 border border-indigo-500/30"
+                                        className="mt-6 p-4 rounded-sm bg-primary/10 border border-primary-soft/30 text-ink dark:text-white"
                                     >
-                                        <p className="text-indigo-300 font-medium flex items-center">
+                                        <p className="text-primary-soft font-medium flex items-center">
                                             <FaRegLightbulb className="mr-2 text-yellow-300" size={16} />
                                             Bubble Sort is best for small or nearly sorted arrays due to its simplicity and adaptability
                                         </p>
@@ -273,12 +262,12 @@ const BubbleSortExplanation = () => {
                         {/* Pseudocode Tab */}
                         {activeTab === 'code' && (
                             <div className="space-y-4">
-                                <motion.div variants={itemVariants} className="bg-gray-800/70 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-indigo-500/30">
-                                    <h3 className="text-2xl font-semibold mb-4 text-indigo-300 flex items-center">
-                                        <FiCode className="mr-3 text-indigo-400" size={20} />
+                                <motion.div variants={itemVariants} className="bg-canvas-soft dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft rounded-lg p-6 transition-colors duration-200">
+                                    <h3 className="text-2xl font-semibold mb-4 text-primary-soft flex items-center">
+                                        <FiCode className="mr-3 text-primary-soft" size={20} />
                                         Pseudocode
                                     </h3>
-                                    <pre className="font-mono text-sm md:text-base text-gray-200 whitespace-pre-wrap bg-gray-700/30 p-4 rounded-lg overflow-x-auto">
+                                    <pre className="font-mono text-sm md:text-base text-ink dark:text-white whitespace-pre-wrap bg-gray-700/30 p-4 rounded-lg overflow-x-auto">
                                         {pseudocode}
                                     </pre>
                                 </motion.div>
@@ -294,7 +283,7 @@ const BubbleSortExplanation = () => {
                                     <motion.button
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition-colors"
+                                        className="flex items-center gap-2 px-5 py-3 rounded-sm bg-primary hover:bg-primary-deep text-on-primary font-semibold text-xs py-2 px-3 transition-colors duration-150 shadow-sm transition-colors"
                                         onClick={handleShare}
                                     >
                                         <FiShare2 size={16} /> Share
@@ -306,19 +295,19 @@ const BubbleSortExplanation = () => {
                         {/* Applications Tab */}
                         {activeTab === 'applications' && (
                             <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
-                                <h3 className="text-2xl font-semibold mb-4 text-purple-300">Common Applications</h3>
+                                <h3 className="text-2xl font-semibold mb-4 text-primary dark:text-primary-soft">Common Applications</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     {applications.map((app, idx) => (
                                         <motion.div
                                             key={idx}
                                             variants={itemVariants}
-                                            className="bg-gray-800/70 backdrop-blur-sm p-5 rounded-2xl border border-indigo-500/30 hover:border-indigo-500/50 transition-all duration-300"
+                                            className="bg-white dark:bg-canvas-night-soft p-5 border border-hairline dark:border-canvas-night-soft rounded-lg hover:border-primary-soft/50 hover:shadow-sm transition-all duration-200"
                                         >
                                             <div className="flex items-center mb-3">
                                                 {app.icon}
-                                                <h4 className="text-lg font-semibold text-white ml-2">{app.title}</h4>
+                                                <h4 className="text-lg font-semibold text-ink dark:text-white ml-2">{app.title}</h4>
                                             </div>
-                                            <p className="text-gray-200">{app.description}</p>
+                                            <p className="text-ink dark:text-white">{app.description}</p>
                                         </motion.div>
                                     ))}
                                 </div>
@@ -328,21 +317,21 @@ const BubbleSortExplanation = () => {
                         {/* Learn More Tab */}
                         {activeTab === 'learn' && (
                             <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
-                                <h3 className="text-2xl font-semibold mb-4 text-indigo-300">Learning Resources</h3>
+                                <h3 className="text-2xl font-semibold mb-4 text-primary-soft">Learning Resources</h3>
                                 <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-4">
                                     {resources.map((resource, idx) => (
                                         <motion.div
                                             key={idx}
                                             variants={itemVariants}
-                                            className="bg-gray-800/70 backdrop-blur-sm p-5 rounded-2xl border border-indigo-500/30 hover:border-indigo-500/50 transition-all duration-300"
+                                            className="bg-white dark:bg-canvas-night-soft p-5 border border-hairline dark:border-canvas-night-soft rounded-lg hover:border-primary-soft/50 hover:shadow-sm transition-all duration-200"
                                         >
                                             <div className="flex items-start gap-3">
-                                                <IoMdSchool className="text-xl text-blue-400 mt-1" />
+                                                <IoMdSchool className="text-xl text-primary mt-1" />
                                                 <div>
-                                                    <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-white hover:text-blue-300 transition-colors">
+                                                    <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-ink dark:text-white hover:text-primary dark:hover:text-primary-soft transition-colors">
                                                         {resource.title}
                                                     </a>
-                                                    <p className="text-gray-300">{resource.description}</p>
+                                                    <p className="text-ink-mute dark:text-ink-mute-2">{resource.description}</p>
                                                 </div>
                                             </div>
                                         </motion.div>

@@ -398,7 +398,7 @@ const BTreeVisualizer = () => {
                         whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.3)" }}
                         whileTap={{ scale: 0.95 }}
                         onClick={clearBTree}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-gray-700 to-gray-600 rounded-xl text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all duration-300"
+                        className="flex items-center justify-center gap-2 px-4 h-[44px] bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-sm text-sm font-semibold transition-all duration-200 align-self-center"
                     >
                         <FaRedo /> Clear
                     </motion.button>
@@ -422,7 +422,7 @@ const BTreeVisualizer = () => {
                             <motion.p
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                className="text-gray-400 text-xl font-medium"
+                                className="text-ink-mute dark:text-ink-mute-2 text-xl font-medium"
                             >
                                 B-Tree is empty. Insert keys to visualize!
                             </motion.p>
@@ -439,7 +439,7 @@ const BTreeVisualizer = () => {
                 className="mt-12 w-full max-w-6xl bg-gray-800/80 p-8 rounded-3xl border border-amber-500/30 shadow-2xl backdrop-blur-lg"
             >
                 <h2 className="text-3xl font-semibold mb-4 text-amber-300 drop-shadow-md">Operation Log</h2>
-                <p className="text-gray-200 text-lg font-medium">{operation || 'No operations yet.'}</p>
+                <p className="text-ink dark:text-white text-lg font-medium">{operation || 'No operations yet.'}</p>
             </motion.div>
 
             {/* Explanation Section */}
@@ -469,7 +469,7 @@ const BTreeVisualizer = () => {
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
-                        <p className="text-gray-200 text-lg leading-relaxed text-center max-w-3xl font-light">
+                        <p className="text-ink dark:text-white text-lg leading-relaxed text-center max-w-3xl font-light">
                             A <span className="text-orange-300 font-semibold">B-Tree</span> is a self-balancing tree designed for efficient disk-based operations, maintaining sorted data with a high branching factor.
                         </p>
                         <AnimatePresence>
@@ -497,7 +497,7 @@ const BTreeVisualizer = () => {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-lg shadow-orange-700/30' : 'text-gray-300 hover:bg-gray-700/50'}`}
+                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-lg shadow-orange-700/30' : 'text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                             >
                                 {tab.icon}
                                 {tab.label}
@@ -535,11 +535,11 @@ const BTreeVisualizer = () => {
                                             <motion.li
                                                 key={idx}
                                                 variants={itemVariants}
-                                                className="flex items-center gap-4 p-3 rounded-xl bg-gray-800/50 hover:bg-gray-700/50 transition duration-300"
+                                                className="flex items-center gap-4 p-3 rounded-sm bg-white dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft hover:bg-canvas-soft dark:hover:bg-canvas-night transition duration-300"
                                             >
                                                 <div className="p-2 rounded-lg bg-gray-700/70 text-orange-400">{item.icon}</div>
                                                 <div>
-                                                    <span className="block text-sm text-gray-400">{item.label}</span>
+                                                    <span className="block text-sm text-ink-mute dark:text-ink-mute-2">{item.label}</span>
                                                     <span className={`text-lg font-semibold ${item.color}`}>{item.value}</span>
                                                 </div>
                                             </motion.li>
@@ -563,7 +563,7 @@ const BTreeVisualizer = () => {
                                         ].map((item, idx) => (
                                             <motion.li key={idx} variants={itemVariants} className="flex items-start gap-3">
                                                 <div className="mt-1 min-w-[8px] h-2 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full"></div>
-                                                <p className="text-gray-200">{item}</p>
+                                                <p className="text-ink dark:text-white">{item}</p>
                                             </motion.li>
                                         ))}
                                     </ul>
@@ -577,7 +577,7 @@ const BTreeVisualizer = () => {
                                         <FiCode className="mr-3 text-amber-400" size={20} />
                                         Pseudocode
                                     </h3>
-                                    <pre className="font-mono text-sm md:text-base text-gray-200 whitespace-pre-wrap bg-gray-700/30 p-4 rounded-lg overflow-x-auto">
+                                    <pre className="font-mono text-sm md:text-base text-ink dark:text-white whitespace-pre-wrap bg-gray-700/30 p-4 rounded-lg overflow-x-auto">
                                         {pseudocode}
                                     </pre>
                                 </motion.div>
@@ -615,7 +615,7 @@ const BTreeVisualizer = () => {
                                                 {app.icon}
                                                 <h4 className="text-lg font-semibold text-white ml-2">{app.title}</h4>
                                             </div>
-                                            <p className="text-gray-200">{app.description}</p>
+                                            <p className="text-ink dark:text-white">{app.description}</p>
                                         </motion.div>
                                     ))}
                                 </div>
@@ -636,7 +636,7 @@ const BTreeVisualizer = () => {
                                                 <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-white hover:text-yellow-300 transition-colors">
                                                     {resource.title}
                                                 </a>
-                                                <p className="text-gray-300">{resource.description}</p>
+                                                <p className="text-ink-mute dark:text-ink-mute-2">{resource.description}</p>
                                             </div>
                                         </div>
                                     </motion.div>

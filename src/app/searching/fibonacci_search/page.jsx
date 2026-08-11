@@ -170,7 +170,7 @@ const FibonacciSearchVisualizer = () => {
         if (completed && foundIndex === index) return 'bg-gradient-to-t from-green-600 to-green-400 shadow-green-500/40';
         if (fibIndices[0] === index) return 'bg-gradient-to-t from-yellow-600 to-yellow-400 shadow-yellow-500/40'; // Current check
         if (fibIndices[1] === index || fibIndices[2] === index) return 'bg-gradient-to-t from-blue-600 to-blue-400 shadow-blue-500/40'; // Fib bounds
-        return 'bg-gradient-to-t from-purple-600 to-purple-400 shadow-purple-500/40';
+        return 'bg-gradient-to-t from-indigo-600 to-indigo-400 shadow-indigo-500/40';
     };
 
     const getBarWidth = () => Math.max(100 / array.length, 1) + '%';
@@ -184,13 +184,13 @@ const FibonacciSearchVisualizer = () => {
     return (
         <>
             <Navbar />
-            <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-black text-white flex items-center justify-center px-4 py-24 max-sm:py-20 font-sans">
+            <div className="min-h-screen bg-canvas dark:bg-canvas-night text-ink dark:text-white flex items-center justify-center px-4 py-24 max-sm:py-20 font-sans transition-colors duration-200">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="w-full max-w-7xl bg-gray-800/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-purple-600/40 overflow-hidden"
                 >
-                    <h1 className="text-5xl font-extrabold mb-10 text-center bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-indigo-400 to-pink-400">
+                    <h1 className="text-5xl font-extrabold mb-10 text-center text-ink dark:text-white font-medium">
                         Fibonacci Search Visualizer
                     </h1>
 
@@ -247,7 +247,11 @@ const FibonacciSearchVisualizer = () => {
                                 whileTap={{ scale: btn.disabled ? 1 : 0.95 }}
                                 onClick={btn.onClick}
                                 disabled={btn.disabled}
-                                className={`flex items-center justify-center gap-2 p-4 rounded-xl text-lg font-semibold ${btn.bg} ${btn.disabled ? 'opacity-50 cursor-not-allowed' : 'hover:brightness-125'} transition-all duration-300`}
+                                className={`flex items-center justify-center gap-2 px-4 rounded-sm text-sm font-semibold h-[44px] align-self-center transition-all duration-200 ${
+            btn.bg.includes('bg-emerald-600') 
+                ? 'bg-primary text-on-primary hover:bg-primary-deep' 
+                : 'bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white'
+        } ${btn.disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
                             >
                                 {btn.icon} {btn.text}
                             </motion.button>
@@ -263,9 +267,9 @@ const FibonacciSearchVisualizer = () => {
                                 value={arraySize}
                                 onChange={e => !searching && (setArraySize(parseInt(e.target.value)), generateRandomArray())}
                                 disabled={searching}
-                                className="w-full accent-purple-500 cursor-pointer"
+                                className="w-full accent-primary cursor-pointer"
                             />
-                            <span className="text-xs text-gray-300">{array.length} elements</span>
+                            <span className="text-xs text-ink-mute dark:text-ink-mute-2">{array.length} elements</span>
                         </div>
                         <div className="flex flex-col gap-3">
                             <label className="flex items-center gap-2 text-lg font-semibold">
@@ -277,9 +281,9 @@ const FibonacciSearchVisualizer = () => {
                                 max="100"
                                 value={speed}
                                 onChange={e => setSpeed(Number(e.target.value))}
-                                className="w-full accent-purple-500 cursor-pointer"
+                                className="w-full accent-primary cursor-pointer"
                             />
-                            <span className="text-xs text-gray-300">{speed}%</span>
+                            <span className="text-xs text-ink-mute dark:text-ink-mute-2">{speed}%</span>
                         </div>
                         <div className="flex flex-col gap-3">
                             <label className="flex items-center gap-2 text-lg font-semibold">
@@ -295,8 +299,8 @@ const FibonacciSearchVisualizer = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
                         {[
                             { label: 'Comparisons', value: comparisons, color: 'text-cyan-400' },
-                            { label: 'Status', value: completed ? (foundIndex >= 0 ? 'Found' : 'Not Found') : searching ? 'Searching' : 'Idle', color: completed ? (foundIndex >= 0 ? 'text-green-400' : 'text-rose-400') : searching ? 'text-amber-400' : 'text-gray-400' },
-                            { label: 'Found At', value: foundIndex >= 0 ? `Index ${foundIndex}` : 'N/A', color: 'text-purple-400' },
+                            { label: 'Status', value: completed ? (foundIndex >= 0 ? 'Found' : 'Not Found') : searching ? 'Searching' : 'Idle', color: completed ? (foundIndex >= 0 ? 'text-green-400' : 'text-rose-400') : searching ? 'text-amber-400' : 'text-ink-mute dark:text-ink-mute-2' },
+                            { label: 'Found At', value: foundIndex >= 0 ? `Index ${foundIndex}` : 'N/A', color: 'text-primary-soft' },
                         ].map((stat, idx) => (
                             <motion.div
                                 key={idx}
@@ -304,14 +308,14 @@ const FibonacciSearchVisualizer = () => {
                                 animate={{ opacity: 1, y: 0 }}
                                 className="bg-gray-700/70 p-5 rounded-xl shadow-lg border border-purple-600/20"
                             >
-                                <span className="font-semibold text-gray-200">{stat.label}: </span>
+                                <span className="font-semibold text-ink dark:text-white">{stat.label}: </span>
                                 <span className={`font-bold ${stat.color}`}>{stat.value}</span>
                             </motion.div>
                         ))}
                     </div>
 
                     {/* Visualization */}
-                    <div className="bg-gray-700/70 rounded-3xl p-6 h-96 flex items-end justify-center gap-2 overflow-x-auto border border-purple-600/40">
+                    <div className="bg-canvas-soft dark:bg-[#1c1c1c] rounded-lg p-6 h-96 flex items-end justify-center gap-2 overflow-x-auto border border-hairline dark:border-canvas-night-soft transition-colors duration-200">
                         <AnimatePresence>
                             {array.map((value, index) => (
                                 <motion.div
@@ -328,7 +332,7 @@ const FibonacciSearchVisualizer = () => {
                                     style={{ width: getBarWidth(), maxWidth: '50px', minWidth: '8px' }}
                                 >
                                     {array.length <= 30 && (
-                                        <span className="text-white text-xs font-mono font-bold absolute top-2 left-1/2 transform -translate-x-1/2 drop-shadow-lg">
+                                        <span className="text-ink dark:text-white text-xs font-mono font-bold absolute top-2 left-1/2 transform -translate-x-1/2 drop-shadow-lg">
                                             {value}
                                         </span>
                                     )}
@@ -356,28 +360,28 @@ const FibonacciSearchVisualizer = () => {
                             >
                                 <motion.div
                                     ref={modalRef}
-                                    className="bg-gray-800 rounded-3xl shadow-2xl p-6 w-full max-w-lg border border-purple-600/40"
+                                    className="bg-white dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft rounded-lg shadow-lg p-6 w-full max-w-lg transition-colors duration-200"
                                     initial={{ scale: 0.9, y: 20 }}
                                     animate={{ scale: 1, y: 0 }}
                                     exit={{ scale: 0.9, y: 20 }}
                                 >
-                                    <h2 className="text-3xl font-bold mb-4 text-purple-400">Custom Input</h2>
+                                    <h2 className="text-3xl font-bold mb-4 text-primary-soft">Custom Input</h2>
                                     <input
                                         type="text"
                                         value={customInput}
                                         onChange={e => setCustomInput(e.target.value)}
                                         placeholder="e.g., 10, 20, 30, 40"
-                                        className="w-full p-4 bg-gray-700 rounded-lg text-white border border-purple-600/40 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 transition-all mb-3"
+                                        className="w-full p-3 bg-canvas border border-hairline dark:border-canvas-night-soft focus:border-primary-soft focus:ring-1 focus:ring-primary-soft transition-all text-ink dark:text-white text-xs mb-3 rounded-sm"
                                     />
                                     <input
                                         type="text"
                                         value={targetInput}
                                         onChange={e => setTargetInput(e.target.value)}
                                         placeholder="Target (e.g., 30)"
-                                        className="w-full p-4 bg-gray-700 rounded-lg text-white border border-purple-600/40 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 transition-all mb-3"
+                                        className="w-full p-3 bg-canvas border border-hairline dark:border-canvas-night-soft focus:border-primary-soft focus:ring-1 focus:ring-primary-soft transition-all text-ink dark:text-white text-xs mb-3 rounded-sm"
                                     />
                                     {inputError && <p className="text-rose-400 text-sm mb-3">{inputError}</p>}
-                                    <p className="text-gray-300 text-sm mb-4">Enter positive numbers (max 50) and a target value, separated by commas or spaces.</p>
+                                    <p className="text-ink-mute dark:text-ink-mute-2 text-sm mb-4">Enter positive numbers (max 50) and a target value, separated by commas or spaces.</p>
                                     <div className="flex gap-4 justify-end">
                                         <motion.button
                                             whileHover={{ scale: 1.05 }}

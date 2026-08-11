@@ -157,7 +157,7 @@ const RadixSortVisualizer = () => {
     const getBarColor = (index) => {
         if (completed) return 'bg-gradient-to-t from-emerald-600 to-emerald-400';
         if (index === currentIndex) return 'bg-gradient-to-t from-cyan-600 to-cyan-400';
-        return 'bg-gradient-to-t from-indigo-600 to-indigo-400';
+        return 'bg-gradient-to-t from-indigo-600 to-indigo-400 shadow-indigo-500/40';
     };
 
     const getBarWidth = () => Math.max(100 / array.length, 1) + '%';
@@ -194,7 +194,7 @@ const RadixSortVisualizer = () => {
                     animate={{ opacity: 1, y: 0 }}
                     className="max-w-7xl mx-auto bg-gray-800/90 rounded-3xl shadow-2xl p-8 border border-indigo-600/40"
                 >
-                    <h1 className="text-4xl md:text-5xl font-extrabold mb-10 text-center bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                    <h1 className="text-4xl md:text-5xl font-extrabold mb-10 text-center text-ink dark:text-white font-medium">
                         Radix Sort Visualizer
                     </h1>
 
@@ -223,7 +223,7 @@ const RadixSortVisualizer = () => {
                     {/* Sliders */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                         <div>
-                            <label className="flex items-center gap-2 text-lg font-semibold text-indigo-300"><FaChartBar /> Size</label>
+                            <label className="flex items-center gap-2 text-lg font-semibold text-primary dark:text-primary-soft"><FaChartBar /> Size</label>
                             <input
                                 type="range"
                                 min="5"
@@ -231,21 +231,21 @@ const RadixSortVisualizer = () => {
                                 value={arraySize}
                                 onChange={(e) => !sorting && (setArraySize(parseInt(e.target.value)), generateRandomArray())}
                                 disabled={sorting}
-                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary"
                             />
-                            <span className="text-sm text-gray-400">{array.length} elements</span>
+                            <span className="text-sm text-ink-mute dark:text-ink-mute-2">{array.length} elements</span>
                         </div>
                         <div>
-                            <label className="flex items-center gap-2 text-lg font-semibold text-indigo-300"><MdSpeed /> Speed</label>
+                            <label className="flex items-center gap-2 text-lg font-semibold text-primary dark:text-primary-soft"><MdSpeed /> Speed</label>
                             <input
                                 type="range"
                                 min="1"
                                 max="100"
                                 value={speed}
                                 onChange={(e) => setSpeed(parseInt(e.target.value))}
-                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary"
                             />
-                            <span className="text-sm text-gray-400">{speed}%</span>
+                            <span className="text-sm text-ink-mute dark:text-ink-mute-2">{speed}%</span>
                         </div>
                     </div>
 
@@ -253,8 +253,8 @@ const RadixSortVisualizer = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                         {[
                             { label: 'Placements', value: placements, color: 'text-rose-400' },
-                            { label: 'Current Digit', value: digitBeingSorted, color: 'text-indigo-400' },
-                            { label: 'Status', value: completed ? 'Sorted' : sorting ? 'Sorting' : 'Idle', color: completed ? 'text-emerald-400' : sorting ? 'text-amber-400' : 'text-gray-400' },
+                            { label: 'Current Digit', value: digitBeingSorted, color: 'text-primary-soft' },
+                            { label: 'Status', value: completed ? 'Sorted' : sorting ? 'Sorting' : 'Idle', color: completed ? 'text-emerald-400' : sorting ? 'text-amber-400' : 'text-ink-mute dark:text-ink-mute-2' },
                         ].map((stat, idx) => (
                             <motion.div
                                 key={idx}
@@ -262,7 +262,7 @@ const RadixSortVisualizer = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                             >
-                                <span className="font-semibold text-gray-300">{stat.label}: </span>
+                                <span className="font-semibold text-ink-mute dark:text-ink-mute-2">{stat.label}: </span>
                                 <span className={`font-bold ${stat.color}`}>{stat.value}</span>
                             </motion.div>
                         ))}
@@ -278,7 +278,7 @@ const RadixSortVisualizer = () => {
                                 animate={{ y: index === currentIndex ? -15 : 0, scale: index === currentIndex ? 1.05 : 1 }}
                                 transition={{ duration: 0.2 }}
                             >
-                                {value != null && <span className="text-white text-xs md:text-sm font-mono absolute top-2 left-1/2 transform -translate-x-1/2 drop-shadow">
+                                {value != null && <span className="text-ink dark:text-white text-xs md:text-sm font-mono absolute top-2 left-1/2 transform -translate-x-1/2 drop-shadow">
                                     {value}
                                 </span>}
                                 {index === currentIndex && value != null && (
@@ -297,7 +297,7 @@ const RadixSortVisualizer = () => {
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.2 }}
                     >
-                        <h3 className="text-xl font-semibold text-indigo-400 mb-4">Buckets (Digit {digitBeingSorted})</h3>
+                        <h3 className="text-xl font-semibold text-primary-soft mb-4">Buckets (Digit {digitBeingSorted})</h3>
                         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                             {buckets.map((bucket, idx) => (
                                 <motion.div
@@ -306,8 +306,8 @@ const RadixSortVisualizer = () => {
                                     animate={{ scale: bucket.length > 0 ? 1.05 : 1 }}
                                     transition={{ duration: 0.3 }}
                                 >
-                                    <span className="font-bold text-indigo-300">{idx}</span>
-                                    <span className="text-gray-200 text-sm">
+                                    <span className="font-bold text-primary dark:text-primary-soft">{idx}</span>
+                                    <span className="text-ink dark:text-white text-sm">
                                         {bucket.length > 0 ? bucket.join(', ') : '-'}
                                     </span>
                                 </motion.div>
@@ -333,7 +333,7 @@ const RadixSortVisualizer = () => {
                                     animate={{ scale: 1, y: 0 }}
                                     exit={{ scale: 0.9, y: 20 }}
                                 >
-                                    <h2 className="text-2xl font-bold mb-4 text-indigo-400">Custom Array Input</h2>
+                                    <h2 className="text-2xl font-bold mb-4 text-primary-soft">Custom Array Input</h2>
                                     <input
                                         type="text"
                                         value={customInput}
@@ -342,7 +342,7 @@ const RadixSortVisualizer = () => {
                                         className="w-full p-3 bg-gray-700 rounded-lg text-white border border-indigo-600/40 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
                                     />
                                     {inputError && <p className="text-rose-400 text-sm mt-2">{inputError}</p>}
-                                    <p className="text-gray-400 text-sm mt-2">Enter numbers (0-999) separated by commas or spaces.</p>
+                                    <p className="text-ink-mute dark:text-ink-mute-2 text-sm mt-2">Enter numbers (0-999) separated by commas or spaces.</p>
                                     <div className="flex gap-4 justify-end mt-4">
                                         <motion.button
                                             whileHover={{ scale: 1.05 }}

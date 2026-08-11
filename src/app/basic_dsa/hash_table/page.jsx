@@ -97,7 +97,7 @@ const HashTableVisualizer = () => {
     const applications = [
         { title: 'Database Indexing', description: 'Rapidly locate database records using key-based lookup.', icon: <FiTarget size={20} className="text-pink-400" /> },
         { title: 'Cache Implementation', description: 'Quickly access frequently used data in web servers and applications.', icon: <BsGraphUp size={20} className="text-blue-400" /> },
-        { title: 'Symbol Tables', description: 'Map variable names to their attributes in compilers and interpreters.', icon: <FiLayers size={20} className="text-purple-400" /> },
+        { title: 'Symbol Tables', description: 'Map variable names to their attributes in compilers and interpreters.', icon: <FiLayers size={20} className="text-primary-soft" /> },
         { title: 'Data Dictionaries', description: 'Manage metadata efficiently in data warehousing.', icon: <FiCpu size={20} className="text-green-400" /> },
     ];
 
@@ -193,7 +193,7 @@ const HashTableVisualizer = () => {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.3 }}
             >
-                <div className="w-20 h-12 flex items-center justify-center bg-gray-700/50 rounded-t-lg text-gray-300 font-semibold text-sm shadow-inner border border-orange-500/30">
+                <div className="w-20 h-12 flex items-center justify-center bg-gray-700/50 rounded-t-lg text-ink-mute dark:text-ink-mute-2 font-semibold text-sm shadow-inner border border-orange-500/30">
                     Index {index}
                 </div>
                 <div className="w-48 min-h-[80px] bg-gradient-to-br from-orange-700/20 to-amber-700/20 rounded-b-lg p-2 border border-orange-500/30 flex flex-col gap-2">
@@ -289,7 +289,7 @@ const HashTableVisualizer = () => {
                         whileHover={{ scale: 1.05, boxShadow: "0px 5px 10px rgba(0, 0, 0, 0.3)" }}
                         whileTap={{ scale: 0.95 }}
                         onClick={clearHashTable}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-gray-700 to-gray-600 rounded-xl text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all duration-300"
+                        className="flex items-center justify-center gap-2 px-4 h-[44px] bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-sm text-sm font-semibold transition-all duration-200 align-self-center"
                     >
                         <FaRedo /> Clear
                     </motion.button>
@@ -325,7 +325,7 @@ const HashTableVisualizer = () => {
                 className="mt-8 w-full max-w-5xl bg-gray-800/80 p-6 rounded-3xl border border-amber-500/30 shadow-2xl backdrop-blur-lg"
             >
                 <h2 className="text-2xl font-semibold mb-4 text-amber-300 drop-shadow-md">Operation Log</h2>
-                <p className="text-gray-200 text-lg font-medium">{operation || 'No operations yet.'}</p>
+                <p className="text-ink dark:text-white text-lg font-medium">{operation || 'No operations yet.'}</p>
             </motion.div>
 
             {/* Explanation Section */}
@@ -364,7 +364,7 @@ const HashTableVisualizer = () => {
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
-                        <p className="text-gray-200 text-md leading-relaxed text-center max-w-3xl mx-auto font-light">
+                        <p className="text-ink dark:text-white text-md leading-relaxed text-center max-w-3xl mx-auto font-light">
                             A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. A hash table uses a hash function to compute an index into an array of slots, from which the desired value can be found.
                         </p>
 
@@ -374,7 +374,7 @@ const HashTableVisualizer = () => {
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: 10 }}
-                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-indigo-900/90 text-orange-200 rounded-lg shadow-lg text-sm max-w-xs text-center"
+                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-white dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-lg shadow-lg text-sm max-w-xs text-center"
                                 >
                                     <FaRegLightbulb className="inline-block mr-2 text-yellow-300" size={16} />
                                     Hash tables are exceptionally efficient when the number of entries is predictable.
@@ -393,7 +393,7 @@ const HashTableVisualizer = () => {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-lg shadow-yellow-700/30' : 'text-gray-300 hover:bg-gray-700/50'}`}
+                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-lg shadow-yellow-700/30' : 'text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                             >
                                 <span>{tab.icon}</span>
                                 <span>{tab.label}</span>
@@ -446,7 +446,7 @@ const HashTableVisualizer = () => {
                                                     {item.icon}
                                                 </div>
                                                 <div>
-                                                    <span className="block text-sm text-gray-400">{item.label}</span>
+                                                    <span className="block text-sm text-ink-mute dark:text-ink-mute-2">{item.label}</span>
                                                     <span className={`text-lg font-semibold ${item.color}`}>{item.value}</span>
                                                 </div>
                                             </motion.li>
@@ -472,15 +472,15 @@ const HashTableVisualizer = () => {
                                         ].map((item, idx) => (
                                             <motion.li key={idx} variants={itemVariants} className="flex items-start gap-3">
                                                 <div className="mt-1 min-w-[8px] h-2 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full"></div>
-                                                <p className="text-gray-200">{item}</p>
+                                                <p className="text-ink dark:text-white">{item}</p>
                                             </motion.li>
                                         ))}
                                     </ul>
                                     <motion.div
                                         variants={itemVariants}
-                                        className="mt-4 p-3 rounded-xl bg-indigo-900/30 border border-indigo-500/30"
+                                        className="mt-4 p-3 rounded-xl bg-primary/10 border border-indigo-500/30"
                                     >
-                                        <p className="text-indigo-300 font-medium flex items-center">
+                                        <p className="text-primary-soft font-medium flex items-center">
                                             <FaRegLightbulb className="mr-2 text-yellow-300" size={16} />
                                             Hash tables are essential for efficient data retrieval in a wide range of applications.
                                         </p>
@@ -493,11 +493,11 @@ const HashTableVisualizer = () => {
                         {activeTab === 'code' && (
                             <div className="space-y-4">
                                 <motion.div variants={itemVariants} className="bg-gray-800/70 backdrop-blur-sm p-4 rounded-2xl shadow-xl border border-indigo-500/30">
-                                    <h3 className="text-xl font-semibold mb-4 text-indigo-300 flex items-center">
-                                        <FiCode className="mr-2 text-indigo-400" size={20} />
+                                    <h3 className="text-xl font-semibold mb-4 text-primary-soft flex items-center">
+                                        <FiCode className="mr-2 text-primary-soft" size={20} />
                                         Pseudocode
                                     </h3>
-                                    <pre className="font-mono text-sm md:text-base text-gray-200 whitespace-pre-wrap bg-gray-700/30 p-3 rounded-lg overflow-x-auto">
+                                    <pre className="font-mono text-sm md:text-base text-ink dark:text-white whitespace-pre-wrap bg-gray-700/30 p-3 rounded-lg overflow-x-auto">
                                         {pseudocode}
                                     </pre>
                                 </motion.div>
@@ -513,7 +513,7 @@ const HashTableVisualizer = () => {
                                     <motion.button
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="flex items-center gap-1 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition-colors"
+                                        className="flex items-center gap-1 px-4 py-2 rounded-sm bg-primary hover:bg-primary-deep text-on-primary font-semibold text-xs py-2 px-3 transition-colors duration-150 shadow-sm transition-colors"
                                         onClick={handleShare}
                                     >
                                         <FiShare2 size={16} /> Share
@@ -537,7 +537,7 @@ const HashTableVisualizer = () => {
                                                 {app.icon}
                                                 <h4 className="text-lg font-semibold text-white ml-2">{app.title}</h4>
                                             </div>
-                                            <p className="text-gray-200">{app.description}</p>
+                                            <p className="text-ink dark:text-white">{app.description}</p>
                                         </motion.div>
                                     ))}
                                 </div>
@@ -547,7 +547,7 @@ const HashTableVisualizer = () => {
                         {/* Learn More Tab */}
                         {activeTab === 'learn' && (
                             <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-4">
-                                <h3 className="text-xl font-semibold mb-4 text-indigo-300">Learning Resources</h3>
+                                <h3 className="text-xl font-semibold mb-4 text-primary-soft">Learning Resources</h3>
                                 <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-3">
                                     {resources.map((resource, idx) => (
                                         <motion.div
@@ -561,7 +561,7 @@ const HashTableVisualizer = () => {
                                                     <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-white hover:text-blue-300 transition-colors">
                                                         {resource.title}
                                                     </a>
-                                                    <p className="text-gray-300">{resource.description}</p>
+                                                    <p className="text-ink-mute dark:text-ink-mute-2">{resource.description}</p>
                                                 </div>
                                             </div>
                                         </motion.div>

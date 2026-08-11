@@ -105,7 +105,7 @@ const GraphVisualizer = () => {
     const applications = [
         { title: 'Social Networks', description: 'Modeling relationships between users.', icon: <FiTarget size={20} className="text-pink-400" /> },
         { title: 'Route Planning', description: 'Finding shortest paths in navigation systems.', icon: <BsGraphUp size={20} className="text-blue-400" /> },
-        { title: 'Network Analysis', description: 'Analyzing connections in computer networks.', icon: <FiLayers size={20} className="text-purple-400" /> },
+        { title: 'Network Analysis', description: 'Analyzing connections in computer networks.', icon: <FiLayers size={20} className="text-primary-soft" /> },
         { title: 'Recommendation Systems', description: 'Suggesting relevant items based on user preferences.', icon: <FiCpu size={20} className="text-green-400" /> },
     ];
 
@@ -183,14 +183,14 @@ const GraphVisualizer = () => {
                         <tr>
                             <th className="p-3 bg-gray-700/50 border border-purple-500/30"></th>
                             {vertices.map(v => (
-                                <th key={v} className="p-3 bg-gray-700/50 border border-purple-500/30 text-purple-300 text-center">{v}</th>
+                                <th key={v} className="p-3 bg-gray-700/50 border border-purple-500/30 text-primary dark:text-primary-soft text-center">{v}</th>
                             ))}
                         </tr>
                     </thead>
                     <tbody>
                         {matrix.map((row, i) => (
                             <tr key={i}>
-                                <td className="p-3 bg-gray-700/50 border border-purple-500/30 text-purple-300 text-center">{vertices[i]}</td>
+                                <td className="p-3 bg-gray-700/50 border border-purple-500/30 text-primary dark:text-primary-soft text-center">{vertices[i]}</td>
                                 {row.map((cell, j) => (
                                     <motion.td
                                         key={j}
@@ -232,7 +232,7 @@ const GraphVisualizer = () => {
                                         <span key={idx} className="px-3 py-1 bg-purple-500/50 rounded-full text-sm">{neighbor}</span>
                                     ))
                                 ) : (
-                                    <span className="text-gray-400">No neighbors</span>
+                                    <span className="text-ink-mute dark:text-ink-mute-2">No neighbors</span>
                                 )}
                             </div>
                         </motion.div>
@@ -314,7 +314,7 @@ const GraphVisualizer = () => {
                         whileHover={{ scale: 1.05, boxShadow: "0px 5px 10px rgba(0, 0, 0, 0.3)" }}
                         whileTap={{ scale: 0.95 }}
                         onClick={removeEdge}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-red-700 to-pink-700 rounded-xl text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all duration-300"
+                        className="flex items-center justify-center gap-2 px-4 h-[44px] bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-accent-tomato hover:text-accent-tomato rounded-sm text-sm font-semibold transition-all duration-200 align-self-center"
                     >
                         <FiTrash /> Edge
                     </motion.button>
@@ -322,7 +322,7 @@ const GraphVisualizer = () => {
                         whileHover={{ scale: 1.05, boxShadow: "0px 5px 10px rgba(0, 0, 0, 0.3)" }}
                         whileTap={{ scale: 0.95 }}
                         onClick={clearGraph}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-gray-700 to-gray-600 rounded-xl text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all duration-300"
+                        className="flex items-center justify-center gap-2 px-4 h-[44px] bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-sm text-sm font-semibold transition-all duration-200 align-self-center"
                     >
                         <FaRedo /> Clear
                     </motion.button>
@@ -363,13 +363,13 @@ const GraphVisualizer = () => {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="w-full max-w-4xl bg-gray-800/80 p-6 rounded-3xl border border-purple-500/30 shadow-2xl backdrop-blur-lg"
             >
-                <h2 className="text-2xl font-semibold mb-6 text-purple-300 drop-shadow-md">
+                <h2 className="text-2xl font-semibold mb-6 text-primary dark:text-primary-soft drop-shadow-md">
                     {viewMode === 'matrix' ? 'Adjacency Matrix' : 'Adjacency List'}
                 </h2>
                 {vertices.length > 0 ? (
                     viewMode === 'matrix' ? renderMatrix() : renderList()
                 ) : (
-                    <p className="text-gray-400 text-xl font-medium text-center">Graph is empty. Add vertices and edges to visualize!</p>
+                    <p className="text-ink-mute dark:text-ink-mute-2 text-xl font-medium text-center">Graph is empty. Add vertices and edges to visualize!</p>
                 )}
             </motion.div>
 
@@ -381,7 +381,7 @@ const GraphVisualizer = () => {
                 className="mt-8 w-full max-w-4xl bg-gray-800/80 p-6 rounded-3xl border border-violet-500/30 shadow-2xl backdrop-blur-lg"
             >
                 <h2 className="text-2xl font-semibold mb-4 text-violet-300 drop-shadow-md">Operation Log</h2>
-                <p className="text-gray-200 text-lg font-medium">{operation || 'No operations yet.'}</p>
+                <p className="text-ink dark:text-white text-lg font-medium">{operation || 'No operations yet.'}</p>
             </motion.div>
 
             {/* Explanation Section */}
@@ -401,7 +401,7 @@ const GraphVisualizer = () => {
                     <motion.div
                         whileHover={{ scale: 1.1, rotate: 5 }}
                         transition={{ type: "spring", stiffness: 500 }}
-                        className="mb-2 p-3 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 shadow-lg shadow-purple-600/30"
+                        className="mb-2 p-3 rounded-full bg-primary shadow-sm"
                     >
                         <FiInfo className="text-white text-2xl" />
                     </motion.div>
@@ -419,7 +419,7 @@ const GraphVisualizer = () => {
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
-                        <p className="text-gray-200 text-md leading-relaxed text-center max-w-3xl mx-auto font-light">
+                        <p className="text-ink dark:text-white text-md leading-relaxed text-center max-w-3xl mx-auto font-light">
                             A graph is a non-linear data structure consisting of nodes (vertices) and connections between them (edges). It represents relationships between objects.
                         </p>
 
@@ -429,7 +429,7 @@ const GraphVisualizer = () => {
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: 10 }}
-                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-indigo-900/90 text-purple-200 rounded-lg shadow-lg text-sm max-w-xs text-center"
+                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-white dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-lg shadow-lg text-sm max-w-xs text-center"
                                 >
                                     <FaRegLightbulb className="inline-block mr-2 text-yellow-300" size={16} />
                                     Graphs can be directed (edges have direction) or undirected (edges are bidirectional).
@@ -448,7 +448,7 @@ const GraphVisualizer = () => {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-700/30' : 'text-gray-300 hover:bg-gray-700/50'}`}
+                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-primary text-on-primary shadow-sm' : 'text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                             >
                                 <span>{tab.icon}</span>
                                 <span>{tab.label}</span>
@@ -480,14 +480,14 @@ const GraphVisualizer = () => {
                                     variants={itemVariants}
                                     className="bg-gradient-to-br from-gray-900/80 to-gray-800/80 p-4 rounded-2xl shadow-xl border border-indigo-500/30 backdrop-blur-sm"
                                 >
-                                    <h3 className="text-xl font-semibold mb-4 text-indigo-300 tracking-wide flex items-center">
-                                        <FiInfo className="mr-2 text-indigo-400" size={20} />
+                                    <h3 className="text-xl font-semibold mb-4 text-primary-soft tracking-wide flex items-center">
+                                        <FiInfo className="mr-2 text-primary-soft" size={20} />
                                         Algorithm Characteristics
                                     </h3>
                                     <ul className="space-y-3">
                                         {[
-                                            { icon: <FiClock size={18} />, label: 'Traversal', value: 'BFS, DFS', color: 'text-indigo-400' },
-                                            { icon: <FiClock size={18} />, label: 'Representation', value: 'Adj. Matrix/List', color: 'text-indigo-400' },
+                                            { icon: <FiClock size={18} />, label: 'Traversal', value: 'BFS, DFS', color: 'text-primary-soft' },
+                                            { icon: <FiClock size={18} />, label: 'Representation', value: 'Adj. Matrix/List', color: 'text-primary-soft' },
                                             { icon: <FiLayers size={18} />, label: 'Space Complexity', value: 'O(V+E)', color: 'text-blue-400' },
                                             { icon: <FiCpu size={18} />, label: 'Connectivity', value: 'Connected, Disconnected', color: 'text-cyan-400' },
                                             { icon: <FiTarget size={18} />, label: 'Cycles', value: 'Cyclic, Acyclic', color: 'text-green-400' },
@@ -497,11 +497,11 @@ const GraphVisualizer = () => {
                                                 variants={itemVariants}
                                                 className="flex items-center gap-3 p-2 rounded-xl bg-gray-800/50 hover:bg-gray-700/50 transition duration-300"
                                             >
-                                                <div className="p-2 rounded-lg bg-gray-700/70 text-indigo-400">
+                                                <div className="p-2 rounded-lg bg-gray-700/70 text-primary-soft">
                                                     {item.icon}
                                                 </div>
                                                 <div>
-                                                    <span className="block text-sm text-gray-400">{item.label}</span>
+                                                    <span className="block text-sm text-ink-mute dark:text-ink-mute-2">{item.label}</span>
                                                     <span className={`text-lg font-semibold ${item.color}`}>{item.value}</span>
                                                 </div>
                                             </motion.li>
@@ -514,8 +514,8 @@ const GraphVisualizer = () => {
                                     variants={itemVariants}
                                     className="bg-gradient-to-br from-gray-900/80 to-gray-800/80 p-4 rounded-2xl shadow-xl border border-indigo-500/30 backdrop-blur-sm"
                                 >
-                                    <h3 className="text-xl font-semibold mb-4 text-indigo-300 tracking-wide flex items-center">
-                                        <BsGraphUp className="mr-2 text-indigo-400" size={20} />
+                                    <h3 className="text-xl font-semibold mb-4 text-primary-soft tracking-wide flex items-center">
+                                        <BsGraphUp className="mr-2 text-primary-soft" size={20} />
                                         Key Properties
                                     </h3>
                                     <ul className="space-y-3">
@@ -527,15 +527,15 @@ const GraphVisualizer = () => {
                                         ].map((item, idx) => (
                                             <motion.li key={idx} variants={itemVariants} className="flex items-start gap-3">
                                                 <div className="mt-1 min-w-[8px] h-2 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"></div>
-                                                <p className="text-gray-200">{item}</p>
+                                                <p className="text-ink dark:text-white">{item}</p>
                                             </motion.li>
                                         ))}
                                     </ul>
                                     <motion.div
                                         variants={itemVariants}
-                                        className="mt-4 p-3 rounded-xl bg-indigo-900/30 border border-indigo-500/30"
+                                        className="mt-4 p-3 rounded-xl bg-primary/10 border border-indigo-500/30"
                                     >
-                                        <p className="text-indigo-300 font-medium flex items-center">
+                                        <p className="text-primary-soft font-medium flex items-center">
                                             <FaRegLightbulb className="mr-2 text-yellow-300" size={16} />
                                             Graphs are versatile data structures for representing complex relationships and networks.
                                         </p>
@@ -548,11 +548,11 @@ const GraphVisualizer = () => {
                         {activeTab === 'code' && (
                             <div className="space-y-4">
                                 <motion.div variants={itemVariants} className="bg-gray-800/70 backdrop-blur-sm p-4 rounded-2xl shadow-xl border border-indigo-500/30">
-                                    <h3 className="text-xl font-semibold mb-4 text-indigo-300 flex items-center">
-                                        <FiCode className="mr-2 text-indigo-400" size={20} />
+                                    <h3 className="text-xl font-semibold mb-4 text-primary-soft flex items-center">
+                                        <FiCode className="mr-2 text-primary-soft" size={20} />
                                         Pseudocode
                                     </h3>
-                                    <pre className="font-mono text-sm md:text-base text-gray-200 whitespace-pre-wrap bg-gray-700/30 p-3 rounded-lg overflow-x-auto">
+                                    <pre className="font-mono text-sm md:text-base text-ink dark:text-white whitespace-pre-wrap bg-gray-700/30 p-3 rounded-lg overflow-x-auto">
                                         {pseudocode}
                                     </pre>
                                 </motion.div>
@@ -568,7 +568,7 @@ const GraphVisualizer = () => {
                                     <motion.button
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="flex items-center gap-1 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition-colors"
+                                        className="flex items-center gap-1 px-4 py-2 rounded-sm bg-primary hover:bg-primary-deep text-on-primary font-semibold text-xs py-2 px-3 transition-colors duration-150 shadow-sm transition-colors"
                                         onClick={handleShare}
                                     >
                                         <FiShare2 size={16} /> Share
@@ -592,7 +592,7 @@ const GraphVisualizer = () => {
                                                 {app.icon}
                                                 <h4 className="text-lg font-semibold text-white ml-2">{app.title}</h4>
                                             </div>
-                                            <p className="text-gray-200">{app.description}</p>
+                                            <p className="text-ink dark:text-white">{app.description}</p>
                                         </motion.div>
                                     ))}
                                 </div>
@@ -602,7 +602,7 @@ const GraphVisualizer = () => {
                         {/* Learn More Tab */}
                         {activeTab === 'learn' && (
                             <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-4">
-                                <h3 className="text-xl font-semibold mb-4 text-indigo-300">Learning Resources</h3>
+                                <h3 className="text-xl font-semibold mb-4 text-primary-soft">Learning Resources</h3>
                                 <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-3">
                                     {resources.map((resource, idx) => (
                                         <motion.div
@@ -616,7 +616,7 @@ const GraphVisualizer = () => {
                                                     <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-white hover:text-blue-300 transition-colors">
                                                         {resource.title}
                                                     </a>
-                                                    <p className="text-gray-300">{resource.description}</p>
+                                                    <p className="text-ink-mute dark:text-ink-mute-2">{resource.description}</p>
                                                 </div>
                                             </div>
                                         </motion.div>

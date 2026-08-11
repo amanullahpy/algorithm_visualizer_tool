@@ -128,7 +128,7 @@ const DFSVisualizer = () => {
     return (
         <>
             <Navbar />
-            <div className="min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900 to-black text-white flex items-center justify-center px-4 py-24 max-sm:py-20 font-sans">
+            <div className="min-h-screen bg-canvas dark:bg-canvas-night text-ink dark:text-white flex items-center justify-center px-4 py-24 max-sm:py-20 font-sans transition-colors duration-200">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -152,7 +152,11 @@ const DFSVisualizer = () => {
                                 whileTap={{ scale: 0.95 }}
                                 onClick={btn.onClick}
                                 disabled={btn.disabled}
-                                className={`flex items-center justify-center gap-2 p-4 rounded-xl text-lg font-semibold ${btn.bg} ${btn.disabled ? 'opacity-50 cursor-not-allowed' : 'hover:brightness-125'} transition-all duration-300`}
+                                className={`flex items-center justify-center gap-2 px-4 rounded-sm text-sm font-semibold h-[44px] align-self-center transition-all duration-200 ${
+            btn.bg.includes('bg-emerald-600') 
+                ? 'bg-primary text-on-primary hover:bg-primary-deep' 
+                : 'bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white'
+        } ${btn.disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
                             >
                                 {btn.icon} {btn.text}
                             </motion.button>
@@ -168,9 +172,9 @@ const DFSVisualizer = () => {
                                 value={nodeCount}
                                 onChange={e => handleNodeCountChange(parseInt(e.target.value))}
                                 disabled={searching}
-                                className="w-full accent-purple-500 cursor-pointer"
+                                className="w-full accent-primary cursor-pointer"
                             />
-                            <span className="text-xs text-gray-300">{nodeCount} nodes</span>
+                            <span className="text-xs text-ink-mute dark:text-ink-mute-2">{nodeCount} nodes</span>
                         </div>
                         <div className="flex flex-col gap-3">
                             <label className="flex items-center gap-2 text-lg font-semibold">
@@ -182,14 +186,14 @@ const DFSVisualizer = () => {
                                 max="100"
                                 value={speed}
                                 onChange={e => setSpeed(parseInt(e.target.value))}
-                                className="w-full accent-purple-500 cursor-pointer"
+                                className="w-full accent-primary cursor-pointer"
                             />
-                            <span className="text-xs text-gray-300">{speed}%</span>
+                            <span className="text-xs text-ink-mute dark:text-ink-mute-2">{speed}%</span>
                         </div>
                     </div>
 
                     {/* Visualization */}
-                    <div className="bg-gray-700/70 rounded-3xl p-6 h-[500px] relative border border-purple-600/40 overflow-hidden">
+                    <div className="bg-canvas-soft dark:bg-[#1c1c1c] rounded-lg p-6 h-[500px] relative border border-hairline dark:border-canvas-night-soft overflow-hidden transition-colors duration-200">
                         <svg className="absolute top-0 left-0 w-full h-full">
                             {edges.map((edge, idx) => {
                                 const srcNode = nodes[edge.src];
@@ -217,7 +221,7 @@ const DFSVisualizer = () => {
                                             ? 'bg-gradient-to-br from-yellow-600 to-yellow-400 shadow-yellow-500/40'
                                             : visited.has(node.id)
                                                 ? 'bg-gradient-to-br from-cyan-600 to-cyan-400 shadow-cyan-500/40'
-                                                : 'bg-gradient-to-br from-purple-600 to-purple-400 shadow-purple-500/40'
+                                                : 'bg-gradient-to-br from-indigo-600 to-indigo-400 shadow-indigo-500/40'
                                     }`}
                                 style={{ left: node.x - 24, top: node.y - 24 }}
                                 animate={{

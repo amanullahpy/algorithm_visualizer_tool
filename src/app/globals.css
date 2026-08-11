@@ -1,3 +1,355 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #ffffff;
+    color: #171717;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .dark body {
+    background-color: #171717;
+    color: #ffffff;
+  }
+}
+
+/* Supabaze Global Theme Overrides */
+
+/* 1. Page wrappers background */
+.min-h-screen.bg-gradient-to-br,
+.min-h-screen.bg-gradient-to-b {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  color: #171717 !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dark .min-h-screen.bg-gradient-to-br,
+.dark .min-h-screen.bg-gradient-to-b {
+  background-image: none !important;
+  background-color: #171717 !important;
+  color: #ffffff !important;
+}
+
+/* 2. Main containers & cards */
+.bg-gray-800\/95,
+.bg-gray-800\/90,
+.bg-gray-800\/80,
+.bg-gray-800,
+.bg-gray-900\/70,
+.bg-gradient-to-br.from-gray-800\/70,
+.bg-gradient-to-b.from-gray-900 {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  border: 1px solid #dfdfdf !important;
+  border-radius: 12px !important;
+  color: #171717 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08) !important;
+  backdrop-filter: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dark .bg-gray-800\/95,
+.dark .bg-gray-800\/90,
+.dark .bg-gray-800\/80,
+.dark .bg-gray-800,
+.dark .bg-gray-900\/70,
+.dark .bg-gradient-to-br.from-gray-800\/70,
+.dark .bg-gradient-to-b.from-gray-900 {
+  background-image: none !important;
+  background-color: #1c1c1c !important;
+  border: 1px solid #282828 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.3) !important;
+}
+
+/* Modal wrapper background override to maintain theme background */
+.bg-gray-800.rounded-3xl.shadow-2xl.p-6 {
+  background-color: #ffffff !important;
+  border: 1px solid #dfdfdf !important;
+  border-radius: 12px !important;
+  color: #171717 !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dark .bg-gray-800.rounded-3xl.shadow-2xl.p-6 {
+  background-color: #1c1c1c !important;
+  border: 1px solid #282828 !important;
+  color: #ffffff !important;
+}
+
+/* 3. Text and headings */
+h1.bg-clip-text,
+h2.bg-clip-text,
+h3.bg-clip-text {
+  background-image: none !important;
+  -webkit-text-fill-color: initial !important;
+  color: #171717 !important;
+  letter-spacing: -1.44px !important;
+  font-weight: 500 !important;
+}
+
+.dark h1.bg-clip-text,
+.dark h2.bg-clip-text,
+.dark h3.bg-clip-text {
+  color: #ffffff !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #171717 !important;
+  transition: color 0.2s ease;
+}
+
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: #ffffff !important;
+}
+
+p.text-gray-300,
+p.text-gray-400,
+span.text-gray-300,
+span.text-gray-400 {
+  color: #707070 !important;
+  transition: color 0.2s ease;
+}
+
+.dark p.text-gray-300,
+.dark p.text-gray-400,
+.dark span.text-gray-300,
+.dark span.text-gray-400 {
+  color: #9a9a9a !important;
+}
+
+p.text-gray-200,
+span.text-gray-200,
+label.text-gray-200 {
+  color: #171717 !important;
+  transition: color 0.2s ease;
+}
+
+.dark p.text-gray-200,
+.dark span.text-gray-200,
+.dark label.text-gray-200 {
+  color: #ffffff !important;
+}
+
+/* 4. Navigation tabs and menus */
+.bg-gray-800\/50 {
+  background-color: #fafafa !important;
+  border: 1px solid #dfdfdf !important;
+  border-radius: 8px !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dark .bg-gray-800\/50 {
+  background-color: #202020 !important;
+  border: 1px solid #282828 !important;
+}
+
+/* 5. Buttons */
+/* Start / Play Button (Primary Emerald) */
+button.bg-emerald-600,
+.bg-emerald-600 {
+  background-color: #3ecf8e !important;
+  color: #171717 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  border-radius: 6px !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 8px 16px !important;
+}
+button.bg-emerald-600:hover,
+.bg-emerald-600:hover {
+  background-color: #24b47e !important;
+}
+
+/* Other controls (Pause, Reset, Random, Custom) styled as Secondary Outline */
+button.bg-amber-600,
+button.bg-rose-600,
+button.bg-purple-600,
+button.bg-teal-600,
+button.bg-rose-500\/50,
+button.bg-rose-600\/50,
+button.bg-gradient-to-r.from-rose-600\/50 {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  color: #171717 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  border-radius: 6px !important;
+  border: 1px solid #c7c7c7 !important;
+  box-shadow: none !important;
+  padding: 8px 16px !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+button.bg-amber-600:hover,
+button.bg-rose-600:hover,
+button.bg-purple-600:hover,
+button.bg-teal-600:hover {
+  background-color: #fafafa !important;
+}
+
+.dark button.bg-amber-600,
+.dark button.bg-rose-600,
+.dark button.bg-purple-600,
+.dark button.bg-teal-600,
+.dark button.bg-rose-500\/50,
+.dark button.bg-rose-600\/50,
+.dark button.bg-gradient-to-r.from-rose-600\/50 {
+  background-color: #202020 !important;
+  color: #ffffff !important;
+  border: 1px solid #3c3c3c !important;
+}
+.dark button.bg-amber-600:hover,
+.dark button.bg-rose-600:hover,
+.dark button.bg-purple-600:hover,
+.dark button.bg-teal-600:hover {
+  background-color: #2a2a2a !important;
+}
+
+/* Disabled buttons */
+button:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+/* 6. Inputs & range sliders */
+input[type="text"],
+.bg-gray-700\/70 input,
+input.bg-gray-700 {
+  background-color: #ffffff !important;
+  color: #171717 !important;
+  border: 1px solid #dfdfdf !important;
+  border-radius: 6px !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dark input[type="text"],
+.dark .bg-gray-700\/70 input,
+.dark input.bg-gray-700 {
+  background-color: #1c1c1c !important;
+  color: #ffffff !important;
+  border: 1px solid #282828 !important;
+}
+
+input[type="range"] {
+  accent-color: #3ecf8e !important;
+}
+
+/* 7. Stats & info boxes */
+.bg-gray-700\/70 {
+  background-color: #fafafa !important;
+  border: 1px solid #dfdfdf !important;
+  border-radius: 8px !important;
+  color: #171717 !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dark .bg-gray-700\/70 {
+  background-color: #202020 !important;
+  border: 1px solid #282828 !important;
+  color: #ffffff !important;
+}
+
+/* 8. Visualizer Terminal (IDE Console theme in Canvas Night #1c1c1c) */
+.bg-gray-700\/70.rounded-3xl.p-4,
+.bg-gray-700\/70.h-60,
+.bg-gray-700\/70.h-96,
+div[className*="p-10 rounded-3xl border border-purple-500/30"] {
+  background-color: #1c1c1c !important;
+  border: 1px solid #202020 !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+}
+
+/* 9. Visualizer chart/bars colors mapping to accent colors */
+/* Default bars */
+.bg-gradient-to-t.from-indigo-600,
+.bg-indigo-600 {
+  background-image: none !important;
+  background-color: #707070 !important;
+  box-shadow: none !important;
+}
+
+.dark .bg-gradient-to-t.from-indigo-600,
+.dark .bg-indigo-600 {
+  background-color: #4a4a4a !important;
+}
+
+/* Active comparisons (Accent Purple) */
+.bg-gradient-to-t.from-cyan-600,
+.bg-cyan-600 {
+  background-image: none !important;
+  background-color: #6b01c2 !important;
+  box-shadow: none !important;
+}
+
+/* Swapped/Mutated updates (Accent Tomato) */
+.bg-gradient-to-t.from-rose-600,
+.bg-rose-600 {
+  background-image: none !important;
+  background-color: #ff2201 !important;
+  box-shadow: none !important;
+}
+
+/* Completed/Sorted state (Emerald Primary) */
+.bg-gradient-to-t.from-emerald-600,
+.bg-emerald-600 {
+  background-image: none !important;
+  background-color: #3ecf8e !important;
+  box-shadow: none !important;
+}
+
+/* Custom visualizer node structures (e.g. circles, squares) */
+.bg-gradient-to-br.from-purple-700,
+.from-purple-700 {
+  background-image: none !important;
+  background-color: #212121 !important;
+  border-color: #3ecf8e !important;
+  color: #ffffff !important;
+}
+
+/* Explanatory cards background (Supabaze Card Light override) */
+.relative.mt-10.mx-auto.max-w-6xl.overflow-hidden,
+.absolute.inset-0.bg-gradient-to-br.from-purple-900\/30 {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  border: 1px solid #dfdfdf !important;
+  border-radius: 12px !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dark .relative.mt-10.mx-auto.max-w-6xl.overflow-hidden,
+.dark .absolute.inset-0.bg-gradient-to-br.from-purple-900\/30 {
+  background-color: #1c1c1c !important;
+  border: 1px solid #282828 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.3) !important;
+}
+
+.absolute.-inset-\[10px\].opacity-30 {
+  display: none !important; /* Hide neon blobs */
+}
+
+/* 10. Code Block & Pseudocode style */
+.bg-gray-900,
+pre,
+code,
+.font-mono {
+  font-family: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
+}
+
+.dark pre, .bg-gray-900, .bg-gray-900 pre {
+  background-color: #1c1c1c !important;
+  border: 1px solid #202020 !important;
+  border-radius: 6px !important;
+  color: #ffffff !important;
+}

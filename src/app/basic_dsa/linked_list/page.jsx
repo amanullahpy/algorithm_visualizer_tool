@@ -122,7 +122,7 @@ const LinkedListVisualizer = () => {
     const applications = [
         { title: 'Dynamic Memory Allocation', description: 'Efficiently manages data structures where size is not known beforehand.', icon: <FiTarget size={20} className="text-pink-400" /> },
         { title: 'Implementing Stacks and Queues', description: 'Forms the basis for more complex data structures with specific access patterns.', icon: <BsGraphUp size={20} className="text-blue-400" /> },
-        { title: 'Representing Polynomials', description: 'Used to store and manipulate polynomial expressions in computer algebra systems.', icon: <FiLayers size={20} className="text-purple-400" /> },
+        { title: 'Representing Polynomials', description: 'Used to store and manipulate polynomial expressions in computer algebra systems.', icon: <FiLayers size={20} className="text-primary-soft" /> },
         { title: 'Image List', description: 'Each element in the linked list points to an image file.', icon: <FiCpu size={20} className="text-green-400" /> },
     ];
 
@@ -295,7 +295,7 @@ const LinkedListVisualizer = () => {
                     type="number"
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
-                    className="w-full p-4 rounded-xl bg-gray-700/70 border border-purple-500/50 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all duration-300 shadow-inner text-lg"
+                    className="w-full p-3 rounded-sm bg-canvas border border-hairline dark:border-canvas-night-soft text-ink dark:text-white focus:outline-none focus:ring-1 focus:ring-primary-soft transition-all duration-300 text-sm"
                     placeholder="Enter a number"
                 />
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
@@ -303,7 +303,7 @@ const LinkedListVisualizer = () => {
                         whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.3)" }}
                         whileTap={{ scale: 0.95 }}
                         onClick={insertAtHead}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-700 to-indigo-700 rounded-xl text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all duration-300"
+                        className="flex items-center justify-center gap-2 px-4 h-[44px] bg-primary hover:bg-primary-deep text-on-primary rounded-sm text-sm font-semibold transition-all duration-200 align-self-center"
                     >
                         <FaArrowLeft /> Head
                     </motion.button>
@@ -311,7 +311,7 @@ const LinkedListVisualizer = () => {
                         whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.3)" }}
                         whileTap={{ scale: 0.95 }}
                         onClick={insertAtEnd}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-purple-700 to-pink-700 rounded-xl text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all duration-300"
+                        className="flex items-center justify-center gap-2 px-4 h-[44px] bg-primary hover:bg-primary-deep text-on-primary rounded-sm text-sm font-semibold transition-all duration-200 align-self-center"
                     >
                         <FiPlus /> End
                     </motion.button>
@@ -319,7 +319,7 @@ const LinkedListVisualizer = () => {
                         whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.3)" }}
                         whileTap={{ scale: 0.95 }}
                         onClick={deleteNode}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-red-700 to-pink-700 rounded-xl text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all duration-300"
+                        className="flex items-center justify-center gap-2 px-4 h-[44px] bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-accent-tomato hover:text-accent-tomato rounded-sm text-sm font-semibold transition-all duration-200 align-self-center"
                     >
                         <FiTrash /> Delete
                     </motion.button>
@@ -327,7 +327,7 @@ const LinkedListVisualizer = () => {
                         whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.3)" }}
                         whileTap={{ scale: 0.95 }}
                         onClick={clearList}
-                        className="flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-gray-700 to-gray-600 rounded-xl text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all duration-300"
+                        className="flex items-center justify-center gap-2 px-4 h-[44px] bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-sm text-sm font-semibold transition-all duration-200 align-self-center"
                     >
                         <FaRedo /> Clear
                     </motion.button>
@@ -335,7 +335,7 @@ const LinkedListVisualizer = () => {
                         whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.3)" }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => setShowInputModal(true)}
-                        className="col-span-2 sm:col-span-4 flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-yellow-700 to-orange-700 rounded-xl text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all duration-300"
+                        className="col-span-2 sm:col-span-4 flex items-center justify-center gap-2 px-4 h-[44px] bg-white hover:bg-canvas-soft dark:bg-canvas-night-soft dark:hover:bg-canvas-night border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-sm text-sm font-semibold transition-all duration-200 align-self-center"
                     >
                         <FaEdit /> Custom List
                     </motion.button>
@@ -347,9 +347,9 @@ const LinkedListVisualizer = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="w-full max-w-6xl bg-gray-800/80 p-10 rounded-3xl border border-purple-500/30 shadow-2xl backdrop-blur-lg"
+                className="w-full max-w-6xl bg-white dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft rounded-lg shadow-sm p-6 sm:p-8 transition-colors duration-200"
             >
-                <h2 className="text-3xl font-semibold mb-8 text-purple-300 drop-shadow-md">Linked List</h2>
+                <h2 className="text-3xl font-semibold mb-8 text-primary dark:text-primary-soft drop-shadow-md">Linked List</h2>
                 <div className="flex flex-wrap gap-10 items-center justify-center">
                     <AnimatePresence>
                         {renderList().length > 0 ? (
@@ -370,7 +370,7 @@ const LinkedListVisualizer = () => {
                                             variants={arrowVariants}
                                             initial="initial"
                                             animate="animate"
-                                            className="text-purple-400"
+                                            className="text-primary-soft"
                                         >
                                             <FiArrowRight size={36} />
                                         </motion.div>
@@ -381,7 +381,7 @@ const LinkedListVisualizer = () => {
                             <motion.p
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                className="text-gray-400 text-xl font-medium"
+                                className="text-ink-mute dark:text-ink-mute-2 text-xl font-medium"
                             >
                                 List is empty. Add a node to visualize!
                             </motion.p>
@@ -398,7 +398,7 @@ const LinkedListVisualizer = () => {
                 className="mt-12 w-full max-w-6xl bg-gray-800/80 p-8 rounded-3xl border border-pink-500/30 shadow-2xl backdrop-blur-lg"
             >
                 <h2 className="text-3xl font-semibold mb-4 text-pink-300 drop-shadow-md">Operation Log</h2>
-                <p className="text-gray-200 text-lg font-medium">{operation || 'No operations yet.'}</p>
+                <p className="text-ink dark:text-white text-lg font-medium">{operation || 'No operations yet.'}</p>
             </motion.div>
 
             {/* Custom Input Modal */}
@@ -418,7 +418,7 @@ const LinkedListVisualizer = () => {
                             transition={{ duration: 0.4, type: 'spring', stiffness: 150 }}
                             className="bg-gray-800 p-8 rounded-3xl w-full max-w-md border border-indigo-500/40 shadow-2xl backdrop-blur-lg"
                         >
-                            <h3 className="text-2xl font-semibold text-indigo-300 mb-6 drop-shadow-md">Load Custom Linked List</h3>
+                            <h3 className="text-2xl font-semibold text-primary-soft mb-6 drop-shadow-md">Load Custom Linked List</h3>
                             <textarea
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
@@ -467,14 +467,14 @@ const LinkedListVisualizer = () => {
                     <motion.div
                         whileHover={{ scale: 1.1, rotate: 5 }}
                         transition={{ type: "spring", stiffness: 500 }}
-                        className="mb-4 p-4 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 shadow-lg shadow-purple-600/30"
+                        className="mb-4 p-4 rounded-full bg-primary shadow-sm"
                     >
                         <FaInfoCircle className="text-white text-3xl" />
                     </motion.div>
 
                     <motion.h2
                         variants={itemVariants}
-                        className="text-4xl md:text-5xl font-extrabold mb-4 text-center bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-indigo-400 to-pink-400 tracking-tight"
+                        className="text-4xl md:text-5xl font-extrabold mb-4 text-center text-ink dark:text-white font-medium tracking-tight"
                     >
                         Linked List Explained
                     </motion.h2>
@@ -485,7 +485,7 @@ const LinkedListVisualizer = () => {
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
-                        <p className="text-gray-200 text-lg md:text-xl leading-relaxed text-center max-w-3xl mx-auto font-light">
+                        <p className="text-ink dark:text-white text-lg md:text-xl leading-relaxed text-center max-w-3xl mx-auto font-light">
                             A linked list is a linear collection of data elements, called nodes, each pointing to the next node in the sequence, creating a chain.
                         </p>
 
@@ -495,7 +495,7 @@ const LinkedListVisualizer = () => {
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: 10 }}
-                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-indigo-900/90 text-purple-200 rounded-lg shadow-lg text-sm max-w-xs text-center"
+                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-white dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink dark:text-white rounded-lg shadow-lg text-sm max-w-xs text-center"
                                 >
                                     <FaRegLightbulb className="inline-block mr-2 text-yellow-300" size={16} />
                                     Linked lists offer dynamic sizing and efficient insertion/deletion operations
@@ -514,7 +514,7 @@ const LinkedListVisualizer = () => {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-700/30' : 'text-gray-300 hover:bg-gray-700/50'}`}
+                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-primary text-on-primary shadow-sm' : 'text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                             >
                                 <span>{tab.icon}</span>
                                 <span>{tab.label}</span>
@@ -544,30 +544,30 @@ const LinkedListVisualizer = () => {
                                 {/* Left section */}
                                 <motion.div
                                     variants={itemVariants}
-                                    className="bg-gradient-to-br from-gray-900/80 to-gray-800/80 p-6 rounded-2xl shadow-xl border border-purple-500/30 backdrop-blur-sm"
+                                    className="bg-canvas-soft dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft rounded-lg p-6 transition-colors duration-200"
                                 >
-                                    <h3 className="text-2xl font-semibold mb-6 text-purple-300 tracking-wide flex items-center">
-                                        <FiInfo className="mr-3 text-purple-400" size={20} />
+                                    <h3 className="text-2xl font-semibold mb-6 text-primary dark:text-primary-soft tracking-wide flex items-center">
+                                        <FiInfo className="mr-3 text-primary-soft" size={20} />
                                         Algorithm Characteristics
                                     </h3>
                                     <ul className="space-y-5">
                                         {[
-                                            { icon: <FiClock size={20} />, label: 'Time Complexity (Insertion)', value: 'O(1)', color: 'text-purple-400' },
-                                            { icon: <FiClock size={20} />, label: 'Time Complexity (Deletion)', value: 'O(n)', color: 'text-purple-400' },
-                                            { icon: <FiLayers size={20} />, label: 'Space Complexity', value: 'O(n)', color: 'text-indigo-400' },
+                                            { icon: <FiClock size={20} />, label: 'Time Complexity (Insertion)', value: 'O(1)', color: 'text-primary-soft' },
+                                            { icon: <FiClock size={20} />, label: 'Time Complexity (Deletion)', value: 'O(n)', color: 'text-primary-soft' },
+                                            { icon: <FiLayers size={20} />, label: 'Space Complexity', value: 'O(n)', color: 'text-primary-soft' },
                                             { icon: <FiCpu size={20} />, label: 'Dynamic Size', value: 'Yes', color: 'text-blue-400' },
                                             { icon: <FiTarget size={20} />, label: 'Non-Contiguous', value: 'Yes', color: 'text-green-400' },
                                         ].map((item, idx) => (
                                             <motion.li
                                                 key={idx}
                                                 variants={itemVariants}
-                                                className="flex items-center gap-4 p-3 rounded-xl bg-gray-800/50 hover:bg-gray-700/50 transition duration-300"
+                                                className="flex items-center gap-4 p-3 rounded-sm bg-white dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft hover:bg-canvas-soft dark:hover:bg-canvas-night transition duration-300"
                                             >
-                                                <div className="p-2 rounded-lg bg-gray-700/70 text-purple-400">
+                                                <div className="p-2 rounded-sm bg-canvas-soft dark:bg-canvas-night text-primary-soft dark:text-primary-soft">
                                                     {item.icon}
                                                 </div>
                                                 <div>
-                                                    <span className="block text-sm text-gray-400">{item.label}</span>
+                                                    <span className="block text-sm text-ink-mute dark:text-ink-mute-2">{item.label}</span>
                                                     <span className={`text-lg font-semibold ${item.color}`}>{item.value}</span>
                                                 </div>
                                             </motion.li>
@@ -578,10 +578,10 @@ const LinkedListVisualizer = () => {
                                 {/* Right section */}
                                 <motion.div
                                     variants={itemVariants}
-                                    className="bg-gradient-to-br from-gray-900/80 to-gray-800/80 p-6 rounded-2xl shadow-xl border border-purple-500/30 backdrop-blur-sm"
+                                    className="bg-canvas-soft dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft rounded-lg p-6 transition-colors duration-200"
                                 >
-                                    <h3 className="text-2xl font-semibold mb-6 text-purple-300 tracking-wide flex items-center">
-                                        <BsGraphUp className="mr-3 text-purple-400" size={20} />
+                                    <h3 className="text-2xl font-semibold mb-6 text-primary dark:text-primary-soft tracking-wide flex items-center">
+                                        <BsGraphUp className="mr-3 text-primary-soft" size={20} />
                                         Key Properties
                                     </h3>
                                     <ul className="space-y-4">
@@ -592,16 +592,16 @@ const LinkedListVisualizer = () => {
                                             "Sequential access only; random access not supported.",
                                         ].map((item, idx) => (
                                             <motion.li key={idx} variants={itemVariants} className="flex items-start gap-3">
-                                                <div className="mt-1 min-w-[8px] h-2 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full"></div>
-                                                <p className="text-gray-200">{item}</p>
+                                                <div className="mt-1 min-w-[8px] h-2 bg-primary rounded-full"></div>
+                                                <p className="text-ink dark:text-white">{item}</p>
                                             </motion.li>
                                         ))}
                                     </ul>
                                     <motion.div
                                         variants={itemVariants}
-                                        className="mt-6 p-4 rounded-xl bg-indigo-900/30 border border-indigo-500/30"
+                                        className="mt-6 p-4 rounded-sm bg-primary/10 border border-primary-soft/30 text-ink dark:text-white"
                                     >
-                                        <p className="text-indigo-300 font-medium flex items-center">
+                                        <p className="text-primary-soft font-medium flex items-center">
                                             <FaRegLightbulb className="mr-2 text-yellow-300" size={16} />
                                             Linked Lists are used when the number of elements is unknown or changes frequently
                                         </p>
@@ -613,12 +613,12 @@ const LinkedListVisualizer = () => {
                         {/* Pseudocode Tab */}
                         {activeTab === 'code' && (
                             <div className="space-y-4">
-                                <motion.div variants={itemVariants} className="bg-gray-800/70 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-indigo-500/30">
-                                    <h3 className="text-2xl font-semibold mb-4 text-indigo-300 flex items-center">
-                                        <FiCode className="mr-3 text-indigo-400" size={20} />
+                                <motion.div variants={itemVariants} className="bg-canvas-soft dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft rounded-lg p-6 transition-colors duration-200">
+                                    <h3 className="text-2xl font-semibold mb-4 text-primary-soft flex items-center">
+                                        <FiCode className="mr-3 text-primary-soft" size={20} />
                                         Pseudocode
                                     </h3>
-                                    <pre className="font-mono text-sm md:text-base text-gray-200 whitespace-pre-wrap bg-gray-700/30 p-4 rounded-lg overflow-x-auto">
+                                    <pre className="font-mono text-sm md:text-base text-ink dark:text-white whitespace-pre-wrap bg-gray-700/30 p-4 rounded-lg overflow-x-auto">
                                         {pseudocode}
                                     </pre>
                                 </motion.div>
@@ -634,7 +634,7 @@ const LinkedListVisualizer = () => {
                                     <motion.button
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition-colors"
+                                        className="flex items-center gap-2 px-5 py-3 rounded-sm bg-primary hover:bg-primary-deep text-on-primary font-semibold text-xs py-2 px-3 transition-colors duration-150 shadow-sm transition-colors"
                                         onClick={handleShare}
                                     >
                                         <FiShare2 size={16} /> Share
@@ -646,7 +646,7 @@ const LinkedListVisualizer = () => {
                         {/* Applications Tab */}
                         {activeTab === 'applications' && (
                             <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
-                                <h3 className="text-2xl font-semibold mb-4 text-purple-300">Common Applications</h3>
+                                <h3 className="text-2xl font-semibold mb-4 text-primary dark:text-primary-soft">Common Applications</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     {applications.map((app, idx) => (
                                         <motion.div
@@ -658,7 +658,7 @@ const LinkedListVisualizer = () => {
                                                 {app.icon}
                                                 <h4 className="text-lg font-semibold text-white ml-2">{app.title}</h4>
                                             </div>
-                                            <p className="text-gray-200">{app.description}</p>
+                                            <p className="text-ink dark:text-white">{app.description}</p>
                                         </motion.div>
                                     ))}
                                 </div>
@@ -668,7 +668,7 @@ const LinkedListVisualizer = () => {
                         {/* Learn More Tab */}
                         {activeTab === 'learn' && (
                             <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
-                                <h3 className="text-2xl font-semibold mb-4 text-indigo-300">Learning Resources</h3>
+                                <h3 className="text-2xl font-semibold mb-4 text-primary-soft">Learning Resources</h3>
                                 <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-4">
                                     {resources.map((resource, idx) => (
                                         <motion.div
@@ -682,7 +682,7 @@ const LinkedListVisualizer = () => {
                                                     <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-white hover:text-blue-300 transition-colors">
                                                         {resource.title}
                                                     </a>
-                                                    <p className="text-gray-300">{resource.description}</p>
+                                                    <p className="text-ink-mute dark:text-ink-mute-2">{resource.description}</p>
                                                 </div>
                                             </div>
                                         </motion.div>

@@ -173,13 +173,13 @@ const MergeSortVisualizer = () => {
     return (
         <>
             <Navbar />
-            <div className="min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900 to-black text-white flex items-center justify-center px-4 py-24 max-sm:py-20 font-sans">
+            <div className="min-h-screen bg-canvas dark:bg-canvas-night text-ink dark:text-white flex items-center justify-center px-4 py-24 max-sm:py-20 font-sans transition-colors duration-200">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="w-full max-w-7xl bg-gray-800/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-indigo-600/40"
                 >
-                    <h1 className="text-5xl font-extrabold mb-10 text-center bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                    <h1 className="text-5xl font-extrabold mb-10 text-center text-ink dark:text-white font-medium">
                         Merge Sort Visualizer
                     </h1>
 
@@ -214,7 +214,7 @@ const MergeSortVisualizer = () => {
                                 value={arraySize}
                                 onChange={e => !sorting && (setArraySize(parseInt(e.target.value)), generateRandomArray())}
                                 disabled={sorting}
-                                className="w-full accent-indigo-500"
+                                className="w-full accent-primary"
                             />
                         </div>
                         <div className="flex flex-col gap-3">
@@ -227,7 +227,7 @@ const MergeSortVisualizer = () => {
                                 max="100"
                                 value={speed}
                                 onChange={e => setSpeed(parseInt(e.target.value))}
-                                className="w-full accent-indigo-500"
+                                className="w-full accent-primary"
                             />
                         </div>
                     </div>
@@ -244,7 +244,7 @@ const MergeSortVisualizer = () => {
                         </div>
                         <div className="bg-gray-700/70 p-5 rounded-xl">
                             <span className="font-semibold">Status: </span>
-                            <span className={completed ? 'text-emerald-400' : sorting ? 'text-amber-400' : 'text-gray-400'}>
+                            <span className={completed ? 'text-emerald-400' : sorting ? 'text-amber-400' : 'text-ink-mute dark:text-ink-mute-2'}>
                                 {completed ? 'Sorted' : sorting ? 'Sorting' : 'Idle'}
                             </span>
                         </div>
@@ -260,7 +260,7 @@ const MergeSortVisualizer = () => {
                                 animate={{ y: currentIndices.includes(index) ? -10 : 0 }}
                             >
                                 {array.length <= 16 && (
-                                    <span className="text-white text-xs font-mono absolute top-1 left-1/2 -translate-x-1/2">{value}</span>
+                                    <span className="text-ink dark:text-white text-xs font-mono absolute top-1 left-1/2 -translate-x-1/2">{value}</span>
                                 )}
                             </motion.div>
                         ))}
@@ -269,12 +269,12 @@ const MergeSortVisualizer = () => {
                     {/* Enhanced Merge Tree Visualization */}
                     {mergeTree.length > 0 && (
                         <div className="bg-gray-700/70 rounded-3xl p-6 border border-indigo-600/40 overflow-x-auto">
-                            <h3 className="text-xl font-semibold text-indigo-300 mb-6">Merge Tree (Divide & Conquer)</h3>
+                            <h3 className="text-xl font-semibold text-primary-soft mb-6">Merge Tree (Divide & Conquer)</h3>
                             <div className="space-y-8">
                                 {mergeTree.map((level, levelIdx) => (
                                     level && ( // Guard clause to ensure level is defined
                                         <div key={levelIdx} className="flex flex-col items-center">
-                                            <span className="text-sm text-gray-400 mb-2">Level {levelIdx}</span>
+                                            <span className="text-sm text-ink-mute dark:text-ink-mute-2 mb-2">Level {levelIdx}</span>
                                             <div className="flex flex-wrap gap-6 justify-center">
                                                 {level.map((node, nodeIdx) => (
                                                     <motion.div
@@ -285,16 +285,16 @@ const MergeSortVisualizer = () => {
                                                     >
                                                         {/* Connector Line */}
                                                         {levelIdx > 0 && (
-                                                            <div className="absolute -top-6 left-1/2 w-px h-6 bg-indigo-400/50" />
+                                                            <div className="absolute -top-6 left-1/2 w-px h-6 bg-primary/50" />
                                                         )}
-                                                        <div className="text-xs text-gray-200 mb-2">
+                                                        <div className="text-xs text-ink dark:text-white mb-2">
                                                             [{node.start}-{node.end}]
                                                         </div>
                                                         <div className="flex gap-2 flex-wrap">
                                                             {node.values.map((val, idx) => (
                                                                 <span
                                                                     key={idx}
-                                                                    className="bg-indigo-500/80 text-white text-xs px-2 py-1 rounded-full shadow-md"
+                                                                    className="bg-primary text-white text-xs px-2 py-1 rounded-full shadow-md"
                                                                 >
                                                                     {val}
                                                                 </span>
@@ -328,7 +328,7 @@ const MergeSortVisualizer = () => {
                                     animate={{ scale: 1 }}
                                     exit={{ scale: 0.9 }}
                                 >
-                                    <h2 className="text-3xl font-bold mb-4 text-indigo-400">Custom Array Input</h2>
+                                    <h2 className="text-3xl font-bold mb-4 text-primary-soft">Custom Array Input</h2>
                                     <input
                                         type="text"
                                         value={customInput}
@@ -337,7 +337,7 @@ const MergeSortVisualizer = () => {
                                         className="w-full p-4 bg-gray-700 rounded-lg text-white border border-indigo-600/40 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
                                     />
                                     {inputError && <p className="text-rose-400 text-sm mt-2">{inputError}</p>}
-                                    <p className="text-gray-300 text-sm mt-2 mb-4">Enter positive numbers (max 32)</p>
+                                    <p className="text-ink-mute dark:text-ink-mute-2 text-sm mt-2 mb-4">Enter positive numbers (max 32)</p>
                                     <div className="flex gap-4 justify-end">
                                         <motion.button
                                             whileHover={{ scale: 1.05 }}

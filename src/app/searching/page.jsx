@@ -92,23 +92,23 @@ export default function SearchingAlgorithmsPage() {
     return (
         <>
             <Navbar />
-            <div className="min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900 to-black text-white flex flex-col font-sans">
+            <div className="min-h-screen bg-canvas dark:bg-canvas-night text-ink dark:text-white flex flex-col font-sans transition-colors duration-200">
                 {/* Hero Section */}
                 <div className="relative overflow-hidden">
                     <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
                     <div className="relative py-24 md:py-32 px-4 flex items-center justify-center">
                         <div className="text-center max-w-3xl mx-auto space-y-6">
-                            <div className="inline-block p-2 bg-purple-500/20 rounded-full mb-4">
-                                <FaSearch className="text-3xl text-purple-400" />
+                            <div className="inline-block p-2 bg-primary/10 text-primary-soft rounded-full mb-4">
+                                <FaSearch className="text-3xl text-primary-soft" />
                             </div>
                             <h1 className="text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-300 to-pink-400">
                                 Searching Algorithms
                             </h1>
-                            <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">
+                            <p className="text-ink-mute dark:text-ink-mute-2 text-lg md:text-xl max-w-2xl mx-auto">
                                 Discover and visualize how searching algorithms efficiently locate elements in various data structures.
                             </p>
                             <div className="pt-4">
-                                <a href="#explore" className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 transition-colors px-6 py-3 rounded-lg font-medium">
+                                <a href="#explore" className="inline-flex items-center gap-2 bg-primary hover:bg-primary-deep text-on-primary transition-colors px-6 py-3 rounded-lg font-medium">
                                     Explore Algorithms
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                                         <path fillRule="evenodd" d="M16.707 10.293a1 1 0 010 1.414l-6 6a1 1 0 01-1.414 0l-6-6a1 1 0 111.414-1.414L9 14.586V3a1 1 0 012 0v11.586l4.293-4.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -125,21 +125,21 @@ export default function SearchingAlgorithmsPage() {
                     <div className="flex flex-wrap justify-center gap-2 mb-12">
                         <button
                             onClick={() => setActiveTab('algorithms')}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'algorithms' ? 'bg-purple-600 text-white' : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50'}`}
+                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'algorithms' ? 'bg-primary text-on-primary' : 'bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                         >
                             <FaCode />
                             Algorithms
                         </button>
                         <button
                             onClick={() => setActiveTab('complexity')}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'complexity' ? 'bg-purple-600 text-white' : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50'}`}
+                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'complexity' ? 'bg-primary text-on-primary' : 'bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                         >
                             <FaChartBar />
                             Complexity
                         </button>
                         <button
                             onClick={() => setActiveTab('applicability')}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'applicability' ? 'bg-purple-600 text-white' : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50'}`}
+                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'applicability' ? 'bg-primary text-on-primary' : 'bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                         >
                             <FaInfoCircle />
                             Applicability
@@ -155,16 +155,16 @@ export default function SearchingAlgorithmsPage() {
                                     <Link
                                         key={algo.name}
                                         href={algo.path}
-                                        className="group bg-gradient-to-br from-gray-800/80 to-purple-900/30 p-6 rounded-xl hover:from-purple-900/50 hover:to-pink-900/30 transition-all duration-300 border border-purple-500/20 hover:border-purple-400/50 hover:shadow-lg hover:shadow-purple-500/10"
+                                        className="group bg-white dark:bg-canvas-night-soft p-6 border border-hairline dark:border-canvas-night-soft rounded-lg hover:bg-canvas-soft hover:shadow-sm transition-all duration-200"
                                     >
                                         <div className="flex items-center justify-between">
-                                            <h2 className="text-xl font-semibold group-hover:text-purple-300 transition-colors">{algo.name}</h2>
-                                            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-purple-500/20 group-hover:bg-purple-500/40 transition-colors">
-                                                <FaEye className="text-purple-400" />
+                                            <h2 className="text-xl font-semibold group-hover:text-primary dark:text-primary-soft transition-colors">{algo.name}</h2>
+                                            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary-soft group-hover:bg-purple-500/40 transition-colors">
+                                                <FaEye className="text-primary-soft" />
                                             </div>
                                         </div>
-                                        <p className="text-gray-400 mt-3 mb-4 text-sm line-clamp-2">{algo.description}</p>
-                                        <div className="text-xs text-purple-400/80 bg-purple-900/30 py-1 px-3 rounded-full inline-block">
+                                        <p className="text-ink-mute dark:text-ink-mute-2 mt-3 mb-4 text-sm line-clamp-2">{algo.description}</p>
+                                        <div className="text-xs text-primary-soft/80 bg-primary/10 text-primary-soft py-1 px-3 rounded-full inline-block">
                                             Best for: {algo.useCase}
                                         </div>
                                     </Link>
@@ -178,18 +178,18 @@ export default function SearchingAlgorithmsPage() {
                         <div className="space-y-8">
                             <div className="text-center max-w-2xl mx-auto mb-8">
                                 <h2 className="text-3xl font-bold mb-4">Time & Space Complexity</h2>
-                                <p className="text-gray-300">Compare the efficiency of different searching algorithms across scenarios</p>
+                                <p className="text-ink-mute dark:text-ink-mute-2">Compare the efficiency of different searching algorithms across scenarios</p>
                             </div>
-                            <div className="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-purple-500/20">
+                            <div className="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-hairline dark:border-canvas-night-soft">
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
-                                            <tr className="bg-purple-900/30">
-                                                <th className="p-4 border-b border-purple-500/20 rounded-tl-lg">Algorithm</th>
-                                                <th className="p-4 border-b border-purple-500/20">Best Case</th>
-                                                <th className="p-4 border-b border-purple-500/20">Average Case</th>
-                                                <th className="p-4 border-b border-purple-500/20">Worst Case</th>
-                                                <th className="p-4 border-b border-purple-500/20 rounded-tr-lg">Space</th>
+                                            <tr className="bg-primary/10 text-primary-soft">
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tl-lg">Algorithm</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Best Case</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Average Case</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Worst Case</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tr-lg">Space</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -201,13 +201,13 @@ export default function SearchingAlgorithmsPage() {
                                                     <td className={`p-4 border-b border-purple-500/10 font-medium ${index === complexityData.length - 1 ? 'rounded-bl-lg' : ''}`}>
                                                         {algo.name}
                                                     </td>
-                                                    <td className={`p-4 border-b border-purple-500/10 ${algo.best === 'O(1)' ? 'text-green-400' : 'text-gray-300'}`}>
+                                                    <td className={`p-4 border-b border-purple-500/10 ${algo.best === 'O(1)' ? 'text-green-400' : 'text-ink-mute dark:text-ink-mute-2'}`}>
                                                         {algo.best}
                                                     </td>
-                                                    <td className={`p-4 border-b border-purple-500/10 ${algo.average.includes('log') ? 'text-blue-400' : algo.average === 'O(n)' ? 'text-orange-400' : 'text-gray-300'}`}>
+                                                    <td className={`p-4 border-b border-purple-500/10 ${algo.average.includes('log') ? 'text-blue-400' : algo.average === 'O(n)' ? 'text-orange-400' : 'text-ink-mute dark:text-ink-mute-2'}`}>
                                                         {algo.average}
                                                     </td>
-                                                    <td className={`p-4 border-b border-purple-500/10 ${algo.worst.includes('log') ? 'text-blue-400' : algo.worst.includes('n') ? 'text-orange-400' : 'text-gray-300'}`}>
+                                                    <td className={`p-4 border-b border-purple-500/10 ${algo.worst.includes('log') ? 'text-blue-400' : algo.worst.includes('n') ? 'text-orange-400' : 'text-ink-mute dark:text-ink-mute-2'}`}>
                                                         {algo.worst}
                                                     </td>
                                                     <td className={`p-4 border-b border-purple-500/10 ${index === complexityData.length - 1 ? 'rounded-br-lg' : ''}`}>
@@ -227,16 +227,16 @@ export default function SearchingAlgorithmsPage() {
                         <div className="space-y-8">
                             <div className="text-center max-w-2xl mx-auto mb-8">
                                 <h2 className="text-3xl font-bold mb-4">Algorithm Applicability</h2>
-                                <p className="text-gray-300">Understand where each searching algorithm performs best</p>
+                                <p className="text-ink-mute dark:text-ink-mute-2">Understand where each searching algorithm performs best</p>
                             </div>
-                            <div className="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-purple-500/20">
+                            <div className="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-hairline dark:border-canvas-night-soft">
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
-                                            <tr className="bg-purple-900/30">
-                                                <th className="p-4 border-b border-purple-500/20 rounded-tl-lg">Algorithm</th>
-                                                <th className="p-4 border-b border-purple-500/20">Applicable To</th>
-                                                <th className="p-4 border-b border-purple-500/20 rounded-tr-lg">Notes</th>
+                                            <tr className="bg-primary/10 text-primary-soft">
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tl-lg">Algorithm</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Applicable To</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tr-lg">Notes</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -248,10 +248,10 @@ export default function SearchingAlgorithmsPage() {
                                                     <td className={`p-4 border-b border-purple-500/10 font-medium ${index === applicabilityData.length - 1 ? 'rounded-bl-lg' : ''}`}>
                                                         {algo.name}
                                                     </td>
-                                                    <td className={`p-4 border-b border-purple-500/10 ${algo.applicable.includes('Sorted') ? 'text-green-400' : 'text-gray-300'}`}>
+                                                    <td className={`p-4 border-b border-purple-500/10 ${algo.applicable.includes('Sorted') ? 'text-green-400' : 'text-ink-mute dark:text-ink-mute-2'}`}>
                                                         {algo.applicable}
                                                     </td>
-                                                    <td className={`p-4 border-b border-purple-500/10 text-gray-400 ${index === applicabilityData.length - 1 ? 'rounded-br-lg' : ''}`}>
+                                                    <td className={`p-4 border-b border-purple-500/10 text-ink-mute dark:text-ink-mute-2 ${index === applicabilityData.length - 1 ? 'rounded-br-lg' : ''}`}>
                                                         {algo.notes}
                                                     </td>
                                                 </tr>
@@ -265,7 +265,7 @@ export default function SearchingAlgorithmsPage() {
                 </div>
 
                 {/* Footer */}
-                <footer className="bg-gray-800 text-gray-400 text-center p-6 mt-auto">
+                <footer className="bg-gray-800 text-ink-mute dark:text-ink-mute-2 text-center p-6 mt-auto">
                     © {new Date().getFullYear()} Searching Algorithm Visualizer. All rights reserved.
                 </footer>
             </div>

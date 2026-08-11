@@ -83,7 +83,7 @@ export default function DSAContentPage() {
             name: 'Array',
             application: 'Image Processing',
             description: 'Efficiently stores pixel data to allow for easy image manipulation.',
-            icon: <FaTable className="text-indigo-400" />
+            icon: <FaTable className="text-primary-soft" />
         },
         {
             name: 'Stack',
@@ -101,7 +101,7 @@ export default function DSAContentPage() {
             name: 'Binary Search Tree',
             application: 'Expression Trees',
             description: 'Calculates expressions efficiently by structural representation.',
-            icon: <FaTree className="text-indigo-400" />
+            icon: <FaTree className="text-primary-soft" />
         },
         {
             name: 'Hash Table',
@@ -119,7 +119,7 @@ export default function DSAContentPage() {
             name: 'B-Tree',
             application: 'Database Indexing',
             description: 'Optimizes database querying with balanced tree structures, minimizing disk access.',
-            icon: <FaDatabase className="text-indigo-400" />
+            icon: <FaDatabase className="text-primary-soft" />
         }
     ];
 
@@ -168,7 +168,7 @@ export default function DSAContentPage() {
                     <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400 tracking-tight drop-shadow-lg">
                         Unlocking Data Structures & Algorithms
                     </h1>
-                    <p className="text-gray-200 text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto font-light">
+                    <p className="text-ink dark:text-white text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto font-light">
                         A journey through data manipulation, optimization, and algorithmic thinking.
                     </p>
                     <motion.a
@@ -192,13 +192,13 @@ export default function DSAContentPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: "easeInOut" }}
-                    className="flex flex-wrap justify-center gap-4 mb-12 bg-gray-800/50 p-2 rounded-xl backdrop-blur-md border border-cyan-500/20"
+                    className="flex flex-wrap justify-center gap-4 mb-12 bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft p-2 rounded-xl backdrop-blur-md border border-cyan-500/20"
                 >
                     <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => setActiveTab('data_structures')}
-                        className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'data_structures' ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg' : 'bg-gray-800/70 text-gray-300 hover:bg-gray-700/50'}`}
+                        className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'data_structures' ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg' : 'bg-gray-800/70 text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                     >
                         <FaList /> Data Structures
                     </motion.button>
@@ -206,7 +206,7 @@ export default function DSAContentPage() {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => setActiveTab('applications')}
-                        className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'applications' ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg' : 'bg-gray-800/70 text-gray-300 hover:bg-gray-700/50'}`}
+                        className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'applications' ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg' : 'bg-gray-800/70 text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                     >
                         <FaChartBar /> Applications
                     </motion.button>
@@ -214,7 +214,7 @@ export default function DSAContentPage() {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => setActiveTab('complexity')}
-                        className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'complexity' ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg' : 'bg-gray-800/70 text-gray-300 hover:bg-gray-700/50'}`}
+                        className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'complexity' ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg' : 'bg-gray-800/70 text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                     >
                         <FaTable /> Complexity
                     </motion.button>
@@ -243,7 +243,7 @@ export default function DSAContentPage() {
                                                 <FaEye className="text-teal-400" />
                                             </motion.div>
                                         </div>
-                                        <p className="text-gray-300 mt-3 mb-4 text-sm line-clamp-3">{ds.description}</p>
+                                        <p className="text-ink-mute dark:text-ink-mute-2 mt-3 mb-4 text-sm line-clamp-3">{ds.description}</p>
                                         <div className="text-xs text-teal-400/80 bg-teal-900/30 py-1 px-3 rounded-full inline-block">
                                             Best for: {ds.useCase}
                                         </div>
@@ -275,7 +275,7 @@ export default function DSAContentPage() {
                                             </motion.div>
                                         </div>
                                         <p className="text-teal-300 mt-2 font-medium">{app.application}</p>
-                                        <p className="text-gray-300 mt-3 text-sm">{app.description}</p>
+                                        <p className="text-ink-mute dark:text-ink-mute-2 mt-3 text-sm">{app.description}</p>
                                         <div className="mt-auto"></div> 
                                     </div>
                                 </motion.div>
@@ -291,14 +291,14 @@ export default function DSAContentPage() {
                             <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-teal-400">
                                 Time Complexity Analysis
                             </h2>
-                            <p className="text-gray-300 font-light">Explore the best, average, and worst-case scenarios for common data structure operations.</p>
+                            <p className="text-ink-mute dark:text-ink-mute-2 font-light">Explore the best, average, and worst-case scenarios for common data structure operations.</p>
                         </div>
                         <div className="bg-gray-800/70 rounded-xl p-4 md:p-6 border border-cyan-500/20 backdrop-blur-md shadow-lg">
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left border-collapse">
                                     <thead>
                                         <tr className="bg-cyan-900/30">
-                                            <th className="p-4 border-b border-cyan-500/20 rounded-tl-lg font-semibold text-gray-200">Operation</th>
+                                            <th className="p-4 border-b border-cyan-500/20 rounded-tl-lg font-semibold text-ink dark:text-white">Operation</th>
                                             <th className="p-4 border-b border-cyan-500/20 font-semibold text-green-300">Best Case</th>
                                             <th className="p-4 border-b border-cyan-500/20 font-semibold text-yellow-300">Average Case</th>
                                             <th className="p-4 border-b border-cyan-500/20 rounded-tr-lg font-semibold text-red-300">Worst Case</th>
@@ -326,7 +326,7 @@ export default function DSAContentPage() {
             </div>
 
             {/* Footer */}
-            <footer className="bg-gray-800/90 text-gray-400 text-center p-6 mt-auto border-t border-cyan-500/20 backdrop-blur-sm">
+            <footer className="bg-gray-800/90 text-ink-mute dark:text-ink-mute-2 text-center p-6 mt-auto border-t border-cyan-500/20 backdrop-blur-sm">
                 © {new Date().getFullYear()} Data Structures & Applications. All rights reserved.
             </footer>
         </div>

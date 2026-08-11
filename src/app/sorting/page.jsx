@@ -94,23 +94,23 @@ export default function SortingAlgorithmsPage() {
     return (
         <>
             <Navbar />
-            <div className="min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900 to-black text-white flex flex-col font-sans">
+            <div className="min-h-screen bg-canvas dark:bg-canvas-night text-ink dark:text-white flex flex-col font-sans transition-colors duration-200">
                 {/* Hero Section with Animated Background */}
                 <div className="relative overflow-hidden">
                     <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
                     <div className="relative py-24 md:py-32 px-4 flex items-center justify-center">
                         <div className="text-center max-w-3xl mx-auto space-y-6">
-                            <div className="inline-block p-2 bg-indigo-500/20 rounded-full mb-4">
-                                <FaSort className="text-3xl text-indigo-400" />
+                            <div className="inline-block p-2 bg-primary/10 text-primary-soft rounded-full mb-4">
+                                <FaSort className="text-3xl text-primary-soft" />
                             </div>
                             <h1 className="text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
                                 Sorting Algorithms
                             </h1>
-                            <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">
+                            <p className="text-ink-mute dark:text-ink-mute-2 text-lg md:text-xl max-w-2xl mx-auto">
                                 Explore, visualize, and understand the inner workings of various sorting algorithms through interactive demonstrations
                             </p>
                             <div className="pt-4">
-                                <a href="#explore" className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 transition-colors px-6 py-3 rounded-lg font-medium">
+                                <a href="#explore" className="inline-flex items-center gap-2 bg-primary hover:bg-primary-deep text-on-primary transition-colors px-6 py-3 rounded-lg font-medium">
                                     Explore Algorithms
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                                         <path fillRule="evenodd" d="M16.707 10.293a1 1 0 010 1.414l-6 6a1 1 0 01-1.414 0l-6-6a1 1 0 111.414-1.414L9 14.586V3a1 1 0 012 0v11.586l4.293-4.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -127,7 +127,7 @@ export default function SortingAlgorithmsPage() {
                     <div className="flex flex-wrap justify-center gap-2 mb-12">
                         <button
                             onClick={() => setActiveTab('algorithms')}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'algorithms' ? 'bg-indigo-600 text-white' : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50'
+                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'algorithms' ? 'bg-primary text-on-primary' : 'bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'
                                 }`}
                         >
                             <FaCode />
@@ -135,7 +135,7 @@ export default function SortingAlgorithmsPage() {
                         </button>
                         <button
                             onClick={() => setActiveTab('complexity')}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'complexity' ? 'bg-indigo-600 text-white' : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50'
+                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'complexity' ? 'bg-primary text-on-primary' : 'bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'
                                 }`}
                         >
                             <FaChartBar />
@@ -143,7 +143,7 @@ export default function SortingAlgorithmsPage() {
                         </button>
                         <button
                             onClick={() => setActiveTab('stability')}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'stability' ? 'bg-indigo-600 text-white' : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50'
+                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'stability' ? 'bg-primary text-on-primary' : 'bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'
                                 }`}
                         >
                             <FaInfoCircle />
@@ -160,16 +160,16 @@ export default function SortingAlgorithmsPage() {
                                     <Link
                                         key={algo.name}
                                         href={algo.path}
-                                        className="group bg-gradient-to-br from-gray-800/80 to-indigo-900/30 p-6 rounded-xl hover:from-indigo-900/50 hover:to-purple-900/30 transition-all duration-300 border border-indigo-500/20 hover:border-indigo-400/50 hover:shadow-lg hover:shadow-indigo-500/10"
+                                        className="group bg-white dark:bg-canvas-night-soft p-6 border border-hairline dark:border-canvas-night-soft rounded-lg hover:bg-canvas-soft hover:shadow-sm transition-all duration-200"
                                     >
                                         <div className="flex items-center justify-between">
-                                            <h2 className="text-xl font-semibold group-hover:text-indigo-300 transition-colors">{algo.name}</h2>
-                                            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-indigo-500/20 group-hover:bg-indigo-500/40 transition-colors">
-                                                <FaEye className="text-indigo-400" />
+                                            <h2 className="text-xl font-semibold group-hover:text-primary-soft transition-colors">{algo.name}</h2>
+                                            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary-soft group-hover:bg-indigo-500/40 transition-colors">
+                                                <FaEye className="text-primary-soft" />
                                             </div>
                                         </div>
-                                        <p className="text-gray-400 mt-3 mb-4 text-sm line-clamp-2">{algo.description}</p>
-                                        <div className="text-xs text-indigo-400/80 bg-indigo-900/30 py-1 px-3 rounded-full inline-block">
+                                        <p className="text-ink-mute dark:text-ink-mute-2 mt-3 mb-4 text-sm line-clamp-2">{algo.description}</p>
+                                        <div className="text-xs text-primary-soft/80 bg-primary/10 text-primary-soft py-1 px-3 rounded-full inline-block">
                                             Best for: {algo.useCase}
                                         </div>
                                     </Link>
@@ -183,18 +183,18 @@ export default function SortingAlgorithmsPage() {
                         <div className="space-y-8">
                             <div className="text-center max-w-2xl mx-auto mb-8">
                                 <h2 className="text-3xl font-bold mb-4">Time & Space Complexity</h2>
-                                <p className="text-gray-300">Compare the algorithmic efficiency of different sorting methods across various scenarios</p>
+                                <p className="text-ink-mute dark:text-ink-mute-2">Compare the algorithmic efficiency of different sorting methods across various scenarios</p>
                             </div>
-                            <div className="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-indigo-500/20">
+                            <div className="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-hairline dark:border-canvas-night-soft">
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
-                                            <tr className="bg-indigo-900/30">
-                                                <th className="p-4 border-b border-indigo-500/20 rounded-tl-lg">Algorithm</th>
-                                                <th className="p-4 border-b border-indigo-500/20">Best Case</th>
-                                                <th className="p-4 border-b border-indigo-500/20">Average Case</th>
-                                                <th className="p-4 border-b border-indigo-500/20">Worst Case</th>
-                                                <th className="p-4 border-b border-indigo-500/20 rounded-tr-lg">Space</th>
+                                            <tr className="bg-primary/10 text-primary-soft">
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tl-lg">Algorithm</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Best Case</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Average Case</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Worst Case</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tr-lg">Space</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -209,19 +209,19 @@ export default function SortingAlgorithmsPage() {
                                                         {algo.name}
                                                     </td>
                                                     <td className={`p-4 border-b border-indigo-500/10 ${algo.best === 'O(n)' ? 'text-green-400' :
-                                                        algo.best.includes('log') ? 'text-blue-400' : 'text-gray-300'
+                                                        algo.best.includes('log') ? 'text-blue-400' : 'text-ink-mute dark:text-ink-mute-2'
                                                         }`}>
                                                         {algo.best}
                                                     </td>
                                                     <td className={`p-4 border-b border-indigo-500/10 ${algo.average === 'O(n)' ? 'text-green-400' :
                                                         algo.average.includes('log') ? 'text-blue-400' :
-                                                            algo.average.includes('²') ? 'text-orange-400' : 'text-gray-300'
+                                                            algo.average.includes('²') ? 'text-orange-400' : 'text-ink-mute dark:text-ink-mute-2'
                                                         }`}>
                                                         {algo.average}
                                                     </td>
                                                     <td className={`p-4 border-b border-indigo-500/10 ${algo.worst === 'O(n)' ? 'text-green-400' :
                                                         algo.worst.includes('log') ? 'text-blue-400' :
-                                                            algo.worst.includes('²') ? 'text-orange-400' : 'text-gray-300'
+                                                            algo.worst.includes('²') ? 'text-orange-400' : 'text-ink-mute dark:text-ink-mute-2'
                                                         }`}>
                                                         {algo.worst}
                                                     </td>
@@ -242,16 +242,16 @@ export default function SortingAlgorithmsPage() {
                         <div className="space-y-8">
                             <div className="text-center max-w-2xl mx-auto mb-8">
                                 <h2 className="text-3xl font-bold mb-4">Algorithm Stability</h2>
-                                <p className="text-gray-300">Understand the stability properties of different sorting algorithms</p>
+                                <p className="text-ink-mute dark:text-ink-mute-2">Understand the stability properties of different sorting algorithms</p>
                             </div>
-                            <div className="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-indigo-500/20">
+                            <div className="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-hairline dark:border-canvas-night-soft">
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
-                                            <tr className="bg-indigo-900/30">
-                                                <th className="p-4 border-b border-indigo-500/20 rounded-tl-lg">Algorithm</th>
-                                                <th className="p-4 border-b border-indigo-500/20">Stable</th>
-                                                <th className="p-4 border-b border-indigo-500/20 rounded-tr-lg">Notes</th>
+                                            <tr className="bg-primary/10 text-primary-soft">
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tl-lg">Algorithm</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Stable</th>
+                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tr-lg">Notes</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -268,7 +268,7 @@ export default function SortingAlgorithmsPage() {
                                                     <td className={`p-4 border-b border-indigo-500/10 ${algo.stable === 'Yes' ? 'text-green-400' : 'text-red-400'}`}>
                                                         {algo.stable}
                                                     </td>
-                                                    <td className={`p-4 border-b border-indigo-500/10 text-gray-400 ${index === stabilityData.length - 1 ? 'rounded-br-lg' : ''}`}>
+                                                    <td className={`p-4 border-b border-indigo-500/10 text-ink-mute dark:text-ink-mute-2 ${index === stabilityData.length - 1 ? 'rounded-br-lg' : ''}`}>
                                                         {algo.notes}
                                                     </td>
                                                 </tr>
@@ -280,7 +280,7 @@ export default function SortingAlgorithmsPage() {
                         </div>
                     )}
                 </div>
-                <footer className="bg-gray-800 text-gray-400 text-center p-6 mt-auto">
+                <footer className="bg-gray-800 text-ink-mute dark:text-ink-mute-2 text-center p-6 mt-auto">
                     © {new Date().getFullYear()} Sorting Algorithm Visualizer. All rights reserved.
                 </footer>
             </div>

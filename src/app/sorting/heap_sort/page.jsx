@@ -216,7 +216,7 @@ const HeapSortVisualizer = () => {
                     animate={{ opacity: 1, y: 0 }}
                     className="max-w-7xl mx-auto bg-gray-800/90 rounded-3xl shadow-2xl p-8 border border-indigo-600/40 overflow-hidden"
                 >
-                    <h1 className="text-4xl md:text-5xl font-extrabold mb-10 text-center bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                    <h1 className="text-4xl md:text-5xl font-extrabold mb-10 text-center text-ink dark:text-white font-medium">
                         Heap Sort Visualizer
                     </h1>
 
@@ -228,7 +228,7 @@ const HeapSortVisualizer = () => {
                             { icon: <FaRedo />, text: 'Reset', onClick: handleReset, bg: 'bg-rose-600' },
                             { icon: <FaRandom />, text: 'Random', onClick: generateRandomArray, disabled: sorting, bg: 'bg-purple-600' },
                             { icon: <FaEdit />, text: 'Custom', onClick: () => setShowInputModal(true), disabled: sorting, bg: 'bg-teal-600' },
-                            { icon: null, text: isMaxHeap ? 'Max Heap' : 'Min Heap', onClick: handleHeapToggle, disabled: sorting, bg: 'bg-indigo-600' },
+                            { icon: null, text: isMaxHeap ? 'Max Heap' : 'Min Heap', onClick: handleHeapToggle, disabled: sorting, bg: 'bg-primary' },
                         ].map((btn, idx) => (
                             <motion.button
                                 key={idx}
@@ -246,7 +246,7 @@ const HeapSortVisualizer = () => {
                     {/* Sliders */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                         <div>
-                            <label className="flex items-center gap-2 text-lg font-semibold text-indigo-300">
+                            <label className="flex items-center gap-2 text-lg font-semibold text-primary dark:text-primary-soft">
                                 <FaChartBar /> Size
                             </label>
                             <input
@@ -256,12 +256,12 @@ const HeapSortVisualizer = () => {
                                 value={arraySize}
                                 onChange={(e) => !sorting && (setArraySize(parseInt(e.target.value)), generateRandomArray())}
                                 disabled={sorting}
-                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary"
                             />
-                            <span className="text-sm text-gray-400">{array.length} elements</span>
+                            <span className="text-sm text-ink-mute dark:text-ink-mute-2">{array.length} elements</span>
                         </div>
                         <div>
-                            <label className="flex items-center gap-2 text-lg font-semibold text-indigo-300">
+                            <label className="flex items-center gap-2 text-lg font-semibold text-primary dark:text-primary-soft">
                                 <MdSpeed /> Speed
                             </label>
                             <input
@@ -270,9 +270,9 @@ const HeapSortVisualizer = () => {
                                 max="100"
                                 value={speed}
                                 onChange={(e) => setSpeed(parseInt(e.target.value))}
-                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary"
                             />
-                            <span className="text-sm text-gray-400">{speed}%</span>
+                            <span className="text-sm text-ink-mute dark:text-ink-mute-2">{speed}%</span>
                         </div>
                     </div>
 
@@ -281,7 +281,7 @@ const HeapSortVisualizer = () => {
                         {[
                             { label: 'Comparisons', value: comparisons, color: 'text-cyan-400' },
                             { label: 'Swaps', value: swaps, color: 'text-rose-400' },
-                            { label: 'Status', value: completed ? 'Sorted' : sorting ? 'Sorting' : 'Idle', color: completed ? 'text-emerald-400' : sorting ? 'text-amber-400' : 'text-gray-400' },
+                            { label: 'Status', value: completed ? 'Sorted' : sorting ? 'Sorting' : 'Idle', color: completed ? 'text-emerald-400' : sorting ? 'text-amber-400' : 'text-ink-mute dark:text-ink-mute-2' },
                         ].map((stat, idx) => (
                             <motion.div
                                 key={idx}
@@ -289,7 +289,7 @@ const HeapSortVisualizer = () => {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                             >
-                                <span className="font-semibold text-gray-300">{stat.label}: </span>
+                                <span className="font-semibold text-ink-mute dark:text-ink-mute-2">{stat.label}: </span>
                                 <span className={`font-bold ${stat.color}`}>{stat.value}</span>
                             </motion.div>
                         ))}
@@ -308,7 +308,7 @@ const HeapSortVisualizer = () => {
                                 }}
                                 transition={{ duration: 0.3 }}
                             >
-                                <span className="text-white text-xs md:text-sm font-mono absolute top-1 left-1/2 transform -translate-x-1/2 drop-shadow">
+                                <span className="text-ink dark:text-white text-xs md:text-sm font-mono absolute top-1 left-1/2 transform -translate-x-1/2 drop-shadow">
                                     {value}
                                 </span>
                             </motion.div>
@@ -323,11 +323,11 @@ const HeapSortVisualizer = () => {
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.2 }}
                         >
-                            <h3 className="text-xl font-semibold text-indigo-400 mb-4">{isMaxHeap ? 'Max Heap' : 'Min Heap'} Structure</h3>
+                            <h3 className="text-xl font-semibold text-primary-soft mb-4">{isMaxHeap ? 'Max Heap' : 'Min Heap'} Structure</h3>
                             <div className="space-y-12">
                                 {heapTree.map((level, levelIdx) => (
                                     <div key={levelIdx} className="flex flex-col items-center">
-                                        <span className="text-sm text-gray-400 mb-2">Level {levelIdx}</span>
+                                        <span className="text-sm text-ink-mute dark:text-ink-mute-2 mb-2">Level {levelIdx}</span>
                                         <div className="flex gap-6 flex-wrap justify-center">
                                             {level.map((node, nodeIdx) => (
                                                 <motion.div
@@ -369,7 +369,7 @@ const HeapSortVisualizer = () => {
                                     animate={{ scale: 1, y: 0 }}
                                     exit={{ scale: 0.9, y: 20 }}
                                 >
-                                    <h2 className="text-2xl font-bold mb-4 text-indigo-400">Custom Array Input</h2>
+                                    <h2 className="text-2xl font-bold mb-4 text-primary-soft">Custom Array Input</h2>
                                     <input
                                         type="text"
                                         value={customInput}
@@ -378,7 +378,7 @@ const HeapSortVisualizer = () => {
                                         className="w-full p-3 bg-gray-700 rounded-lg text-white border border-indigo-600/40 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
                                     />
                                     {inputError && <p className="text-rose-400 text-sm mt-2">{inputError}</p>}
-                                    <p className="text-gray-400 text-sm mt-2">Enter numbers 0-999 (max 31) separated by commas or spaces.</p>
+                                    <p className="text-ink-mute dark:text-ink-mute-2 text-sm mt-2">Enter numbers 0-999 (max 31) separated by commas or spaces.</p>
                                     <div className="flex gap-4 justify-end mt-4">
                                         <motion.button
                                             whileHover={{ scale: 1.05 }}

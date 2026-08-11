@@ -86,7 +86,7 @@ const BucketSortExplanation = () => {
     const applications = [
         { title: 'Uniform Data Sorting', description: 'Efficient for uniformly distributed data.', icon: <FiTarget size={20} className="text-teal-400" /> },
         { title: 'Floating-Point Numbers', description: 'Sorts decimals by mapping to buckets.', icon: <BsGraphUp size={20} className="text-blue-400" /> },
-        { title: 'Preprocessing Step', description: 'Used in hybrid algorithms for large datasets.', icon: <FiLayers size={20} className="text-indigo-400" /> },
+        { title: 'Preprocessing Step', description: 'Used in hybrid algorithms for large datasets.', icon: <FiLayers size={20} className="text-primary-soft" /> },
         { title: 'Parallel Sorting', description: 'Buckets can be processed independently.', icon: <FiCpu size={20} className="text-green-400" /> },
     ];
 
@@ -102,21 +102,10 @@ const BucketSortExplanation = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative mt-10 mx-auto max-w-6xl overflow-hidden"
+            className="relative mt-10 mx-auto max-w-6xl overflow-hidden bg-white dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft rounded-lg p-6 md:p-10 transition-colors duration-200 shadow-sm"
         >
-            {/* Glass morphism background with animated gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-900/30 via-teal-800/20 to-green-900/30 rounded-3xl backdrop-blur-lg z-0">
-                <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute -inset-[10px] opacity-30">
-                        <div className="absolute top-0 -left-40 w-80 h-80 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-                        <div className="absolute top-0 -right-40 w-80 h-80 bg-teal-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-                        <div className="absolute bottom-40 left-20 w-80 h-80 bg-green-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
-                    </div>
-                </div>
-            </div>
-
             {/* Content container */}
-            <div className="relative z-10 p-6 md:p-10 backdrop-blur-sm">
+            <div className="relative z-10">
                 {/* Header section with lightning icon */}
                 <motion.div
                     variants={containerVariants}
@@ -145,7 +134,7 @@ const BucketSortExplanation = () => {
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
-                        <p className="text-gray-200 text-lg md:text-xl leading-relaxed text-center max-w-3xl mx-auto font-light">
+                        <p className="text-ink dark:text-white text-lg md:text-xl leading-relaxed text-center max-w-3xl mx-auto font-light">
                             Bucket Sort <span className="text-blue-300 font-semibold">distributes elements</span> into buckets based on their value range, sorts each bucket individually (often using insertion sort), and <span className="text-teal-300 font-semibold">concatenates</span> them back into the array.
                         </p>
 
@@ -174,7 +163,7 @@ const BucketSortExplanation = () => {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-gradient-to-r from-blue-600 to-teal-600 text-white shadow-lg shadow-blue-700/30' : 'text-gray-300 hover:bg-gray-700/50'}`}
+                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeTab === tab.id ? 'bg-gradient-to-r from-blue-600 to-teal-600 text-white shadow-lg shadow-blue-700/30' : 'text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
                             >
                                 <span>{tab.icon}</span>
                                 <span>{tab.label}</span>
@@ -214,19 +203,19 @@ const BucketSortExplanation = () => {
                                         {[
                                             { icon: <FiClock size={20} />, label: 'Time Complexity', value: 'O(n + k) best, O(n²) worst', color: 'text-blue-400' },
                                             { icon: <FiLayers size={20} />, label: 'Space Complexity', value: 'O(n + k)', color: 'text-teal-400' },
-                                            { icon: <FiCpu size={20} />, label: 'Stability', value: 'Yes (with stable sort)', color: 'text-indigo-400' },
+                                            { icon: <FiCpu size={20} />, label: 'Stability', value: 'Yes (with stable sort)', color: 'text-primary-soft' },
                                             { icon: <FiTarget size={20} />, label: 'Adaptive', value: 'Yes', color: 'text-green-400' },
                                         ].map((item, idx) => (
                                             <motion.li
                                                 key={idx}
                                                 variants={itemVariants}
-                                                className="flex items-center gap-4 p-3 rounded-xl bg-gray-800/50 hover:bg-gray-700/50 transition duration-300"
+                                                className="flex items-center gap-4 p-3 rounded-sm bg-white dark:bg-canvas-night border border-hairline dark:border-canvas-night-soft hover:bg-canvas-soft dark:hover:bg-canvas-night transition duration-300"
                                             >
                                                 <div className="p-2 rounded-lg bg-gray-700/70 text-blue-400">
                                                     {item.icon}
                                                 </div>
                                                 <div>
-                                                    <span className="block text-sm text-gray-400">{item.label}</span>
+                                                    <span className="block text-sm text-ink-mute dark:text-ink-mute-2">{item.label}</span>
                                                     <span className={`text-lg font-semibold ${item.color}`}>{item.value}</span>
                                                 </div>
                                             </motion.li>
@@ -252,7 +241,7 @@ const BucketSortExplanation = () => {
                                         ].map((item, idx) => (
                                             <motion.li key={idx} variants={itemVariants} className="flex items-start gap-3">
                                                 <div className="mt-1 min-w-[8px] h-2 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full"></div>
-                                                <p className="text-gray-200">{item}</p>
+                                                <p className="text-ink dark:text-white">{item}</p>
                                             </motion.li>
                                         ))}
                                     </ul>
@@ -277,7 +266,7 @@ const BucketSortExplanation = () => {
                                         <FiCode className="mr-3 text-teal-400" size={20} />
                                         Pseudocode
                                     </h3>
-                                    <pre className="font-mono text-sm md:text-base text-gray-200 whitespace-pre-wrap bg-gray-700/30 p-4 rounded-lg overflow-x-auto">
+                                    <pre className="font-mono text-sm md:text-base text-ink dark:text-white whitespace-pre-wrap bg-gray-700/30 p-4 rounded-lg overflow-x-auto">
                                         {pseudocode}
                                     </pre>
                                 </motion.div>
@@ -311,13 +300,13 @@ const BucketSortExplanation = () => {
                                         <motion.div
                                             key={idx}
                                             variants={itemVariants}
-                                            className="bg-gray-800/70 backdrop-blur-sm p-5 rounded-2xl border border-teal-500/30 hover:border-teal-500/50 transition-all duration-300"
+                                            className="bg-white dark:bg-canvas-night-soft p-5 border border-hairline dark:border-canvas-night-soft rounded-lg hover:border-primary-soft/50 hover:shadow-sm transition-all duration-200"
                                         >
                                             <div className="flex items-center mb-3">
                                                 {app.icon}
-                                                <h4 className="text-lg font-semibold text-white ml-2">{app.title}</h4>
+                                                <h4 className="text-lg font-semibold text-ink dark:text-white ml-2">{app.title}</h4>
                                             </div>
-                                            <p className="text-gray-200">{app.description}</p>
+                                            <p className="text-ink dark:text-white">{app.description}</p>
                                         </motion.div>
                                     ))}
                                 </div>
@@ -333,15 +322,15 @@ const BucketSortExplanation = () => {
                                         <motion.div
                                             key={idx}
                                             variants={itemVariants}
-                                            className="bg-gray-800/70 backdrop-blur-sm p-5 rounded-2xl border border-teal-500/30 hover:border-teal-500/50 transition-all duration-300"
+                                            className="bg-white dark:bg-canvas-night-soft p-5 border border-hairline dark:border-canvas-night-soft rounded-lg hover:border-primary-soft/50 hover:shadow-sm transition-all duration-200"
                                         >
                                             <div className="flex items-start gap-3">
-                                                <IoMdSchool className="text-xl text-blue-400 mt-1" />
+                                                <IoMdSchool className="text-xl text-primary mt-1" />
                                                 <div>
-                                                    <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-white hover:text-teal-300 transition-colors">
+                                                    <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold text-ink dark:text-white hover:text-primary dark:hover:text-primary-soft transition-colors">
                                                         {resource.title}
                                                     </a>
-                                                    <p className="text-gray-300">{resource.description}</p>
+                                                    <p className="text-ink-mute dark:text-ink-mute-2">{resource.description}</p>
                                                 </div>
                                             </div>
                                         </motion.div>
