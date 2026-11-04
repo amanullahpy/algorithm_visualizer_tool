@@ -2,41 +2,82 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiHome, FiInfo, FiBook, FiMessageSquare, FiChevronDown, FiSun, FiMoon } from 'react-icons/fi';
+import { FiMenu, FiX, FiHome, FiChevronDown, FiSun, FiMoon } from 'react-icons/fi';
 import { FaSort, FaSearch, FaTable } from 'react-icons/fa';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { Logo } from '@/components/brand';
+
+const GlobalSearchDialog = dynamic(
+  () => import('./common/GlobalSearchDialog').then((mod) => mod.GlobalSearchDialog),
+  { ssr: false }
+);
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [openCategory, setOpenCategory] = useState(null);
     const [theme, setTheme] = useState('light');
     const drawerRef = useRef(null);
 
-    // Initial theme detection
+    // Global keyboard shortcut Ctrl+K / Cmd+K listener
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                setIsSearchOpen((prev) => !prev);
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, []);
+
+    // Initial theme detection and system theme listener
     useEffect(() => {
         const root = window.document.documentElement;
-        const initialTheme = root.classList.contains('dark') ? 'dark' : 'light';
-        setTheme(initialTheme);
+        const isDark = root.classList.contains('dark');
+        setTheme(isDark ? 'dark' : 'light');
+
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const handleSystemThemeChange = (e) => {
+            const saved = localStorage.getItem('theme');
+            if (!saved) {
+                if (e.matches) {
+                    root.classList.add('dark');
+                    setTheme('dark');
+                } else {
+                    root.classList.remove('dark');
+                    setTheme('light');
+                }
+            }
+        };
+
+        mediaQuery.addEventListener('change', handleSystemThemeChange);
+        return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
     }, []);
 
     // Theme toggle handler
     const toggleTheme = () => {
         const root = window.document.documentElement;
-        if (theme === 'light') {
+        const nextTheme = theme === 'light' ? 'dark' : 'light';
+        if (nextTheme === 'dark') {
             root.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
-            setTheme('dark');
         } else {
             root.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
-            setTheme('light');
         }
+        try {
+            localStorage.setItem('theme', nextTheme);
+        } catch {
+            // Ignore localStorage quota or privacy restrictions
+        }
+        setTheme(nextTheme);
+        window.dispatchEvent(new CustomEvent('theme-changed', { detail: nextTheme }));
     };
 
     // Handle scroll effect
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 50);
+        const handleScroll = () => setScrolled(window.scrollY > 30);
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -102,7 +143,10 @@ const Navbar = () => {
                 { name: 'Doubly Linked Lists', path: '/basic_dsa/doubly_linked_list' },
                 { name: 'Stacks', path: '/basic_dsa/stack' },
                 { name: 'Queues', path: '/basic_dsa/queue' },
+                { name: 'Circular Queue', path: '/basic_dsa/circular_queue' },
+                { name: 'Priority Queue', path: '/basic_dsa/priority_queue' },
                 { name: 'Binary Trees', path: '/basic_dsa/binary_tree' },
+                { name: 'AVL Tree', path: '/trees/avl_tree' },
                 { name: 'Hash Tables', path: '/basic_dsa/hash_table' },
                 { name: 'Graphs', path: '/basic_dsa/graph_list_matrix' },
                 { name: 'B-Trees', path: '/basic_dsa/b_tree' },
@@ -123,87 +167,87 @@ const Navbar = () => {
             <header
                 className={`fixed w-full top-0 z-50 transition-all duration-300 border-b ${
                     scrolled
-                        ? 'bg-white/90 dark:bg-[#171717]/90 shadow-sm border-hairline dark:border-canvas-night-soft'
-                        : 'bg-white/50 dark:bg-[#171717]/50 border-transparent'
-                } backdrop-blur-md text-ink dark:text-white`}
+                        ? 'bg-surface/90 shadow-sm border-border'
+                        : 'bg-surface/60 border-transparent'
+                } backdrop-blur-md text-text-primary`}
             >
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
-                    {/* Logo and company name */}
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-3.5">
+                    {/* Logo and brand name */}
                     <motion.div
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 0, x: -16 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5 }}
+                        transition={{ duration: 0.4 }}
                         className="flex items-center"
                     >
-                        <Link href="/" className="flex items-center gap-3">
-                            <motion.div
-                                whileHover={{ rotate: 360, scale: 1.1 }}
-                                transition={{ duration: 0.5 }}
-                                className="w-8 h-8 rounded-sm bg-primary flex items-center justify-center shadow-sm"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    className="w-5 h-5 text-on-primary"
-                                    stroke="currentColor"
-                                    strokeWidth="2.5"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                >
-                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                                </svg>
-                            </motion.div>
-                            <span className="text-xl font-semibold tracking-tight text-ink dark:text-white">
-                                AlgoViz.
-                            </span>
-                        </Link>
+                        <Logo variant="primary" size="md" href="/" withSubtitle={false} />
                     </motion.div>
 
                     {/* Desktop Navigation Links */}
-                    <div className="hidden lg:flex items-center gap-8">
+                    <nav className="hidden lg:flex items-center gap-8" aria-label="Main Navigation">
                         {menuItems.map((item, index) => (
                             <Link
                                 key={index}
                                 href={item.link}
-                                className="text-xs font-semibold text-ink-mute dark:text-ink-mute-2 hover:text-primary dark:hover:text-primary-soft transition-colors duration-150"
+                                className="text-xs font-semibold text-text-secondary hover:text-primary transition-colors duration-150"
                             >
                                 {item.name}
                             </Link>
                         ))}
-                    </div>
+                    </nav>
 
-                    {/* Right menu side buttons */}
+                    {/* Right action controls */}
                     <motion.div
-                        initial={{ opacity: 0, x: 20 }}
+                        initial={{ opacity: 0, x: 16 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="flex items-center gap-3"
+                        transition={{ duration: 0.4 }}
+                        className="flex items-center gap-2 sm:gap-2.5"
                     >
-                        {/* Theme Toggle Switch */}
-                        <motion.button
-                            whileTap={{ scale: 0.95 }}
-                            onClick={toggleTheme}
-                            className="text-ink dark:text-white p-1.5 rounded-sm hover:bg-canvas-soft dark:hover:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft transition-all shadow-sm flex items-center justify-center"
-                            aria-label="Toggle light/dark theme"
+                        {/* Global Search Button Trigger */}
+                        <button
+                            type="button"
+                            onClick={() => setIsSearchOpen(true)}
+                            className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-md bg-surface hover:bg-surface-hover border border-border text-xs text-text-muted hover:text-text-primary transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            aria-label="Search algorithms (Ctrl+K)"
+                            title="Search algorithms (Ctrl+K)"
                         >
-                            {theme === 'light' ? <FiMoon size={16} /> : <FiSun size={16} />}
-                        </motion.button>
+                            <FaSearch className="w-3.5 h-3.5 text-primary shrink-0" />
+                            <span className="hidden md:inline text-text-secondary text-xs">Search...</span>
+                            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.2 text-[10px] font-mono text-text-muted bg-background border border-border rounded">
+                                Ctrl K
+                            </kbd>
+                        </button>
+
+                        {/* Theme Toggle Button */}
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            className="text-text-primary p-2 rounded-md hover:bg-surface-hover border border-border transition-colors shadow-sm flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+                            title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+                        >
+                            {theme === 'light' ? (
+                                <FiMoon className="w-4 h-4 text-text-secondary" />
+                            ) : (
+                                <FiSun className="w-4 h-4 text-accent-pivot" />
+                            )}
+                        </button>
 
                         <Link
                             href="/sorting"
-                            className="hidden sm:inline-flex items-center justify-center bg-primary hover:bg-primary-deep text-on-primary text-xs font-semibold px-4 py-2 rounded-sm transition-colors duration-200"
+                            className="hidden sm:inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-semibold px-4 py-2 rounded-md transition-colors duration-150 shadow-sm"
                         >
                             Explore Visualizers
                         </Link>
                         
-                        <motion.button
-                            whileTap={{ scale: 0.95 }}
+                        <button
+                            type="button"
                             onClick={() => setIsOpen(!isOpen)}
-                            className="text-ink dark:text-white p-1.5 rounded-sm hover:bg-canvas-soft dark:hover:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft transition-all shadow-sm"
-                            aria-label="Toggle navigation menu"
+                            className="text-text-primary p-2 rounded-md hover:bg-surface-hover border border-border transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                            aria-expanded={isOpen}
                         >
-                            {isOpen ? <FiX size={20} /> : <FiMenu size={20} />}
-                        </motion.button>
+                            {isOpen ? <FiX className="w-4.5 h-4.5" /> : <FiMenu className="w-4.5 h-4.5" />}
+                        </button>
                     </motion.div>
                 </div>
             </header>
@@ -215,73 +259,73 @@ const Navbar = () => {
                         {/* Overlay backdrop */}
                         <motion.div
                             initial={{ opacity: 0 }}
-                            animate={{ opacity: 0.3 }}
+                            animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.2 }}
-                            className="fixed inset-0 bg-ink z-50"
+                            className="fixed inset-0 bg-overlay backdrop-blur-sm z-50"
                             onClick={() => setIsOpen(false)}
+                            aria-hidden="true"
                         />
-                        {/* Drawer Content wrapper */}
-                        <motion.div
+                        {/* Drawer Content */}
+                        <motion.aside
                             ref={drawerRef}
                             initial={{ x: '100%' }}
                             animate={{ x: 0 }}
                             exit={{ x: '100%' }}
-                            transition={{ duration: 0.3, ease: 'easeOut' }}
-                            className="fixed top-0 right-0 h-full w-80 max-w-full bg-white dark:bg-canvas-night shadow-2xl z-50 overflow-y-auto border-l border-hairline dark:border-canvas-night-soft transition-colors duration-200"
+                            transition={{ duration: 0.25, ease: 'easeOut' }}
+                            className="fixed top-0 right-0 h-full w-80 max-w-full bg-surface shadow-2xl z-50 overflow-y-auto border-l border-border transition-colors duration-200"
+                            aria-label="Mobile Navigation Drawer"
                         >
-                            <div className="flex flex-col p-6 space-y-6">
+                            <div className="flex flex-col p-5 space-y-5">
                                 {/* Header controls */}
-                                <div className="flex justify-between items-center pb-4 border-b border-hairline dark:border-canvas-night-soft">
-                                    <span className="text-sm font-semibold tracking-tight">Navigation</span>
-                                    <motion.button
-                                        whileTap={{ scale: 0.95 }}
+                                <div className="flex justify-between items-center pb-3 border-b border-border">
+                                    <span className="text-sm font-semibold tracking-tight text-text-primary">Navigation</span>
+                                    <button
+                                        type="button"
                                         onClick={() => setIsOpen(false)}
-                                        className="text-ink dark:text-white p-1.5 rounded-sm hover:bg-canvas-soft dark:hover:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft transition-all"
+                                        className="text-text-primary p-1.5 rounded-md hover:bg-surface-hover border border-border transition-colors"
+                                        aria-label="Close menu"
                                     >
-                                        <FiX size={18} />
-                                    </motion.button>
+                                        <FiX className="w-4 h-4" />
+                                    </button>
                                 </div>
 
-                                {/* Main links */}
-                                <div className="space-y-2">
+                                {/* Main navigation links */}
+                                <div className="space-y-1.5">
                                     {menuItems.map((item, index) => (
-                                        <motion.div
-                                            key={index}
-                                            initial={{ opacity: 0, x: 10 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: index * 0.05 }}
-                                        >
+                                        <div key={index}>
                                             <Link
                                                 href={item.link}
                                                 onClick={() => setIsOpen(false)}
-                                                className="flex items-center gap-3 p-3 rounded-sm hover:bg-canvas-soft dark:hover:bg-canvas-night-soft text-ink dark:text-white transition-all duration-150"
+                                                className="flex items-center gap-3 p-2.5 rounded-md hover:bg-surface-hover text-text-primary transition-colors text-xs font-semibold"
                                             >
-                                                <span className="text-primary-soft">{item.icon}</span>
-                                                <span className="text-xs font-semibold">{item.name}</span>
+                                                <span className="text-primary">{item.icon}</span>
+                                                <span>{item.name}</span>
                                             </Link>
-                                        </motion.div>
+                                        </div>
                                     ))}
                                 </div>
 
-                                {/* Algorithms Drawer Sections */}
-                                <div className="pt-4 border-t border-hairline dark:border-canvas-night-soft">
-                                    <h3 className="text-[10px] font-bold uppercase tracking-wider text-ink-mute dark:text-ink-mute-2 mb-3">Algorithms Catalog</h3>
+                                {/* Algorithms Drawer Catalog */}
+                                <div className="pt-3 border-t border-border">
+                                    <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-muted mb-3">Algorithms Catalog</h3>
                                     <div className="space-y-2">
                                         {categories.map((category, catIndex) => (
                                             <div key={catIndex}>
                                                 <button
+                                                    type="button"
                                                     onClick={() =>
                                                         setOpenCategory(openCategory === category.name ? null : category.name)
                                                     }
-                                                    className="flex items-center justify-between w-full p-3 rounded-sm bg-canvas-soft dark:bg-canvas-night-soft hover:bg-canvas-soft/80 dark:hover:bg-canvas-night-soft/80 text-ink dark:text-white transition-all duration-150 shadow-sm border border-hairline dark:border-canvas-night-soft"
+                                                    className="flex items-center justify-between w-full p-2.5 rounded-md bg-surface hover:bg-surface-hover text-text-primary transition-colors shadow-sm border border-border text-xs font-semibold"
+                                                    aria-expanded={openCategory === category.name}
                                                 >
-                                                    <div className="flex items-center gap-3">
-                                                        <span className="text-primary-soft">{category.icon}</span>
-                                                        <span className="text-xs font-semibold">{category.name}</span>
+                                                    <div className="flex items-center gap-2.5">
+                                                        <span className="text-primary">{category.icon}</span>
+                                                        <span>{category.name}</span>
                                                     </div>
                                                     <FiChevronDown
-                                                        className={`text-ink-mute dark:text-ink-mute-2 transition-transform duration-200 ${
+                                                        className={`w-3.5 h-3.5 text-text-muted transition-transform duration-200 ${
                                                             openCategory === category.name ? 'rotate-180' : ''
                                                         }`}
                                                     />
@@ -294,16 +338,16 @@ const Navbar = () => {
                                                             animate={{ height: 'auto', opacity: 1 }}
                                                             exit={{ height: 0, opacity: 0 }}
                                                             transition={{ duration: 0.2 }}
-                                                            className="pl-4 mt-2 space-y-1 overflow-hidden"
+                                                            className="pl-3 mt-1.5 space-y-1 overflow-hidden"
                                                         >
                                                             {category.algorithms.map((algo, algoIndex) => (
                                                                 <Link
                                                                     key={algoIndex}
                                                                     href={algo.path}
                                                                     onClick={() => setIsOpen(false)}
-                                                                    className="flex items-center py-2 px-3 text-xs text-ink-mute dark:text-ink-mute-2 hover:text-primary dark:hover:text-primary-soft hover:bg-canvas-soft dark:hover:bg-canvas-night-soft rounded-sm transition-all duration-150"
+                                                                    className="flex items-center py-1.5 px-2.5 text-xs text-text-secondary hover:text-primary hover:bg-surface-hover rounded-md transition-colors"
                                                                 >
-                                                                    <span className="h-1.5 w-1.5 rounded-full bg-primary mr-3" />
+                                                                    <span className="h-1.5 w-1.5 rounded-full bg-primary mr-2.5" />
                                                                     {algo.name}
                                                                 </Link>
                                                             ))}
@@ -315,10 +359,18 @@ const Navbar = () => {
                                     </div>
                                 </div>
                             </div>
-                        </motion.div>
+                        </motion.aside>
                     </>
                 )}
             </AnimatePresence>
+
+            {/* Global Search Dialog Modal */}
+            {isSearchOpen && (
+                <GlobalSearchDialog
+                    isOpen={isSearchOpen}
+                    onClose={() => setIsSearchOpen(false)}
+                />
+            )}
         </>
     );
 };

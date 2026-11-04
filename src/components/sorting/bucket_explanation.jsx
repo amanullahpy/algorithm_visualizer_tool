@@ -144,7 +144,7 @@ const BucketSortExplanation = () => {
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: 10 }}
-                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-blue-900/90 text-blue-200 rounded-lg shadow-lg text-sm max-w-xs text-center"
+                                    className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-surface text-primary border border-border rounded-lg shadow-lg text-sm max-w-xs text-center"
                                 >
                                     <FaRegLightbulb className="inline-block mr-2 text-yellow-300" size={16} />
                                     Efficient for uniform distributions, adaptive to data
@@ -240,16 +240,16 @@ const BucketSortExplanation = () => {
                                             "Adaptive to input distribution",
                                         ].map((item, idx) => (
                                             <motion.li key={idx} variants={itemVariants} className="flex items-start gap-3">
-                                                <div className="mt-1 min-w-[8px] h-2 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full"></div>
+                                                <div className="mt-1 min-w-[8px] h-2 bg-primary rounded-full"></div>
                                                 <p className="text-ink dark:text-white">{item}</p>
                                             </motion.li>
                                         ))}
                                     </ul>
                                     <motion.div
                                         variants={itemVariants}
-                                        className="mt-6 p-4 rounded-xl bg-blue-900/30 border border-blue-500/30"
+                                        className="mt-6 p-4 rounded-xl bg-primary/10 border border-primary/20"
                                     >
-                                        <p className="text-blue-300 font-medium flex items-center">
+                                        <p className="text-primary font-medium flex items-center">
                                             <FaRegLightbulb className="mr-2 text-yellow-300" size={16} />
                                             Best for uniform data distributions
                                         </p>
@@ -274,7 +274,7 @@ const BucketSortExplanation = () => {
                                     <motion.button
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium transition-colors"
+                                        className="flex items-center gap-2 px-5 py-3 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-medium transition-colors"
                                         onClick={handleCopy}
                                     >
                                         <FiCopy size={16} /> Copy

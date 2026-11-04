@@ -9,32 +9,127 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#3ecf8e",
-        "primary-deep": "#24b47e",
-        "primary-soft": "#4ade80",
-        ink: "#171717",
-        "ink-secondary": "#212121",
-        "ink-mute": "#707070",
-        "ink-mute-2": "#9a9a9a",
-        "ink-faint": "#b2b2b2",
-        "on-primary": "#171717",
+        // Core semantic tokens
+        background: "var(--background)",
+        surface: {
+          DEFAULT: "var(--surface)",
+          hover: "var(--surface-hover)",
+        },
+        card: {
+          DEFAULT: "var(--card)",
+          hover: "var(--card-hover)",
+        },
+        popover: "var(--popover)",
+        overlay: "var(--overlay)",
+        border: {
+          DEFAULT: "var(--border)",
+          strong: "var(--border-strong)",
+          focus: "var(--border-focus)",
+        },
+
+        // Text semantic tokens
+        "text-primary": "var(--text-primary)",
+        "text-secondary": "var(--text-secondary)",
+        "text-muted": "var(--text-muted)",
+        "text-inverse": "var(--text-inverse)",
+
+        // Brand / Primary Emerald
+        primary: {
+          DEFAULT: "var(--primary)",
+          hover: "var(--primary-hover)",
+          foreground: "var(--primary-foreground)",
+          light: "var(--primary-light)",
+          border: "var(--primary-border)",
+        },
+
+        // Visualizer State Accents
+        "accent-default": {
+          DEFAULT: "var(--accent-default)",
+          bg: "var(--accent-default-bg)",
+          text: "var(--accent-default-text)",
+        },
+        "accent-compare": {
+          DEFAULT: "var(--accent-compare)",
+          hover: "var(--accent-compare-hover)",
+          bg: "var(--accent-compare-bg)",
+          text: "var(--accent-compare-text)",
+          border: "var(--accent-compare-border)",
+        },
+        "accent-swap": {
+          DEFAULT: "var(--accent-swap)",
+          hover: "var(--accent-swap-hover)",
+          bg: "var(--accent-swap-bg)",
+          text: "var(--accent-swap-text)",
+          border: "var(--accent-swap-border)",
+        },
+        "accent-sorted": {
+          DEFAULT: "var(--accent-sorted)",
+          hover: "var(--accent-sorted-hover)",
+          bg: "var(--accent-sorted-bg)",
+          text: "var(--accent-sorted-text)",
+          border: "var(--accent-sorted-border)",
+        },
+        "accent-pivot": {
+          DEFAULT: "var(--accent-pivot)",
+          hover: "var(--accent-pivot-hover)",
+          bg: "var(--accent-pivot-bg)",
+          text: "var(--accent-pivot-text)",
+          border: "var(--accent-pivot-border)",
+        },
+        "accent-active": {
+          DEFAULT: "var(--accent-active)",
+          hover: "var(--accent-active-hover)",
+          bg: "var(--accent-active-bg)",
+          text: "var(--accent-active-text)",
+          border: "var(--accent-active-border)",
+        },
+
+        // Semantic Green Visualizer Tokens
+        "viz-default": "var(--viz-default)",
+        "viz-active": "var(--viz-active)",
+        "viz-comparing": "var(--viz-comparing)",
+        "viz-moving": "var(--viz-moving)",
+        "viz-sorted": "var(--viz-sorted)",
+        "viz-pivot": "var(--viz-pivot)",
+        "viz-inactive": "var(--viz-inactive)",
+        "viz-found": "var(--viz-found)",
+
+        // Technical Canvas
+        canvas: {
+          DEFAULT: "var(--canvas-bg)",
+          soft: "var(--surface)",
+          grid: "var(--canvas-grid)",
+          border: "var(--canvas-border)",
+          night: "#090d16",
+          "night-soft": "#0f172a",
+        },
+
+        // Code / Pseudocode
+        code: {
+          DEFAULT: "var(--code-bg)",
+          border: "var(--code-border)",
+          highlight: "var(--code-highlight)",
+        },
+
+        // Legacy compatibility mappings
+        ink: {
+          DEFAULT: "var(--text-primary)",
+          secondary: "var(--text-secondary)",
+          mute: "var(--text-muted)",
+          "mute-2": "var(--text-muted)",
+          faint: "var(--border-strong)",
+        },
+        "on-primary": "var(--primary-foreground)",
         "on-dark": "#ffffff",
-        canvas: "#ffffff",
-        "canvas-soft": "#fafafa",
-        "canvas-night": "#1c1c1c",
-        "canvas-night-soft": "#202020",
-        hairline: "#dfdfdf",
-        "hairline-strong": "#c7c7c7",
-        "hairline-cool": "#ededed",
-        "hairline-cool-2": "#efefef",
-        "hairline-cool-3": "#d4d4d4",
-        "accent-purple": "#6b01c2",
-        "accent-violet": "#644fc1",
-        "accent-yellow": "#ffdb13",
-        "accent-tomato": "#ff2201",
-        "accent-pink": "#c7007e",
-        "accent-indigo": "#054cff",
-        "accent-crimson": "#e2005a",
+        hairline: {
+          DEFAULT: "var(--border)",
+          strong: "var(--border-strong)",
+          cool: "var(--border)",
+          "cool-2": "var(--border)",
+          "cool-3": "var(--border-strong)",
+        },
+        "primary-deep": "var(--primary-hover)",
+        "primary-soft": "var(--primary)",
       },
       borderRadius: {
         xs: "4px",

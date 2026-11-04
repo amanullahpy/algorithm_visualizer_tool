@@ -1,291 +1,682 @@
 "use client";
 
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { FaSort, FaEye, FaTable, FaInfoCircle, FaCode, FaChartBar } from 'react-icons/fa';
-import { useState } from 'react';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/common/Footer';
+import {
+  ArrowUpDown,
+  BarChart3,
+  Sliders,
+  ArrowRight,
+  GitBranch,
+  Zap,
+  Layers,
+  Hash,
+  Binary,
+  Clock,
+  Sparkles,
+  Eye,
+  ShieldCheck,
+  CheckCircle2,
+  XCircle,
+  Cpu,
+  BookmarkCheck,
+  Filter,
+} from 'lucide-react';
 
 export default function SortingAlgorithmsPage() {
-    const [activeTab, setActiveTab] = useState('algorithms');
+  const [activeTab, setActiveTab] = useState('algorithms');
+  const [activeFilter, setActiveFilter] = useState('all');
 
-    const algorithms = [
-        {
-            name: 'Bubble Sort',
-            path: '/sorting/bubble_sort',
-            description: 'Simple comparison-based algorithm that repeatedly steps through the list.',
-            useCase: 'Educational purposes and small datasets'
-        },
-        {
-            name: 'Selection Sort',
-            path: '/sorting/selection_sort',
-            description: 'Divides input into sorted and unsorted regions, repeatedly selects smallest element.',
-            useCase: 'Small lists and limited memory'
-        },
-        {
-            name: 'Insertion Sort',
-            path: '/sorting/insertion_sort',
-            description: 'Builds sorted array one item at a time, efficient for small datasets.',
-            useCase: 'Nearly sorted data and online algorithms'
-        },
-        {
-            name: 'Merge Sort',
-            path: '/sorting/merge_sort',
-            description: 'Divide and conquer algorithm that splits, sorts, and merges sublists.',
-            useCase: 'Stable sorting of large datasets'
-        },
-        {
-            name: 'Quicksort',
-            path: '/sorting/quicksort',
-            description: 'Fast divide and conquer algorithm using pivots to partition elements.',
-            useCase: 'General-purpose sorting, large datasets'
-        },
-        {
-            name: 'Counting Sort',
-            path: '/sorting/counting_sort',
-            description: 'Non-comparative integer sorting algorithm that counts occurrences.',
-            useCase: 'Small range of integers'
-        },
-        {
-            name: 'Radix Sort',
-            path: '/sorting/radix_sort',
-            description: 'Non-comparative sorting that processes individual digits or characters.',
-            useCase: 'Fixed-length integers or strings'
-        },
-        {
-            name: 'Bucket Sort',
-            path: '/sorting/bucket_sort',
-            description: 'Distributes elements into buckets, then sorts each bucket individually.',
-            useCase: 'Uniformly distributed values'
-        },
-        {
-            name: 'Heap Sort',
-            path: '/sorting/heap_sort',
-            description: 'Comparison-based sort using a binary heap data structure.',
-            useCase: 'Systems with memory constraints'
-        }
-    ];
+  const algorithms = [
+    {
+      name: 'Bubble Sort',
+      path: '/sorting/bubble_sort',
+      category: 'Comparison',
+      tag: 'Comparison-Based',
+      tagColor: 'text-accent-compare bg-accent-compare/10 border-accent-compare/20',
+      icon: <ArrowUpDown className="w-5 h-5 text-accent-compare" />,
+      description: 'Iteratively compares adjacent elements and swaps them if out of order until the entire list is sorted.',
+      useCase: 'Educational instruction and verifying nearly-sorted inputs in O(n) time.',
+      complexity: { best: 'O(n)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)' },
+      stable: true,
+      inPlace: true,
+      filters: ['all', 'comparison', 'in_place', 'stable'],
+    },
+    {
+      name: 'Selection Sort',
+      path: '/sorting/selection_sort',
+      category: 'Comparison',
+      tag: 'Selection',
+      tagColor: 'text-accent-pivot bg-accent-pivot/10 border-accent-pivot/20',
+      icon: <Sliders className="w-5 h-5 text-accent-pivot" />,
+      description: 'Divides input into sorted and unsorted segments, repeatedly finding the minimum element to append to the sorted segment.',
+      useCase: 'Systems where writing to flash or EEPROM is significantly more costly than reads.',
+      complexity: { best: 'O(n²)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)' },
+      stable: false,
+      inPlace: true,
+      filters: ['all', 'comparison', 'in_place'],
+    },
+    {
+      name: 'Insertion Sort',
+      path: '/sorting/insertion_sort',
+      category: 'Comparison',
+      tag: 'Incremental',
+      tagColor: 'text-primary bg-primary/10 border-primary/20',
+      icon: <ArrowRight className="w-5 h-5 text-primary" />,
+      description: 'Builds sorted output one element at a time by shifting elements greater than current key to the right.',
+      useCase: 'Small lists (n ≤ 32), online continuous data feeds, and base case in Timsort.',
+      complexity: { best: 'O(n)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)' },
+      stable: true,
+      inPlace: true,
+      filters: ['all', 'comparison', 'in_place', 'stable'],
+    },
+    {
+      name: 'Merge Sort',
+      path: '/sorting/merge_sort',
+      category: 'Divide & Conquer',
+      tag: 'Divide & Conquer',
+      tagColor: 'text-accent-active bg-accent-active/10 border-accent-active/20',
+      icon: <GitBranch className="w-5 h-5 text-accent-active" />,
+      description: 'Recursively bisects the array, sorts each half, and merges the sorted sublists back in linear time.',
+      useCase: 'External sorting of massive disk-bound files, linked lists, and guaranteed O(n log n).',
+      complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)' },
+      stable: true,
+      inPlace: false,
+      filters: ['all', 'comparison', 'divide_conquer', 'stable'],
+    },
+    {
+      name: 'Quicksort',
+      path: '/sorting/quicksort',
+      category: 'Divide & Conquer',
+      tag: 'Divide & Conquer',
+      tagColor: 'text-accent-swap bg-accent-swap/10 border-accent-swap/20',
+      icon: <Zap className="w-5 h-5 text-accent-swap" />,
+      description: 'Selects a pivot element and partitions the array into sub-arrays of lesser and greater values.',
+      useCase: 'General-purpose in-memory sorting with exceptional CPU cache locality.',
+      complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n²)', space: 'O(log n)' },
+      stable: false,
+      inPlace: true,
+      filters: ['all', 'comparison', 'divide_conquer', 'in_place'],
+    },
+    {
+      name: 'Heap Sort',
+      path: '/sorting/heap_sort',
+      category: 'Tree-Based',
+      tag: 'Tree-Based',
+      tagColor: 'text-accent-pivot bg-accent-pivot/10 border-accent-pivot/20',
+      icon: <Layers className="w-5 h-5 text-accent-pivot" />,
+      description: 'Transforms the array into a binary max-heap in-place, then repeatedly extracts the root maximum.',
+      useCase: 'Embedded microcontrollers needing guaranteed O(n log n) without memory allocation.',
+      complexity: { best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)', space: 'O(1)' },
+      stable: false,
+      inPlace: true,
+      filters: ['all', 'comparison', 'in_place'],
+    },
+    {
+      name: 'Counting Sort',
+      path: '/sorting/counting_sort',
+      category: 'Non-Comparison',
+      tag: 'Non-Comparison',
+      tagColor: 'text-accent-sorted bg-accent-sorted/10 border-accent-sorted/20',
+      icon: <Hash className="w-5 h-5 text-accent-sorted" />,
+      description: 'Tabulates frequencies of distinct integer values and uses prefix sums to place items directly in order.',
+      useCase: 'Dense integer distributions where key range k is comparable to or smaller than n.',
+      complexity: { best: 'O(n+k)', average: 'O(n+k)', worst: 'O(n+k)', space: 'O(k)' },
+      stable: true,
+      inPlace: false,
+      filters: ['all', 'non_comparison', 'stable'],
+    },
+    {
+      name: 'Radix Sort',
+      path: '/sorting/radix_sort',
+      category: 'Non-Comparison',
+      tag: 'Non-Comparison',
+      tagColor: 'text-primary bg-primary/10 border-primary/20',
+      icon: <Binary className="w-5 h-5 text-primary" />,
+      description: 'Processes integer digits or string keys position-by-position using stable counting sort passes.',
+      useCase: 'Fixed-width numeric identifiers, IP addresses, and building suffix arrays.',
+      complexity: { best: 'O(nk)', average: 'O(nk)', worst: 'O(nk)', space: 'O(n+k)' },
+      stable: true,
+      inPlace: false,
+      filters: ['all', 'non_comparison', 'stable'],
+    },
+    {
+      name: 'Bucket Sort',
+      path: '/sorting/bucket_sort',
+      category: 'Distribution',
+      tag: 'Distribution',
+      tagColor: 'text-accent-compare bg-accent-compare/10 border-accent-compare/20',
+      icon: <BarChart3 className="w-5 h-5 text-accent-compare" />,
+      description: 'Distributes elements into uniformly spaced buckets, sorts each bucket, and concatenates results.',
+      useCase: 'Floating-point values uniformly distributed over a known real-number range.',
+      complexity: { best: 'O(n+k)', average: 'O(n)', worst: 'O(n²)', space: 'O(n+k)' },
+      stable: true,
+      inPlace: false,
+      filters: ['all', 'non_comparison', 'stable'],
+    },
+  ];
 
-    const complexityData = [
-        { name: 'Bubble Sort', best: 'O(n)', worst: 'O(n²)', average: 'O(n²)', space: 'O(1)' },
-        { name: 'Selection Sort', best: 'O(n²)', worst: 'O(n²)', average: 'O(n²)', space: 'O(1)' },
-        { name: 'Insertion Sort', best: 'O(n)', worst: 'O(n²)', average: 'O(n²)', space: 'O(1)' },
-        { name: 'Merge Sort', best: 'O(n log n)', worst: 'O(n log n)', average: 'O(n log n)', space: 'O(n)' },
-        { name: 'Quicksort', best: 'O(n log n)', worst: 'O(n²)', average: 'O(n log n)', space: 'O(log n)' },
-        { name: 'Counting Sort', best: 'O(n+k)', worst: 'O(n+k)', average: 'O(n+k)', space: 'O(k)' },
-        { name: 'Radix Sort', best: 'O(nk)', worst: 'O(nk)', average: 'O(nk)', space: 'O(n+k)' },
-        { name: 'Bucket Sort', best: 'O(n+k)', worst: 'O(n²)', average: 'O(n)', space: 'O(n+k)' },
-        { name: 'Heap Sort', best: 'O(n log n)', worst: 'O(n log n)', average: 'O(n log n)', space: 'O(1)' },
-        { name: 'Shell Sort', best: 'O(n log n)', worst: 'O(n²)', average: 'O(n log n)', space: 'O(1)' },
-    ];
+  const filterOptions = [
+    { id: 'all', label: 'All Algorithms', count: algorithms.length },
+    { id: 'comparison', label: 'Comparison-Based', count: algorithms.filter(a => a.filters.includes('comparison')).length },
+    { id: 'divide_conquer', label: 'Divide & Conquer', count: algorithms.filter(a => a.filters.includes('divide_conquer')).length },
+    { id: 'non_comparison', label: 'Non-Comparison', count: algorithms.filter(a => a.filters.includes('non_comparison')).length },
+    { id: 'in_place', label: 'In-Place (O(1) Space)', count: algorithms.filter(a => a.filters.includes('in_place')).length },
+    { id: 'stable', label: 'Stable', count: algorithms.filter(a => a.filters.includes('stable')).length },
+  ];
 
-    const stabilityData = [
-        { name: 'Bubble Sort', stable: 'Yes', notes: 'Naturally stable, preserves order of equal elements' },
-        { name: 'Selection Sort', stable: 'No', notes: 'Can change relative order of equal elements during swaps' },
-        { name: 'Insertion Sort', stable: 'Yes', notes: 'Only moves elements when necessary, preserving order' },
-        { name: 'Merge Sort', stable: 'Yes', notes: 'Carefully preserves order during merge operations' },
-        { name: 'Quicksort', stable: 'No', notes: 'Standard implementation changes relative order during partitioning' },
-        { name: 'Counting Sort', stable: 'Yes', notes: 'When implemented correctly with stable counting' },
-        { name: 'Radix Sort', stable: 'Yes', notes: 'When used with stable sort for each digit' },
-        { name: 'Bucket Sort', stable: 'Yes', notes: 'When buckets are sorted with a stable algorithm' },
-        { name: 'Heap Sort', stable: 'No', notes: 'Elements with same key can change order during heap operations' },
-        { name: 'Shell Sort', stable: 'No', notes: 'Exchanges may change relative order of equivalent elements' },
-    ];
+  const filteredAlgorithms = algorithms.filter((algo) =>
+    activeFilter === 'all' ? true : algo.filters.includes(activeFilter)
+  );
 
-    return (
-        <>
-            <Navbar />
-            <div className="min-h-screen bg-canvas dark:bg-canvas-night text-ink dark:text-white flex flex-col font-sans transition-colors duration-200">
-                {/* Hero Section with Animated Background */}
-                <div className="relative overflow-hidden">
-                    <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
-                    <div className="relative py-24 md:py-32 px-4 flex items-center justify-center">
-                        <div className="text-center max-w-3xl mx-auto space-y-6">
-                            <div className="inline-block p-2 bg-primary/10 text-primary-soft rounded-full mb-4">
-                                <FaSort className="text-3xl text-primary-soft" />
-                            </div>
-                            <h1 className="text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
-                                Sorting Algorithms
-                            </h1>
-                            <p className="text-ink-mute dark:text-ink-mute-2 text-lg md:text-xl max-w-2xl mx-auto">
-                                Explore, visualize, and understand the inner workings of various sorting algorithms through interactive demonstrations
-                            </p>
-                            <div className="pt-4">
-                                <a href="#explore" className="inline-flex items-center gap-2 bg-primary hover:bg-primary-deep text-on-primary transition-colors px-6 py-3 rounded-lg font-medium">
-                                    Explore Algorithms
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                        <path fillRule="evenodd" d="M16.707 10.293a1 1 0 010 1.414l-6 6a1 1 0 01-1.414 0l-6-6a1 1 0 111.414-1.414L9 14.586V3a1 1 0 012 0v11.586l4.293-4.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  const complexityData = [
+    { name: 'Bubble Sort', best: 'O(n)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)', stable: 'Yes', inPlace: 'Yes' },
+    { name: 'Selection Sort', best: 'O(n²)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)', stable: 'No', inPlace: 'Yes' },
+    { name: 'Insertion Sort', best: 'O(n)', average: 'O(n²)', worst: 'O(n²)', space: 'O(1)', stable: 'Yes', inPlace: 'Yes' },
+    { name: 'Merge Sort', best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)', stable: 'Yes', inPlace: 'No' },
+    { name: 'Quicksort', best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n²)', space: 'O(log n)', stable: 'No', inPlace: 'Yes' },
+    { name: 'Heap Sort', best: 'O(n log n)', average: 'O(n log n)', worst: 'O(n log n)', space: 'O(1)', stable: 'No', inPlace: 'Yes' },
+    { name: 'Counting Sort', best: 'O(n+k)', average: 'O(n+k)', worst: 'O(n+k)', space: 'O(k)', stable: 'Yes', inPlace: 'No' },
+    { name: 'Radix Sort', best: 'O(nk)', average: 'O(nk)', worst: 'O(nk)', space: 'O(n+k)', stable: 'Yes', inPlace: 'No' },
+    { name: 'Bucket Sort', best: 'O(n+k)', average: 'O(n)', worst: 'O(n²)', space: 'O(n+k)', stable: 'Yes', inPlace: 'No' },
+  ];
 
-                {/* Main Content */}
-                <div id="explore" className="container mx-auto px-4 py-16 max-w-7xl">
-                    {/* Tab Navigation */}
-                    <div className="flex flex-wrap justify-center gap-2 mb-12">
-                        <button
-                            onClick={() => setActiveTab('algorithms')}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'algorithms' ? 'bg-primary text-on-primary' : 'bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'
-                                }`}
-                        >
-                            <FaCode />
-                            Algorithms
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('complexity')}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'complexity' ? 'bg-primary text-on-primary' : 'bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'
-                                }`}
-                        >
-                            <FaChartBar />
-                            Complexity
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('stability')}
-                            className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'stability' ? 'bg-primary text-on-primary' : 'bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'
-                                }`}
-                        >
-                            <FaInfoCircle />
-                            Stability
-                        </button>
-                    </div>
+  const stabilityData = [
+    {
+      name: 'Bubble Sort',
+      stable: true,
+      inPlace: true,
+      mechanism: 'Adjacent swap only occurs when element is strictly greater (A[i] > A[i+1]), preserving relative order.',
+    },
+    {
+      name: 'Selection Sort',
+      stable: false,
+      inPlace: true,
+      mechanism: 'Long-distance minimum swap can jump over identical elements, altering their original relative positions.',
+    },
+    {
+      name: 'Insertion Sort',
+      stable: true,
+      inPlace: true,
+      mechanism: 'Elements are shifted strictly rightward and inserted before elements greater than the key, preserving order.',
+    },
+    {
+      name: 'Merge Sort',
+      stable: true,
+      inPlace: false,
+      mechanism: 'During merge pass, left-subarray item is chosen on tie (L[i] <= R[j]), ensuring strict preservation.',
+    },
+    {
+      name: 'Quicksort',
+      stable: false,
+      inPlace: true,
+      mechanism: 'Lomuto and Hoare partitioning schemes exchange elements across pivot boundary, disrupting stability.',
+    },
+    {
+      name: 'Heap Sort',
+      stable: false,
+      inPlace: true,
+      mechanism: 'Binary heap sift-down operations reorder equal keys during tree heapification and root extractions.',
+    },
+    {
+      name: 'Counting Sort',
+      stable: true,
+      inPlace: false,
+      mechanism: 'Iterating through the input array backwards while decrementing prefix counts guarantees stability.',
+    },
+    {
+      name: 'Radix Sort',
+      stable: true,
+      inPlace: false,
+      mechanism: 'Relies directly on the stability of each underlying digit pass (e.g. counting sort) to remain valid.',
+    },
+    {
+      name: 'Bucket Sort',
+      stable: true,
+      inPlace: false,
+      mechanism: 'Preserves stability as long as individual buckets are sorted with a stable sorting algorithm (e.g., insertion sort).',
+    },
+  ];
 
-                    {/* Algorithms Grid */}
-                    {activeTab === 'algorithms' && (
-                        <div className="space-y-8">
-                            <h2 className="text-3xl font-bold text-center mb-10">Choose an Algorithm to Visualize</h2>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {algorithms.map((algo) => (
-                                    <Link
-                                        key={algo.name}
-                                        href={algo.path}
-                                        className="group bg-white dark:bg-canvas-night-soft p-6 border border-hairline dark:border-canvas-night-soft rounded-lg hover:bg-canvas-soft hover:shadow-sm transition-all duration-200"
-                                    >
-                                        <div className="flex items-center justify-between">
-                                            <h2 className="text-xl font-semibold group-hover:text-primary-soft transition-colors">{algo.name}</h2>
-                                            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary-soft group-hover:bg-indigo-500/40 transition-colors">
-                                                <FaEye className="text-primary-soft" />
-                                            </div>
-                                        </div>
-                                        <p className="text-ink-mute dark:text-ink-mute-2 mt-3 mb-4 text-sm line-clamp-2">{algo.description}</p>
-                                        <div className="text-xs text-primary-soft/80 bg-primary/10 text-primary-soft py-1 px-3 rounded-full inline-block">
-                                            Best for: {algo.useCase}
-                                        </div>
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-                    )}
+  const applications = [
+    {
+      name: 'Quicksort',
+      title: 'V8 & JavaScript Engines',
+      description: 'Used for primitive sorting in high-performance runtimes due to superior hardware cache line utilization and tiny memory footprint.',
+      icon: <Zap className="w-5 h-5 text-accent-swap" />,
+      category: 'Runtimes & Compilers',
+    },
+    {
+      name: 'Merge Sort',
+      title: 'Database Polyphase Merges',
+      description: 'Forms the backbone of relational DBMS query engines (PostgreSQL, MySQL) for external sorting of multi-gigabyte query result sets.',
+      icon: <GitBranch className="w-5 h-5 text-accent-active" />,
+      category: 'Database Engines',
+    },
+    {
+      name: 'Heap Sort',
+      title: 'Operating System Kernels',
+      description: 'Employed in the Linux kernel (lib/sort.c) where deterministic O(n log n) runtime and O(1) non-allocating stack space are strictly mandated.',
+      icon: <Layers className="w-5 h-5 text-accent-pivot" />,
+      category: 'Operating Systems',
+    },
+    {
+      name: 'Insertion Sort',
+      title: 'Adaptive Hybrid Sorters',
+      description: 'Serves as the fast terminal base case in hybrid algorithms like Timsort (Python, Java) and Introsort (C++ std::sort) for partitions ≤ 32.',
+      icon: <ArrowRight className="w-5 h-5 text-primary" />,
+      category: 'Standard Libraries',
+    },
+    {
+      name: 'Radix Sort',
+      title: 'Network IP Routing Tables',
+      description: 'Quickly sorts 32-bit IPv4 and 128-bit IPv6 packet prefixes in router memory for line-rate packet classification and forwarding.',
+      icon: <Binary className="w-5 h-5 text-primary" />,
+      category: 'Computer Networks',
+    },
+    {
+      name: 'Counting Sort',
+      title: 'Image Histogram Equalization',
+      description: 'Rapidly tallies 8-bit (0-255) pixel intensities in graphics shaders and medical radiography image pipelines in linear time.',
+      icon: <Hash className="w-5 h-5 text-accent-sorted" />,
+      category: 'Computer Vision',
+    },
+  ];
 
-                    {/* Complexity Table */}
-                    {activeTab === 'complexity' && (
-                        <div className="space-y-8">
-                            <div className="text-center max-w-2xl mx-auto mb-8">
-                                <h2 className="text-3xl font-bold mb-4">Time & Space Complexity</h2>
-                                <p className="text-ink-mute dark:text-ink-mute-2">Compare the algorithmic efficiency of different sorting methods across various scenarios</p>
-                            </div>
-                            <div className="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-hairline dark:border-canvas-night-soft">
-                                <div className="overflow-x-auto">
-                                    <table className="w-full text-left border-collapse">
-                                        <thead>
-                                            <tr className="bg-primary/10 text-primary-soft">
-                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tl-lg">Algorithm</th>
-                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Best Case</th>
-                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Average Case</th>
-                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Worst Case</th>
-                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tr-lg">Space</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {complexityData.map((algo, index) => (
-                                                <tr
-                                                    key={algo.name}
-                                                    className={`hover:bg-indigo-900/20 transition-colors ${index === complexityData.length - 1 ? 'last-row' : ''
-                                                        }`}
-                                                >
-                                                    <td className={`p-4 border-b border-indigo-500/10 font-medium ${index === complexityData.length - 1 ? 'rounded-bl-lg' : ''
-                                                        }`}>
-                                                        {algo.name}
-                                                    </td>
-                                                    <td className={`p-4 border-b border-indigo-500/10 ${algo.best === 'O(n)' ? 'text-green-400' :
-                                                        algo.best.includes('log') ? 'text-blue-400' : 'text-ink-mute dark:text-ink-mute-2'
-                                                        }`}>
-                                                        {algo.best}
-                                                    </td>
-                                                    <td className={`p-4 border-b border-indigo-500/10 ${algo.average === 'O(n)' ? 'text-green-400' :
-                                                        algo.average.includes('log') ? 'text-blue-400' :
-                                                            algo.average.includes('²') ? 'text-orange-400' : 'text-ink-mute dark:text-ink-mute-2'
-                                                        }`}>
-                                                        {algo.average}
-                                                    </td>
-                                                    <td className={`p-4 border-b border-indigo-500/10 ${algo.worst === 'O(n)' ? 'text-green-400' :
-                                                        algo.worst.includes('log') ? 'text-blue-400' :
-                                                            algo.worst.includes('²') ? 'text-orange-400' : 'text-ink-mute dark:text-ink-mute-2'
-                                                        }`}>
-                                                        {algo.worst}
-                                                    </td>
-                                                    <td className={`p-4 border-b border-indigo-500/10 ${index === complexityData.length - 1 ? 'rounded-br-lg' : ''}`}>
-                                                        {algo.space}
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    )}
+  return (
+    <div className="min-h-screen bg-background text-text-primary flex flex-col font-sans selection:bg-primary/20">
+      <Navbar />
 
-                    {/* Stability Table */}
-                    {activeTab === 'stability' && (
-                        <div className="space-y-8">
-                            <div className="text-center max-w-2xl mx-auto mb-8">
-                                <h2 className="text-3xl font-bold mb-4">Algorithm Stability</h2>
-                                <p className="text-ink-mute dark:text-ink-mute-2">Understand the stability properties of different sorting algorithms</p>
-                            </div>
-                            <div className="bg-gray-900/50 rounded-xl p-4 md:p-6 border border-hairline dark:border-canvas-night-soft">
-                                <div className="overflow-x-auto">
-                                    <table className="w-full text-left border-collapse">
-                                        <thead>
-                                            <tr className="bg-primary/10 text-primary-soft">
-                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tl-lg">Algorithm</th>
-                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft">Stable</th>
-                                                <th className="p-4 border-b border-hairline dark:border-canvas-night-soft rounded-tr-lg">Notes</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {stabilityData.map((algo, index) => (
-                                                <tr
-                                                    key={algo.name}
-                                                    className={`hover:bg-indigo-900/20 transition-colors ${index === stabilityData.length - 1 ? 'last-row' : ''
-                                                        }`}
-                                                >
-                                                    <td className={`p-4 border-b border-indigo-500/10 font-medium ${index === stabilityData.length - 1 ? 'rounded-bl-lg' : ''
-                                                        }`}>
-                                                        {algo.name}
-                                                    </td>
-                                                    <td className={`p-4 border-b border-indigo-500/10 ${algo.stable === 'Yes' ? 'text-green-400' : 'text-red-400'}`}>
-                                                        {algo.stable}
-                                                    </td>
-                                                    <td className={`p-4 border-b border-indigo-500/10 text-ink-mute dark:text-ink-mute-2 ${index === stabilityData.length - 1 ? 'rounded-br-lg' : ''}`}>
-                                                        {algo.notes}
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-                </div>
-                <footer className="bg-gray-800 text-ink-mute dark:text-ink-mute-2 text-center p-6 mt-auto">
-                    © {new Date().getFullYear()} Sorting Algorithm Visualizer. All rights reserved.
-                </footer>
+      {/* Hero Section */}
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden border-b border-border">
+        {/* Subtle radial background glow */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[320px] bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border text-xs font-medium text-text-secondary mb-6 shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <span>Deterministic Sorting Workbench</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-sorted" />
+          </div>
+
+          {/* Headline */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-text-primary max-w-4xl mx-auto leading-[1.15] mb-5">
+            Understand Sorting Algorithms.{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-compare">
+              See How Datasets Align.
+            </span>
+          </h1>
+
+          {/* Description */}
+          <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed mb-8">
+            Compare comparison-based, divide-and-conquer, and non-comparison sorting algorithms with deterministic playback, live pointer tracking, and real-time complexity analysis.
+          </p>
+
+          {/* CTAs */}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#explore"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm transition-all shadow-sm"
+            >
+              <span>Explore Visualizers</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <Link
+              href="/searching"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-surface hover:bg-surface-hover border border-border text-text-primary font-medium text-sm transition-all"
+            >
+              <span>Searching Algorithms</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content Area */}
+      <main id="explore" className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 max-w-7xl flex-1">
+        {/* Navigation Tabs */}
+        <div className="flex items-center justify-center gap-2 mb-10 p-1 bg-surface border border-border rounded-xl max-w-lg mx-auto shadow-xs">
+          <button
+            type="button"
+            onClick={() => setActiveTab('algorithms')}
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === 'algorithms'
+                ? 'bg-primary text-primary-foreground shadow-xs'
+                : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+            }`}
+          >
+            <BarChart3 className="w-4 h-4" />
+            <span>Algorithms</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('complexity')}
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === 'complexity'
+                ? 'bg-primary text-primary-foreground shadow-xs'
+                : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+            }`}
+          >
+            <Clock className="w-4 h-4" />
+            <span>Complexity</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('stability')}
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === 'stability'
+                ? 'bg-primary text-primary-foreground shadow-xs'
+                : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+            }`}
+          >
+            <ShieldCheck className="w-4 h-4" />
+            <span>Stability</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('applications')}
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === 'applications'
+                ? 'bg-primary text-primary-foreground shadow-xs'
+                : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+            }`}
+          >
+            <BookmarkCheck className="w-4 h-4" />
+            <span>Applications</span>
+          </button>
+        </div>
+
+        {/* 1. Algorithms Tab */}
+        {activeTab === 'algorithms' && (
+          <div className="space-y-8">
+            <div className="text-center max-w-xl mx-auto mb-6">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
+                Choose an Algorithm to Visualize
+              </h2>
+              <p className="text-sm text-text-muted mt-2">
+                Launch interactive workspace with step scrubbing, live pseudocode, and state metrics.
+              </p>
             </div>
 
+            {/* Filter Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto mb-8">
+              {filterOptions.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setActiveFilter(f.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+                    activeFilter === f.id
+                      ? 'bg-primary text-primary-foreground border-primary shadow-xs'
+                      : 'bg-surface hover:bg-surface-hover border-border text-text-secondary hover:text-text-primary'
+                  }`}
+                >
+                  <span>{f.label}</span>
+                  <span
+                    className={`ml-1.5 px-1.5 py-0.2 rounded-full text-[10px] ${
+                      activeFilter === f.id
+                        ? 'bg-primary-foreground/20 text-primary-foreground'
+                        : 'bg-surface-hover text-text-muted'
+                    }`}
+                  >
+                    {f.count}
+                  </span>
+                </button>
+              ))}
+            </div>
 
-        </>
-    );
+            {/* Algorithm Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredAlgorithms.map((algo) => (
+                <Link
+                  key={algo.name}
+                  href={algo.path}
+                  className="group relative flex flex-col justify-between p-5 rounded-xl bg-card border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200"
+                >
+                  <div>
+                    {/* Header: Icon, Name & Tag */}
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="p-2.5 rounded-lg bg-surface border border-border group-hover:border-primary/30 group-hover:scale-105 transition-all">
+                          {algo.icon}
+                        </div>
+                        <div>
+                          <h3 className="font-bold text-base text-text-primary group-hover:text-primary transition-colors">
+                            {algo.name}
+                          </h3>
+                          <span
+                            className={`inline-block text-[10px] font-mono font-medium px-2 py-0.5 rounded-md border mt-0.5 ${algo.tagColor}`}
+                          >
+                            {algo.tag}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="w-8 h-8 rounded-full bg-surface border border-border flex items-center justify-center text-text-muted group-hover:text-primary group-hover:border-primary/30 transition-all shrink-0">
+                        <Eye className="w-4 h-4" />
+                      </div>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-xs text-text-secondary leading-relaxed mb-4 line-clamp-3">
+                      {algo.description}
+                    </p>
+                  </div>
+
+                  {/* Footer / Complexity Snapshot */}
+                  <div className="pt-3 border-t border-border mt-auto">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2">
+                      <span>Worst: <strong className="text-text-primary">{algo.complexity.worst}</strong></span>
+                      <span>Avg: <strong className="text-text-secondary">{algo.complexity.average}</strong></span>
+                      <span>Space: <strong className="text-primary">{algo.complexity.space}</strong></span>
+                    </div>
+
+                    <div className="text-[11px] text-text-secondary truncate">
+                      <span className="font-semibold text-text-primary">Best for: </span>
+                      {algo.useCase}
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 2. Complexity Tab */}
+        {activeTab === 'complexity' && (
+          <div className="space-y-6">
+            <div className="text-center max-w-xl mx-auto mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
+                Asymptotic Complexity Matrix
+              </h2>
+              <p className="text-sm text-text-muted mt-2">
+                Compare theoretical runtime performance across best, average, and worst-case scenarios.
+              </p>
+            </div>
+
+            <div className="bg-card border border-border rounded-xl overflow-hidden shadow-xs">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-surface border-b border-border text-text-secondary font-semibold">
+                      <th className="p-3.5 sm:p-4">Algorithm</th>
+                      <th className="p-3.5 sm:p-4">Best Case</th>
+                      <th className="p-3.5 sm:p-4">Average Case</th>
+                      <th className="p-3.5 sm:p-4">Worst Case</th>
+                      <th className="p-3.5 sm:p-4">Auxiliary Space</th>
+                      <th className="p-3.5 sm:p-4">Stable</th>
+                      <th className="p-3.5 sm:p-4">In-Place</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {complexityData.map((item) => (
+                      <tr
+                        key={item.name}
+                        className="hover:bg-surface-hover/50 transition-colors"
+                      >
+                        <td className="p-3.5 sm:p-4 font-semibold text-text-primary">
+                          <Link href={`/sorting/${item.name.toLowerCase().replace(/\s+/g, '_')}`} className="hover:text-primary transition-colors">
+                            {item.name}
+                          </Link>
+                        </td>
+                        <td className="p-3.5 sm:p-4 font-mono font-medium text-accent-sorted">
+                          {item.best}
+                        </td>
+                        <td className="p-3.5 sm:p-4 font-mono text-text-secondary">
+                          {item.average}
+                        </td>
+                        <td className={`p-3.5 sm:p-4 font-mono font-medium ${item.worst.includes('²') ? 'text-accent-swap' : 'text-accent-sorted'}`}>
+                          {item.worst}
+                        </td>
+                        <td className="p-3.5 sm:p-4 font-mono text-primary font-semibold">
+                          {item.space}
+                        </td>
+                        <td className="p-3.5 sm:p-4">
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium border ${
+                              item.stable === 'Yes'
+                                ? 'bg-accent-sorted/10 text-accent-sorted border-accent-sorted/20'
+                                : 'bg-surface text-text-muted border-border'
+                            }`}
+                          >
+                            {item.stable}
+                          </span>
+                        </td>
+                        <td className="p-3.5 sm:p-4">
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium border ${
+                              item.inPlace === 'Yes'
+                                ? 'bg-primary/10 text-primary border-primary/20'
+                                : 'bg-surface text-text-muted border-border'
+                            }`}
+                          >
+                            {item.inPlace}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 3. Stability & In-Place Tab */}
+        {activeTab === 'stability' && (
+          <div className="space-y-6">
+            <div className="text-center max-w-xl mx-auto mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
+                Algorithm Stability & Memory Model
+              </h2>
+              <p className="text-sm text-text-muted mt-2">
+                A sorting algorithm is stable if it preserves the relative order of records with equal keys.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {stabilityData.map((item) => (
+                <div
+                  key={item.name}
+                  className="flex flex-col justify-between p-5 rounded-xl bg-card border border-border hover:shadow-xs transition-all"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="font-bold text-base text-text-primary">
+                        {item.name}
+                      </h3>
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border uppercase tracking-wider ${
+                            item.stable
+                              ? 'bg-accent-sorted/10 text-accent-sorted border-accent-sorted/20'
+                              : 'bg-accent-swap/10 text-accent-swap border-accent-swap/20'
+                          }`}
+                        >
+                          {item.stable ? <CheckCircle2 className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
+                          {item.stable ? 'Stable' : 'Unstable'}
+                        </span>
+                        <span
+                          className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border uppercase tracking-wider ${
+                            item.inPlace
+                              ? 'bg-primary/10 text-primary border-primary/20'
+                              : 'bg-surface text-text-muted border-border'
+                          }`}
+                        >
+                          {item.inPlace ? 'In-Place' : 'Out-of-Place'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-text-secondary leading-relaxed mt-2">
+                      {item.mechanism}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-border mt-4">
+                    <Link
+                      href={`/sorting/${item.name.toLowerCase().replace(/\s+/g, '_')}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-hover transition-colors"
+                    >
+                      <span>Visualize {item.name}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 4. Applications Tab */}
+        {activeTab === 'applications' && (
+          <div className="space-y-6">
+            <div className="text-center max-w-xl mx-auto mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
+                Production System Applications
+              </h2>
+              <p className="text-sm text-text-muted mt-2">
+                Where real-world operating systems, compilers, and database engines rely on these algorithms.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {applications.map((app) => (
+                <div
+                  key={app.name}
+                  className="flex flex-col justify-between p-5 rounded-xl bg-card border border-border hover:shadow-xs transition-all"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md bg-surface border border-border text-text-muted">
+                        {app.category}
+                      </span>
+                      <div className="p-2 rounded-lg bg-surface border border-border">
+                        {app.icon}
+                      </div>
+                    </div>
+
+                    <h3 className="font-bold text-sm text-text-primary mb-1">
+                      {app.name}
+                    </h3>
+                    <h4 className="text-xs font-semibold text-primary mb-2">
+                      {app.title}
+                    </h4>
+
+                    <p className="text-xs text-text-secondary leading-relaxed">
+                      {app.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </main>
+
+      <Footer />
+    </div>
+  );
 }

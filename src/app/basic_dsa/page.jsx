@@ -1,334 +1,481 @@
 "use client";
 
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { FaList, FaEye, FaTable, FaInfoCircle, FaChartBar, FaTree, FaDatabase } from 'react-icons/fa';
-import { useState } from 'react';
-import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/common/Footer';
+import {
+  Layers,
+  Network,
+  GitBranch,
+  Binary,
+  List,
+  Hash,
+  Database,
+  Table,
+  ArrowRight,
+  Eye,
+  Code2,
+  Clock,
+  Sparkles,
+  ArrowUpDown,
+  Cpu,
+  BookmarkCheck,
+  CheckCircle2,
+  RefreshCw,
+} from 'lucide-react';
 
 export default function DSAContentPage() {
-    const [activeTab, setActiveTab] = useState('data_structures');
+  const [activeTab, setActiveTab] = useState('data_structures');
 
-    const dataStructures = [
-        {
-            name: 'Linked List',
-            path: '/basic_dsa/linked_list',
-            description: 'A linear data structure where elements are linked using pointers. Useful for dynamic memory.',
-            useCase: 'Implementing stacks, queues, and managing dynamic data.'
-        },
-        {
-            name: 'Doubly Linked List',
-            path: '/basic_dsa/doubly_linked_list',
-            description: 'Bidirectional linear structure for efficient forward/backward traversal. Each node has two pointers: One to the next node, and another to the node previous to it.',
-            useCase: 'Undo/redo operations, browser history, music playlists.'
-        },
-        {
-            name: 'Array',
-            path: '/basic_dsa/array',
-            description: 'Indexed data collection for accessing sequential elements in contiguous memory. These elements have the same type.',
-            useCase: 'Storing and accessing fixed-size data, image processing.'
-        },
-        {
-            name: 'Stack',
-            path: '/basic_dsa/stack',
-            description: 'Follows the Last In First Out (LIFO) principle. Push adds to the top, pop removes the top element.',
-            useCase: 'Function calls, expression evaluation, managing history.'
-        },
-        {
-            name: 'Queue',
-            path: '/basic_dsa/queue',
-            description: 'Follows the First In First Out (FIFO) principle. Enqueue adds to the rear, dequeue removes the front element.',
-            useCase: 'Task scheduling, print queue, managing requests.'
-        },
-        {
-            name: 'Binary Search Tree',
-            path: '/basic_dsa/binary_tree',
-            description: 'A tree where each node has at most two children, maintains sorted order. Search and insertion are quick O(log n).',
-            useCase: 'Searching, sorting, and data indexing for retrieval.'
-        },
-        {
-            name: 'Hash Table',
-            path: '/basic_dsa/hash_table',
-            description: 'Associative array to stores key-value pairs. Provides fast lookups (O(1) on average).',
-            useCase: 'Implementing dictionaries and speeding up data retrieval.'
-        },
-        {
-            name: 'Graph',
-            path: '/basic_dsa/graph_list_matrix',
-            description: 'Consists of nodes connected by edges, useful for modeling relationships. Can be directed or undirected.',
-            useCase: 'Social networks, routing, web connections, recommendation systems.'
-        },
-        {
-            name: 'B-Tree',
-            path: '/basic_dsa/b_tree',
-            description: 'Self-balancing tree optimized for disk storage, minimizes disk access. Good for large databases.',
-            useCase: 'Database indexing, efficient file systems, large dataset storage.'
-        }
-    ];
+  const dataStructures = [
+    {
+      name: 'Linked List',
+      path: '/basic_dsa/linked_list',
+      tag: 'Linear',
+      tagColor: 'text-primary bg-primary/10 border-primary/20',
+      icon: <List className="w-5 h-5 text-primary" />,
+      description: 'Dynamic linear node chain linked via forward pointers. Enables O(1) insertions and deletions at known positions.',
+      useCase: 'Dynamic memory allocation, stacks, queues, and undo buffers.',
+      complexity: { access: 'O(n)', search: 'O(n)', insert: 'O(1)', delete: 'O(1)' },
+    },
+    {
+      name: 'Doubly Linked List',
+      path: '/basic_dsa/doubly_linked_list',
+      tag: 'Bidirectional',
+      tagColor: 'text-accent-compare text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20',
+      icon: <ArrowUpDown className="w-5 h-5 text-violet-500" />,
+      description: 'Bidirectional linear structure with next and previous pointers enabling efficient forward and backward traversal.',
+      useCase: 'Browser history, audio playlist navigation, and LRU cache eviction.',
+      complexity: { access: 'O(n)', search: 'O(n)', insert: 'O(1)', delete: 'O(1)' },
+    },
+    {
+      name: 'Stack (LIFO)',
+      path: '/basic_dsa/stack',
+      tag: 'LIFO',
+      tagColor: 'text-accent-swap text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20',
+      icon: <Layers className="w-5 h-5 text-rose-500" />,
+      description: 'Last-In, First-Out abstract structure. Push adds to top and pop removes from top with strict boundary validation.',
+      useCase: 'Function call call-stacks, expression parsing, recursion, and undo/redo.',
+      complexity: { access: 'O(n)', search: 'O(n)', insert: 'O(1)', delete: 'O(1)' },
+    },
+    {
+      name: 'Queue (FIFO)',
+      path: '/basic_dsa/queue',
+      tag: 'FIFO',
+      tagColor: 'text-accent-sorted text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+      icon: <ArrowRight className="w-5 h-5 text-emerald-500" />,
+      description: 'First-In, First-Out sequential structure. Enqueue appends at rear while dequeue extracts from front.',
+      useCase: 'Task scheduling, event loops, print queues, and BFS graph traversal.',
+      complexity: { access: 'O(n)', search: 'O(n)', insert: 'O(1)', delete: 'O(1)' },
+    },
+    {
+      name: 'Circular Queue',
+      path: '/basic_dsa/circular_queue',
+      tag: 'Ring Buffer',
+      tagColor: 'text-primary bg-primary/10 border-primary/20',
+      icon: <RefreshCw className="w-5 h-5 text-primary" />,
+      description: 'Fixed-capacity ring buffer where front and rear pointers wrap modulo capacity, eliminating memory gaps.',
+      useCase: 'Audio and video streaming buffers, lock-free queues, and interrupt handlers.',
+      complexity: { access: 'O(1)', search: 'O(n)', insert: 'O(1)', delete: 'O(1)' },
+    },
+    {
+      name: 'Priority Queue',
+      path: '/basic_dsa/priority_queue',
+      tag: 'Heap-Backed',
+      tagColor: 'text-accent-pivot text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
+      icon: <Layers className="w-5 h-5 text-amber-500" />,
+      description: 'Binary max/min heap serving elements by priority rank with logarithmic sift-up and sift-down rebalancing.',
+      useCase: "Dijkstra's shortest path, OS thread scheduling, and Huffman coding trees.",
+      complexity: { access: 'O(1)', search: 'O(n)', insert: 'O(log n)', delete: 'O(log n)' },
+    },
+    {
+      name: 'Binary Search Tree',
+      path: '/basic_dsa/binary_tree',
+      tag: 'Hierarchical',
+      tagColor: 'text-accent-pivot text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
+      icon: <GitBranch className="w-5 h-5 text-amber-500" />,
+      description: 'Hierarchical tree where every left child is smaller and right child is larger than the parent node.',
+      useCase: 'Fast logarithmic lookups, dynamic ordered sets, and priority hierarchies.',
+      complexity: { access: 'O(log n)', search: 'O(log n)', insert: 'O(log n)', delete: 'O(log n)' },
+    },
+    {
+      name: 'B-Tree',
+      path: '/basic_dsa/b_tree',
+      tag: 'Self-Balancing',
+      tagColor: 'text-primary bg-primary/10 border-primary/20',
+      icon: <Binary className="w-5 h-5 text-primary" />,
+      description: 'Self-balancing multi-way search tree optimized for disk block reads and massive storage indices.',
+      useCase: 'Relational database indexing (PostgreSQL, MySQL InnoDB), and filesystem directories.',
+      complexity: { access: 'O(log n)', search: 'O(log n)', insert: 'O(log n)', delete: 'O(log n)' },
+    },
+    {
+      name: 'Graph (Matrix & List)',
+      path: '/basic_dsa/graph_list_matrix',
+      tag: 'Non-Linear',
+      tagColor: 'text-accent-compare text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20',
+      icon: <Network className="w-5 h-5 text-violet-500" />,
+      description: 'Set of vertices interconnected by directed or undirected weighted edges. Dual representation via matrix or adjacency lists.',
+      useCase: 'Social networks, road network routing, dependency resolution, and web spiders.',
+      complexity: { access: 'O(V+E)', search: 'O(V+E)', insert: 'O(1)', delete: 'O(V+E)' },
+    },
+    {
+      name: 'Hash Table',
+      path: '/basic_dsa/hash_table',
+      tag: 'Associative',
+      tagColor: 'text-accent-sorted text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+      icon: <Hash className="w-5 h-5 text-emerald-500" />,
+      description: 'Associative key-value map computing hash indices with dynamic separate-chaining collision handling.',
+      useCase: 'In-memory caching, symbol tables, dictionary lookups, and fast deduplication.',
+      complexity: { access: 'O(1)', search: 'O(1)', insert: 'O(1)', delete: 'O(1)' },
+    },
+    {
+      name: 'Array',
+      path: '/basic_dsa/array',
+      tag: 'Contiguous',
+      tagColor: 'text-text-muted bg-surface border-border',
+      icon: <Table className="w-5 h-5 text-text-muted" />,
+      description: 'Contiguous sequential memory block with O(1) random index access and fixed element stride.',
+      useCase: 'Buffer storage, mathematical vectors/matrices, lookup tables, and audio/video samples.',
+      complexity: { access: 'O(1)', search: 'O(n)', insert: 'O(n)', delete: 'O(n)' },
+    },
+  ];
 
-    const applications = [
-        {
-            name: 'Linked List',
-            application: 'Dynamic Memory Management',
-            description: 'Used for flexible memory allocation in programs, adjusting size as needed.',
-            icon: <FaList className="text-cyan-400" />
-        },
-        {
-            name: 'Doubly Linked List',
-            application: 'Music Playlist Navigation',
-            description: 'Offers forward and backward navigation of songs, user-friendly control.',
-            icon: <FaTree className="text-teal-400" />
-        },
-        {
-            name: 'Array',
-            application: 'Image Processing',
-            description: 'Efficiently stores pixel data to allow for easy image manipulation.',
-            icon: <FaTable className="text-primary-soft" />
-        },
-        {
-            name: 'Stack',
-            application: 'Undo Functionality',
-            description: 'Tracks previous states enabling user-friendly error correction.',
-            icon: <FaChartBar className="text-cyan-400" />
-        },
-        {
-            name: 'Queue',
-            application: 'Print Queue',
-            description: 'Manages print jobs to prevent overload of the printing system.',
-            icon: <FaDatabase className="text-teal-400" />
-        },
-        {
-            name: 'Binary Search Tree',
-            application: 'Expression Trees',
-            description: 'Calculates expressions efficiently by structural representation.',
-            icon: <FaTree className="text-primary-soft" />
-        },
-        {
-            name: 'Hash Table',
-            application: 'Caching Systems',
-            description: 'Speeds up data access in web applications by storing frequent requests.',
-            icon: <FaTable className="text-cyan-400" />
-        },
-        {
-            name: 'Graph',
-            application: 'Social Networks',
-            description: 'Represent user relationships and connections to better understand patterns.',
-            icon: <FaChartBar className="text-teal-400" />
-        },
-        {
-            name: 'B-Tree',
-            application: 'Database Indexing',
-            description: 'Optimizes database querying with balanced tree structures, minimizing disk access.',
-            icon: <FaDatabase className="text-primary-soft" />
-        }
-    ];
+  const applications = [
+    {
+      name: 'Linked List',
+      application: 'Dynamic Memory Management',
+      description: 'OS free-list allocators use linked lists to track available memory blocks of varying sizes.',
+      icon: <List className="w-5 h-5 text-primary" />,
+      category: 'Operating Systems',
+    },
+    {
+      name: 'Doubly Linked List',
+      application: 'LRU Cache & Navigation',
+      description: 'Powers constant-time item promotion in LRU caches and bidirectional browser history navigation.',
+      icon: <ArrowUpDown className="w-5 h-5 text-violet-500" />,
+      category: 'Web Architecture',
+    },
+    {
+      name: 'Stack',
+      application: 'Call Stack & Syntax Evaluation',
+      description: 'Tracks execution frames, manages recursion depth, and parses compiler abstract syntax trees.',
+      icon: <Layers className="w-5 h-5 text-rose-500" />,
+      category: 'Compilers & Runtimes',
+    },
+    {
+      name: 'Queue',
+      application: 'Task Scheduling & Event Loops',
+      description: 'Manages message queues (Kafka, RabbitMQ) and browser microtask execution queues.',
+      icon: <ArrowRight className="w-5 h-5 text-emerald-500" />,
+      category: 'Distributed Systems',
+    },
+    {
+      name: 'Binary Search Tree',
+      application: 'Ordered Symbol Tables',
+      description: 'Maintains sorted key order for range queries and nearest-neighbor lookups in time O(log n).',
+      icon: <GitBranch className="w-5 h-5 text-amber-500" />,
+      category: 'Database Engines',
+    },
+    {
+      name: 'B-Tree',
+      application: 'High-Volume Database Indexing',
+      description: 'Minimizes disk seeks for multi-gigabyte indexes in production databases and filesystems.',
+      icon: <Binary className="w-5 h-5 text-primary" />,
+      category: 'Storage Engines',
+    },
+    {
+      name: 'Graph',
+      application: 'Network Topology & Shortest Paths',
+      description: 'Computes GPS navigation routes, maps social networks, and resolves complex dependency DAGs.',
+      icon: <Network className="w-5 h-5 text-violet-500" />,
+      category: 'Network Science',
+    },
+    {
+      name: 'Hash Table',
+      application: 'Distributed Key-Value Caching',
+      description: 'Delivers O(1) average lookup latency in Redis, Memcached, and runtime symbol registries.',
+      icon: <Hash className="w-5 h-5 text-emerald-500" />,
+      category: 'High Performance Computing',
+    },
+  ];
 
-    const complexityData = [
-        { name: 'Linked List (Search)', best: 'O(1)', worst: 'O(n)', average: 'O(n)' },
-        { name: 'Doubly Linked List (Search)', best: 'O(1)', worst: 'O(n)', average: 'O(n)' },
-        { name: 'Array (Access)', best: 'O(1)', worst: 'O(1)', average: 'O(1)' },
-        { name: 'Stack (Push/Pop)', best: 'O(1)', worst: 'O(1)', average: 'O(1)' },
-        { name: 'Queue (Enqueue/Dequeue)', best: 'O(1)', worst: 'O(1)', average: 'O(1)' },
-        { name: 'Binary Search Tree (Search)', best: 'O(log n)', worst: 'O(n)', average: 'O(log n)' },
-        { name: 'Hash Table (Lookup)', best: 'O(1)', worst: 'O(n)', average: 'O(1)' },
-        { name: 'Graph (DFS/BFS)', best: 'O(V+E)', worst: 'O(V+E)', average: 'O(V+E)' },
-        { name: 'B-Tree (Search)', best: 'O(log n)', worst: 'O(log n)', average: 'O(log n)' },
-    ];
+  const complexityData = [
+    { name: 'Array', access: 'O(1)', search: 'O(n)', insert: 'O(n)', delete: 'O(n)', space: 'O(n)' },
+    { name: 'Linked List', access: 'O(n)', search: 'O(n)', insert: 'O(1)', delete: 'O(1)', space: 'O(n)' },
+    { name: 'Doubly Linked List', access: 'O(n)', search: 'O(n)', insert: 'O(1)', delete: 'O(1)', space: 'O(n)' },
+    { name: 'Stack', access: 'O(n)', search: 'O(n)', insert: 'O(1)', delete: 'O(1)', space: 'O(n)' },
+    { name: 'Queue', access: 'O(n)', search: 'O(n)', insert: 'O(1)', delete: 'O(1)', space: 'O(n)' },
+    { name: 'Hash Table', access: 'O(1)', search: 'O(1)', insert: 'O(1)', delete: 'O(1)', space: 'O(n)' },
+    { name: 'Binary Search Tree', access: 'O(log n)', search: 'O(log n)', insert: 'O(log n)', delete: 'O(log n)', space: 'O(n)' },
+    { name: 'B-Tree', access: 'O(log n)', search: 'O(log n)', insert: 'O(log n)', delete: 'O(log n)', space: 'O(n)' },
+    { name: 'Graph (Adj List)', access: 'O(V+E)', search: 'O(V+E)', insert: 'O(1)', delete: 'O(V+E)', space: 'O(V+E)' },
+  ];
 
-    // Animation variants
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-    };
+  return (
+    <div className="min-h-screen bg-background text-text-primary flex flex-col font-sans selection:bg-primary/20">
+      <Navbar />
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-    };
+      {/* Hero Section */}
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden border-b border-border">
+        {/* Subtle radial background glow */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[320px] bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
-    return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-900 via-cyan-900 to-indigo-900 text-white flex flex-col font-sans">
-            <Navbar />
-            {/* Hero Section */}
-            <motion.div
-                initial={{ opacity: 0, y: -50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: "easeInOut" }}
-                className="relative overflow-hidden py-16 md:py-24 px-4 flex items-center justify-center bg-gradient-to-b from-cyan-800/20 to-indigo-900/20 backdrop-blur-sm"
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border text-xs font-medium text-text-secondary mb-6 shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <span>Interactive Data Structures Workbench</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-sorted" />
+          </div>
+
+          {/* Headline */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-text-primary max-w-4xl mx-auto leading-[1.15] mb-5">
+            Understand Data Structures.{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-compare">
+              See How Memory Operates.
+            </span>
+          </h1>
+
+          {/* Educational Description */}
+          <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed mb-8">
+            Explore linear chains, hierarchical trees, dynamic associative tables, and non-linear graph topologies with deterministic execution and interactive controls.
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#explore"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm transition-all shadow-sm"
             >
-                <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
-                <div className="relative text-center max-w-5xl mx-auto space-y-6 z-10">
-                    <motion.div
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                        className="inline-block p-4 bg-cyan-500/20 rounded-full mb-4 shadow-lg"
-                    >
-                        <FaTable className="text-5xl text-cyan-400" />
-                    </motion.div>
-                    <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400 tracking-tight drop-shadow-lg">
-                        Unlocking Data Structures & Algorithms
-                    </h1>
-                    <p className="text-ink dark:text-white text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto font-light">
-                        A journey through data manipulation, optimization, and algorithmic thinking.
-                    </p>
-                    <motion.a
-                        href="#explore"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="inline-flex items-center gap-3 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 transition-all px-8 py-4 rounded-xl font-semibold text-white shadow-lg mt-6"
-                    >
-                        Explore Now
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M10 17a1 1 0 01-.707-1.707l5.293-5.293H3a1 1 0 010-2h11.586l-5.293-5.293A1 1 0 1110.707 3.293l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-.707 0z" clipRule="evenodd" />
-                        </svg>
-                    </motion.a>
-                </div>
-            </motion.div>
+              <span>Explore Visualizers</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <Link
+              href="/sorting"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-surface hover:bg-surface-hover border border-border text-text-primary font-medium text-sm transition-all"
+            >
+              <span>Sorting Algorithms</span>
+            </Link>
+          </div>
+        </div>
+      </section>
 
-            {/* Main Content */}
-            <div id="explore" className="container mx-auto px-4 py-16 max-w-7xl">
-                {/* Tab Navigation */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease: "easeInOut" }}
-                    className="flex flex-wrap justify-center gap-4 mb-12 bg-canvas-soft dark:bg-canvas-night-soft border border-hairline dark:border-canvas-night-soft p-2 rounded-xl backdrop-blur-md border border-cyan-500/20"
-                >
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={() => setActiveTab('data_structures')}
-                        className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'data_structures' ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg' : 'bg-gray-800/70 text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
-                    >
-                        <FaList /> Data Structures
-                    </motion.button>
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={() => setActiveTab('applications')}
-                        className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'applications' ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg' : 'bg-gray-800/70 text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
-                    >
-                        <FaChartBar /> Applications
-                    </motion.button>
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={() => setActiveTab('complexity')}
-                        className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${activeTab === 'complexity' ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg' : 'bg-gray-800/70 text-ink-mute dark:text-ink-mute-2 hover:bg-gray-700/50'}`}
-                    >
-                        <FaTable /> Complexity
-                    </motion.button>
-                </motion.div>
+      {/* Main Content Area */}
+      <main id="explore" className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 max-w-7xl flex-1">
+        {/* Navigation Tabs */}
+        <div className="flex items-center justify-center gap-2 mb-10 p-1 bg-surface border border-border rounded-xl max-w-md mx-auto shadow-xs">
+          <button
+            type="button"
+            onClick={() => setActiveTab('data_structures')}
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === 'data_structures'
+                ? 'bg-primary text-primary-foreground shadow-xs'
+                : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+            }`}
+          >
+            <Layers className="w-4 h-4" />
+            <span>Data Structures</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('applications')}
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === 'applications'
+                ? 'bg-primary text-primary-foreground shadow-xs'
+                : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+            }`}
+          >
+            <BookmarkCheck className="w-4 h-4" />
+            <span>Applications</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('complexity')}
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === 'complexity'
+                ? 'bg-primary text-primary-foreground shadow-xs'
+                : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+            }`}
+          >
+            <Clock className="w-4 h-4" />
+            <span>Complexity</span>
+          </button>
+        </div>
 
-                {/* Data Structures Grid */}
-                {activeTab === 'data_structures' && (
-                    <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-8">
-                        <h2 className="text-4xl font-bold text-center mb-10 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-teal-400">
-                            Core Data Structures
-                        </h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {dataStructures.map((ds) => (
-                                <motion.div key={ds.name} variants={itemVariants}>
-                                    <Link
-                                        href={ds.path}
-                                        className="group block bg-gradient-to-br from-gray-800/80 to-cyan-900/30 p-6 rounded-xl hover:from-cyan-900/50 hover:to-teal-900/30 transition-all duration-300 border border-cyan-500/20 hover:border-teal-400/50 hover:shadow-lg hover:shadow-teal-500/20 backdrop-blur-sm"
-                                    >
-                                        <div className="flex items-start justify-between">
-                                            <h2 className="text-xl font-semibold group-hover:text-teal-300 transition-colors">{ds.name}</h2>
-                                            <motion.div
-                                                whileHover={{ rotate: 360 }}
-                                                transition={{ duration: 0.5 }}
-                                                className="w-10 h-10 flex items-center justify-center rounded-full bg-cyan-500/20 group-hover:bg-teal-500/40 transition-colors"
-                                            >
-                                                <FaEye className="text-teal-400" />
-                                            </motion.div>
-                                        </div>
-                                        <p className="text-ink-mute dark:text-ink-mute-2 mt-3 mb-4 text-sm line-clamp-3">{ds.description}</p>
-                                        <div className="text-xs text-teal-400/80 bg-teal-900/30 py-1 px-3 rounded-full inline-block">
-                                            Best for: {ds.useCase}
-                                        </div>
-                                    </Link>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-                )}
-
-                {/* Applications Grid */}
-                {activeTab === 'applications' && (
-                    <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-8">
-                        <h2 className="text-4xl font-bold text-center mb-10 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-teal-400">
-                            Practical Applications
-                        </h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {applications.map((app) => (
-                                <motion.div key={app.name} variants={itemVariants}>
-                                    <div className="bg-gradient-to-br from-gray-800/80 to-cyan-900/30 p-6 rounded-xl hover:from-cyan-900/50 hover:to-teal-900/30 transition-all duration-300 border border-cyan-500/20 hover:border-teal-400/50 hover:shadow-lg hover:shadow-teal-500/20 backdrop-blur-sm h-full flex flex-col">
-                                        <div className="flex items-start justify-between mb-3">
-                                            <h2 className="text-xl font-semibold group-hover:text-teal-300 transition-colors">{app.name}</h2>
-                                            <motion.div
-                                                whileHover={{ scale: 1.2 }}
-                                                transition={{ type: "spring", stiffness: 200 }}
-                                                className="w-10 h-10 flex items-center justify-center rounded-full bg-cyan-500/20 group-hover:bg-teal-500/40 transition-colors"
-                                            >
-                                                {app.icon}
-                                            </motion.div>
-                                        </div>
-                                        <p className="text-teal-300 mt-2 font-medium">{app.application}</p>
-                                        <p className="text-ink-mute dark:text-ink-mute-2 mt-3 text-sm">{app.description}</p>
-                                        <div className="mt-auto"></div> 
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-                )}
-
-                {/* Complexity Table */}
-                {activeTab === 'complexity' && (
-                    <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-8">
-                        <div className="text-center max-w-3xl mx-auto mb-8">
-                            <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-teal-400">
-                                Time Complexity Analysis
-                            </h2>
-                            <p className="text-ink-mute dark:text-ink-mute-2 font-light">Explore the best, average, and worst-case scenarios for common data structure operations.</p>
-                        </div>
-                        <div className="bg-gray-800/70 rounded-xl p-4 md:p-6 border border-cyan-500/20 backdrop-blur-md shadow-lg">
-                            <div className="overflow-x-auto">
-                                <table className="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr className="bg-cyan-900/30">
-                                            <th className="p-4 border-b border-cyan-500/20 rounded-tl-lg font-semibold text-ink dark:text-white">Operation</th>
-                                            <th className="p-4 border-b border-cyan-500/20 font-semibold text-green-300">Best Case</th>
-                                            <th className="p-4 border-b border-cyan-500/20 font-semibold text-yellow-300">Average Case</th>
-                                            <th className="p-4 border-b border-cyan-500/20 rounded-tr-lg font-semibold text-red-300">Worst Case</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {complexityData.map((item, index) => (
-                                            <motion.tr
-                                                key={item.name}
-                                                variants={itemVariants}
-                                                className="hover:bg-cyan-900/20 transition-colors"
-                                            >
-                                                <td className="p-4 border-b border-cyan-500/10 font-medium">{item.name}</td>
-                                                <td className="p-4 border-b border-cyan-500/10">{item.best}</td>
-                                                <td className="p-4 border-b border-cyan-500/10">{item.average}</td>
-                                                <td className="p-4 border-b border-cyan-500/10">{item.worst}</td>
-                                            </motion.tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </motion.div>
-                )}
+        {/* Data Structures Grid Tab */}
+        {activeTab === 'data_structures' && (
+          <div className="space-y-6">
+            <div className="text-center max-w-xl mx-auto mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
+                Choose a Data Structure to Inspect
+              </h2>
+              <p className="text-sm text-text-muted mt-2">
+                Launch an interactive visualization with step-by-step memory pointer inspection.
+              </p>
             </div>
 
-            {/* Footer */}
-            <footer className="bg-gray-800/90 text-ink-mute dark:text-ink-mute-2 text-center p-6 mt-auto border-t border-cyan-500/20 backdrop-blur-sm">
-                © {new Date().getFullYear()} Data Structures & Applications. All rights reserved.
-            </footer>
-        </div>
-    );
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {dataStructures.map((ds) => (
+                <Link
+                  key={ds.name}
+                  href={ds.path}
+                  className="group relative flex flex-col justify-between p-5 rounded-xl bg-card border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200"
+                >
+                  <div>
+                    {/* Header: Icon, Name & Tag */}
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="p-2.5 rounded-lg bg-surface border border-border group-hover:border-primary/30 group-hover:scale-105 transition-all">
+                          {ds.icon}
+                        </div>
+                        <div>
+                          <h3 className="font-bold text-base text-text-primary group-hover:text-primary transition-colors">
+                            {ds.name}
+                          </h3>
+                          <span
+                            className={`inline-block text-[10px] font-mono font-medium px-2 py-0.5 rounded-md border mt-0.5 ${ds.tagColor}`}
+                          >
+                            {ds.tag}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="w-8 h-8 rounded-full bg-surface border border-border flex items-center justify-center text-text-muted group-hover:text-primary group-hover:border-primary/30 transition-all shrink-0">
+                        <Eye className="w-4 h-4" />
+                      </div>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-xs text-text-secondary leading-relaxed mb-4 line-clamp-3">
+                      {ds.description}
+                    </p>
+                  </div>
+
+                  {/* Footer / Complexity Snapshot */}
+                  <div className="pt-3 border-t border-border mt-auto">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-text-muted mb-2">
+                      <span>Search: <strong className="text-text-primary">{ds.complexity.search}</strong></span>
+                      <span>Insert: <strong className="text-primary">{ds.complexity.insert}</strong></span>
+                      <span>Delete: <strong className="text-primary">{ds.complexity.delete}</strong></span>
+                    </div>
+
+                    <div className="text-[11px] text-text-secondary truncate">
+                      <span className="font-semibold text-text-primary">Best for: </span>
+                      {ds.useCase}
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Practical Applications Tab */}
+        {activeTab === 'applications' && (
+          <div className="space-y-6">
+            <div className="text-center max-w-xl mx-auto mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
+                Production System Applications
+              </h2>
+              <p className="text-sm text-text-muted mt-2">
+                How fundamental data structures power modern databases, compilers, and operating systems.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {applications.map((app) => (
+                <div
+                  key={app.name}
+                  className="flex flex-col justify-between p-5 rounded-xl bg-card border border-border hover:shadow-sm transition-all"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md bg-surface border border-border text-text-muted">
+                        {app.category}
+                      </span>
+                      <div className="p-2 rounded-lg bg-surface border border-border">
+                        {app.icon}
+                      </div>
+                    </div>
+
+                    <h3 className="font-bold text-sm text-text-primary mb-1">
+                      {app.name}
+                    </h3>
+                    <h4 className="text-xs font-semibold text-primary mb-2">
+                      {app.application}
+                    </h4>
+
+                    <p className="text-xs text-text-secondary leading-relaxed">
+                      {app.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Complexity Analysis Tab */}
+        {activeTab === 'complexity' && (
+          <div className="space-y-6">
+            <div className="text-center max-w-xl mx-auto mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
+                Asymptotic Complexity Matrix
+              </h2>
+              <p className="text-sm text-text-muted mt-2">
+                Compare time and space trade-offs across common data structure operations.
+              </p>
+            </div>
+
+            <div className="bg-card border border-border rounded-xl overflow-hidden shadow-xs">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-surface border-b border-border text-text-secondary font-semibold">
+                      <th className="p-3.5 sm:p-4">Data Structure</th>
+                      <th className="p-3.5 sm:p-4">Access</th>
+                      <th className="p-3.5 sm:p-4">Search</th>
+                      <th className="p-3.5 sm:p-4">Insertion</th>
+                      <th className="p-3.5 sm:p-4">Deletion</th>
+                      <th className="p-3.5 sm:p-4">Space</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {complexityData.map((item) => (
+                      <tr
+                        key={item.name}
+                        className="hover:bg-surface-hover/50 transition-colors"
+                      >
+                        <td className="p-3.5 sm:p-4 font-semibold text-text-primary">
+                          {item.name}
+                        </td>
+                        <td className="p-3.5 sm:p-4 font-mono text-text-secondary">
+                          {item.access}
+                        </td>
+                        <td className="p-3.5 sm:p-4 font-mono text-text-secondary">
+                          {item.search}
+                        </td>
+                        <td className="p-3.5 sm:p-4 font-mono text-primary font-semibold">
+                          {item.insert}
+                        </td>
+                        <td className="p-3.5 sm:p-4 font-mono text-primary font-semibold">
+                          {item.delete}
+                        </td>
+                        <td className="p-3.5 sm:p-4 font-mono text-text-muted">
+                          {item.space}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+
+      <Footer />
+    </div>
+  );
 }
