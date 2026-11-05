@@ -36,6 +36,15 @@ export default function TreesCategoryPage() {
       complexity: { search: 'O(log n)', insert: 'O(log n)', delete: 'O(log n)', space: 'O(n)' },
     },
     {
+      name: 'Red-Black Tree',
+      path: '/trees/red_black_tree',
+      tag: 'Self-Balancing',
+      tagColor: 'text-rose-500 bg-rose-500/10 border-rose-500/20',
+      description: 'CLRS self-balancing binary search tree using node color bits (red/black), NIL sentinels, recoloring, and rotation fixups guaranteeing O(log n) worst-case height.',
+      useCase: 'Standard associative maps (C++ std::map, Java TreeMap), Linux kernel Completely Fair Scheduler (CFS).',
+      complexity: { search: 'O(log n)', insert: 'O(log n)', delete: 'O(log n)', space: 'O(n)' },
+    },
+    {
       name: 'B-Tree',
       path: '/basic_dsa/b_tree',
       tag: 'Multi-Way',

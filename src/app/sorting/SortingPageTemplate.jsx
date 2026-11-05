@@ -14,6 +14,24 @@ const SortingVisualizer = dynamic(
     ssr: false,
   }
 );
+
+const SPECIALIZED_VISUALIZERS = {
+  counting_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.CountingSortVisualizer), { ssr: false }),
+  radix_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.RadixSortVisualizer), { ssr: false }),
+  bucket_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.BucketSortVisualizer), { ssr: false }),
+  shell_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.ShellSortVisualizer), { ssr: false }),
+  tim_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.TimSortVisualizer), { ssr: false }),
+  comb_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.CombSortVisualizer), { ssr: false }),
+  cocktail_shaker_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.CocktailShakerVisualizer), { ssr: false }),
+  gnome_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.GnomeSortVisualizer), { ssr: false }),
+  cycle_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.CycleSortVisualizer), { ssr: false }),
+  pigeonhole_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.PigeonholeSortVisualizer), { ssr: false }),
+  tree_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.TreeSortVisualizer), { ssr: false }),
+  strand_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.StrandSortVisualizer), { ssr: false }),
+  pancake_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.PancakeSortVisualizer), { ssr: false }),
+  stooge_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.StoogeSortVisualizer), { ssr: false }),
+  intro_sort: dynamic(() => import('@/components/visualizers/sorting').then((m) => m.IntroSortVisualizer), { ssr: false }),
+};
 import { SORTING_ALGORITHMS } from './sortingData';
 import { Dices, Sliders, Edit3, X, Check } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -21,10 +39,13 @@ import { Button } from '@/components/ui/Button';
 export default function SortingPageTemplate({ algoKey }) {
   const config = SORTING_ALGORITHMS[algoKey] || SORTING_ALGORITHMS.bubble_sort;
 
-  const [arraySize, setArraySize] = useState(15);
-  const [array, setArray] = useState(() => [
-    45, 22, 89, 14, 67, 33, 91, 58, 76, 25, 50, 12, 70, 38, 84
-  ]);
+  const defaultSize = algoKey === 'stooge_sort' ? 8 : 15;
+  const [arraySize, setArraySize] = useState(defaultSize);
+  const [array, setArray] = useState(() =>
+    algoKey === 'stooge_sort'
+      ? [45, 22, 89, 14, 67, 33, 91, 58]
+      : [45, 22, 89, 14, 67, 33, 91, 58, 76, 25, 50, 12, 70, 38, 84]
+  );
 
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
   const [customInputText, setCustomInputText] = useState('25, 10, 80, 45, 90, 15, 60, 35');
@@ -90,16 +111,16 @@ export default function SortingPageTemplate({ algoKey }) {
 
   // Custom Controls for WorkspaceLayout Toolbar
   const controlsPanel = (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
       <Button
         variant="secondary"
         size="sm"
         onClick={handleRandomize}
         title="Generate random array"
-        className="h-8 px-2.5 text-xs gap-1.5"
+        className="h-8 px-2.5 text-xs gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <Dices className="h-3.5 w-3.5 text-primary" />
-        <span className="hidden sm:inline">Randomize</span>
+        <Dices className="h-3.5 w-3.5 text-primary shrink-0" />
+        <span className="whitespace-nowrap">Randomize</span>
       </Button>
 
       <Button
@@ -107,14 +128,14 @@ export default function SortingPageTemplate({ algoKey }) {
         size="sm"
         onClick={() => setIsCustomModalOpen(true)}
         title="Input custom numbers"
-        className="h-8 px-2.5 text-xs gap-1.5"
+        className="h-8 px-2.5 text-xs gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <Edit3 className="h-3.5 w-3.5 text-primary" />
-        <span className="hidden sm:inline">Custom Input</span>
+        <Edit3 className="h-3.5 w-3.5 text-primary shrink-0" />
+        <span className="whitespace-nowrap">Custom Input</span>
       </Button>
 
-      <div className="hidden md:flex items-center gap-2 pl-2 border-l border-border text-xs">
-        <Sliders className="h-3.5 w-3.5 text-text-muted" />
+      <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface border border-border text-xs shrink-0">
+        <Sliders className="h-3.5 w-3.5 text-text-muted shrink-0" />
         <span className="text-text-muted">Size:</span>
         <input
           type="range"
@@ -122,10 +143,10 @@ export default function SortingPageTemplate({ algoKey }) {
           max="30"
           value={arraySize}
           onChange={(e) => handleSizeChange(e.target.value)}
-          className="w-20 accent-primary cursor-pointer"
+          className="w-16 sm:w-20 accent-primary cursor-pointer"
           title={`Array size: ${arraySize}`}
         />
-        <span className="text-text-primary font-mono w-4">{arraySize}</span>
+        <span className="text-text-primary font-mono w-4 text-center">{arraySize}</span>
       </div>
     </div>
   );
@@ -148,12 +169,17 @@ export default function SortingPageTemplate({ algoKey }) {
           controlsPanel={controlsPanel}
         >
           <div className="w-full h-full flex flex-col justify-center items-center">
-            <SortingVisualizer
-              currentStep={playback.currentStep || steps[0]}
-              initialArray={array}
-              title={config.title}
-              className="w-full max-w-5xl"
-            />
+            {(() => {
+              const ActiveVisualizer = SPECIALIZED_VISUALIZERS[config.algorithmKey] || SortingVisualizer;
+              return (
+                <ActiveVisualizer
+                  currentStep={playback.currentStep || steps[0]}
+                  initialArray={array}
+                  title={config.title}
+                  className="w-full max-w-5xl"
+                />
+              );
+            })()}
           </div>
         </WorkspaceLayout>
       </div>

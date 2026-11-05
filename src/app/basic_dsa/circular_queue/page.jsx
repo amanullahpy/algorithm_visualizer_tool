@@ -282,10 +282,10 @@ export default function CircularQueuePage() {
         onClick={handleDequeue}
         disabled={count <= 0}
         title="Dequeue oldest element from front"
-        className="h-8 px-2.5 text-xs text-accent-swap hover:bg-accent-swap/10 border-accent-swap/30 gap-1"
+        className="h-8 px-2.5 text-xs text-accent-swap hover:bg-accent-swap/10 border-accent-swap/30 gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <Trash2 className="h-3.5 w-3.5 text-accent-swap" />
-        <span>Dequeue</span>
+        <Trash2 className="h-3.5 w-3.5 text-accent-swap shrink-0" />
+        <span className="whitespace-nowrap">Dequeue</span>
       </Button>
 
       {/* Reset Button */}
@@ -294,10 +294,10 @@ export default function CircularQueuePage() {
         size="sm"
         onClick={handleReset}
         title="Clear circular queue"
-        className="h-8 px-2.5 text-xs gap-1"
+        className="h-8 px-2.5 text-xs gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <RotateCcw className="h-3.5 w-3.5 text-text-muted" />
-        <span className="hidden sm:inline">Clear</span>
+        <RotateCcw className="h-3.5 w-3.5 text-text-muted shrink-0" />
+        <span className="whitespace-nowrap">Clear</span>
       </Button>
     </div>
   );

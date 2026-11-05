@@ -17,13 +17,13 @@ export interface CodeInspectorProps {
 
 const LANGUAGE_CONFIG: Record<
   string,
-  { label: string; badge: string; extension: string }
+  { label: string; shortLabel: string; badge: string; extension: string }
 > = {
-  javascript: { label: 'JavaScript', badge: 'JS', extension: '.js' },
-  python: { label: 'Python', badge: 'PY', extension: '.py' },
-  cpp: { label: 'C++', badge: 'C++', extension: '.cpp' },
-  java: { label: 'Java', badge: 'JAVA', extension: '.java' },
-  typescript: { label: 'TypeScript', badge: 'TS', extension: '.ts' },
+  javascript: { label: 'JavaScript', shortLabel: 'JS', badge: 'JS', extension: '.js' },
+  python: { label: 'Python', shortLabel: 'Python', badge: 'PY', extension: '.py' },
+  cpp: { label: 'C++', shortLabel: 'C++', badge: 'C++', extension: '.cpp' },
+  java: { label: 'Java', shortLabel: 'Java', badge: 'JAVA', extension: '.java' },
+  typescript: { label: 'TypeScript', shortLabel: 'TS', badge: 'TS', extension: '.ts' },
 };
 
 export const CodeInspector: React.FC<CodeInspectorProps> = ({
@@ -67,13 +67,14 @@ export const CodeInspector: React.FC<CodeInspectorProps> = ({
     return availableLanguages.map((langKey) => {
       const config = LANGUAGE_CONFIG[langKey.toLowerCase()] || {
         label: langKey.toUpperCase(),
+        shortLabel: langKey.slice(0, 3).toUpperCase(),
         badge: langKey.slice(0, 3).toUpperCase(),
         extension: '',
       };
       return {
         id: langKey,
         label: config.label,
-        badge: config.badge,
+        shortLabel: config.shortLabel,
       };
     });
   }, [availableLanguages]);
@@ -106,24 +107,14 @@ export const CodeInspector: React.FC<CodeInspectorProps> = ({
       className={`flex flex-col h-full rounded-xl border border-border bg-card overflow-hidden shadow-sm ${className}`}
     >
       {/* Top Header & Language Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between px-3.5 py-2.5 border-b border-border bg-surface/70 gap-2 select-none">
-        <div className="flex items-center gap-2">
-          <FileCode className="h-4 w-4 text-primary shrink-0" />
-          <span className="text-xs font-semibold text-text-primary tracking-wide uppercase">
-            {title}
-          </span>
-        </div>
-
-        <div className="flex items-center justify-between sm:justify-end gap-2">
-          {/* Tabs for Language Selection */}
-          <Tabs
-            tabs={tabs}
-            activeTab={currentLanguage}
-            onChange={handleLanguageChange}
-            variant="boxed"
-            size="sm"
-            ariaLabel="Programming language tabs"
-          />
+      <div className="flex flex-col gap-2 p-2.5 sm:p-3 border-b border-border bg-surface/70 select-none">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <FileCode className="h-4 w-4 text-primary shrink-0" />
+            <span className="text-xs font-semibold text-text-primary tracking-wide uppercase truncate">
+              {title}
+            </span>
+          </div>
 
           {/* Copy Button */}
           <Button
@@ -136,16 +127,30 @@ export const CodeInspector: React.FC<CodeInspectorProps> = ({
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-accent-sorted" />
-                <span className="text-[11px] text-accent-sorted font-medium">Copied!</span>
+                <Check className="h-3.5 w-3.5 text-accent-sorted shrink-0" />
+                <span className="text-[11px] text-accent-sorted font-medium whitespace-nowrap">Copied!</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" />
-                <span className="text-[11px] hidden sm:inline">Copy</span>
+                <Copy className="h-3.5 w-3.5 shrink-0" />
+                <span className="text-[11px] whitespace-nowrap">Copy</span>
               </>
             )}
           </Button>
+        </div>
+
+        {/* Full-width Responsive Language Selection Tabs */}
+        <div className="w-full">
+          <Tabs
+            tabs={tabs}
+            activeTab={currentLanguage}
+            onChange={handleLanguageChange}
+            variant="boxed"
+            size="sm"
+            fullWidth={true}
+            className="w-full"
+            ariaLabel="Programming language tabs"
+          />
         </div>
       </div>
 

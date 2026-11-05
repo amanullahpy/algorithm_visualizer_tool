@@ -1,10 +1,12 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import { VisualizerSkeleton } from '@/components/ui';
 import { EducationalArticle } from '@/components/workspace/EducationalArticle';
+import { SAMPLE_GRAPH } from '@/components/visualizers/graphs/GraphVisualizer';
+import { GraphAdjacencyVisualizer } from '@/components/visualizers/graphs/GraphAdjacencyVisualizer';
 
 const GraphVisualizer = dynamic(
   () => import('@/components/visualizers/graphs').then((m) => m.GraphVisualizer),
@@ -15,11 +17,17 @@ const GraphVisualizer = dynamic(
 );
 
 export default function GraphPage() {
+  const [graph] = useState(SAMPLE_GRAPH);
+
   return (
     <div className="min-h-screen bg-background text-text-primary">
       <Navbar />
       <main className="pt-20 px-4 pb-12 max-w-6xl mx-auto space-y-8">
         <GraphVisualizer initialAlgorithm="dijkstra" />
+
+        {/* Live Adjacency Matrix and Adjacency List Inspection Panels */}
+        <GraphAdjacencyVisualizer graph={graph} />
+
         <EducationalArticle
           title="Interactive Graph Workbench"
           category="graphs"

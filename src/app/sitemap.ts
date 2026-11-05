@@ -26,6 +26,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/sorting/counting_sort', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/sorting/radix_sort', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/sorting/bucket_sort', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/sorting/shell_sort', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/sorting/tim_sort', priority: 0.85, changeFrequency: 'monthly' },
+    { path: '/sorting/comb_sort', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/sorting/cocktail_shaker_sort', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/sorting/gnome_sort', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/sorting/cycle_sort', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/sorting/pigeonhole_sort', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/sorting/tree_sort', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/sorting/strand_sort', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/sorting/pancake_sort', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/sorting/stooge_sort', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/sorting/intro_sort', priority: 0.85, changeFrequency: 'monthly' },
 
     // Searching Visualizers
     { path: '/searching/linear_search', priority: 0.8, changeFrequency: 'monthly' },
@@ -37,6 +49,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/searching/fibonacci_search', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/searching/bfs', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/searching/dfs', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/searching/sublist_search', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/searching/binary_search_on_answer', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/searching/two_pointers', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/searching/sliding_window', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/searching/hash_search', priority: 0.75, changeFrequency: 'monthly' },
 
     // Data Structures Visualizers
     { path: '/basic_dsa/array', priority: 0.85, changeFrequency: 'monthly' },
@@ -51,6 +68,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/basic_dsa/b_tree', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/basic_dsa/graph_list_matrix', priority: 0.85, changeFrequency: 'monthly' },
     { path: '/trees/avl_tree', priority: 0.85, changeFrequency: 'monthly' },
+    { path: '/trees/red_black_tree', priority: 0.85, changeFrequency: 'monthly' },
+    { path: '/basic_dsa/trie', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/basic_dsa/segment_tree', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/basic_dsa/fenwick_tree', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/basic_dsa/dsu', priority: 0.8, changeFrequency: 'monthly' },
   ];
 
   const lastModified = new Date();

@@ -446,10 +446,10 @@ export default function ArrayPage() {
         onClick={handleTraverse}
         disabled={array.length === 0}
         title="Sequentially traverse array"
-        className="h-8 px-2.5 text-xs gap-1"
+        className="h-8 px-2.5 text-xs gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <ArrowRight className="h-3.5 w-3.5 text-primary" />
-        <span className="hidden sm:inline">Traverse</span>
+        <ArrowRight className="h-3.5 w-3.5 text-primary shrink-0" />
+        <span className="whitespace-nowrap">Traverse</span>
       </Button>
 
       {/* Randomize Button */}
@@ -458,10 +458,10 @@ export default function ArrayPage() {
         size="sm"
         onClick={handleRandomize}
         title="Generate random array"
-        className="h-8 px-2.5 text-xs gap-1"
+        className="h-8 px-2.5 text-xs gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <Dices className="h-3.5 w-3.5 text-primary" />
-        <span className="hidden sm:inline">Randomize</span>
+        <Dices className="h-3.5 w-3.5 text-primary shrink-0" />
+        <span className="whitespace-nowrap">Randomize</span>
       </Button>
 
       {/* Custom Array Input Modal Trigger */}
@@ -470,10 +470,10 @@ export default function ArrayPage() {
         size="sm"
         onClick={() => setIsCustomModalOpen(true)}
         title="Custom array input"
-        className="h-8 px-2.5 text-xs gap-1"
+        className="h-8 px-2.5 text-xs gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <Edit3 className="h-3.5 w-3.5 text-primary" />
-        <span className="hidden sm:inline">Custom</span>
+        <Edit3 className="h-3.5 w-3.5 text-primary shrink-0" />
+        <span className="whitespace-nowrap">Custom</span>
       </Button>
     </div>
   );

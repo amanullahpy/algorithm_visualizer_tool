@@ -15,11 +15,12 @@ const AvlTreeVisualizer = dynamic(
 );
 import {
   generateAVLInsertSteps,
+  generateAVLDeleteSteps,
   createAVLFromValues,
 } from '@/engine/algorithms/dataStructures/avlTree';
 import { usePlaybackEngine } from '@/engine/playback/usePlaybackEngine';
 import { Button } from '@/components/ui/Button';
-import { Plus, RotateCcw, Dices, RefreshCw } from 'lucide-react';
+import { Plus, Trash2, RotateCcw, Dices, RefreshCw } from 'lucide-react';
 
 const AVL_PSEUDOCODE = [
   '// AVL Tree (Self-Balancing BST)',
@@ -295,6 +296,7 @@ export default function AvlTreePage() {
   );
 
   const [inputVal, setInputVal] = useState('10');
+  const [deleteVal, setDeleteVal] = useState('25');
   const [steps, setSteps] = useState(() => []);
 
   const playback = usePlaybackEngine(steps, {
@@ -311,6 +313,16 @@ export default function AvlTreePage() {
       setTreeState(finalState);
     }
   }, [treeState, inputVal]);
+
+  const handleDelete = useCallback(() => {
+    const val = Number(deleteVal) || 25;
+    const generated = generateAVLDeleteSteps(treeState, val);
+    setSteps(generated);
+    const finalState = generated[generated.length - 1].state;
+    if (finalState) {
+      setTreeState(finalState);
+    }
+  }, [treeState, deleteVal]);
 
   const handleRandomize = useCallback(() => {
     const count = 7;
@@ -337,6 +349,44 @@ export default function AvlTreePage() {
     if (scenario === 'LR') vals = [30, 10, 20]; // Triggers Left Rotate on 10 then Right Rotate on 30
     if (scenario === 'RL') vals = [10, 30, 20]; // Triggers Right Rotate on 30 then Left Rotate on 10
 
+    // Deletion Scenarios triggering rotations:
+    if (scenario === 'Del-LL') {
+      // Build tree [50, 25, 75, 15, 35], delete 75 -> Left-heavy on 50 with left child BF >= 0 -> LL rotation
+      vals = [50, 25, 75, 15, 35];
+      let st = createAVLFromValues(vals);
+      const delSteps = generateAVLDeleteSteps(st, 75);
+      setTreeState(delSteps[delSteps.length - 1].state);
+      setSteps(delSteps);
+      return;
+    }
+    if (scenario === 'Del-RR') {
+      // Build tree [50, 25, 75, 60, 85], delete 25 -> Right-heavy on 50 with right child BF <= 0 -> RR rotation
+      vals = [50, 25, 75, 60, 85];
+      let st = createAVLFromValues(vals);
+      const delSteps = generateAVLDeleteSteps(st, 25);
+      setTreeState(delSteps[delSteps.length - 1].state);
+      setSteps(delSteps);
+      return;
+    }
+    if (scenario === 'Del-LR') {
+      // Build tree [50, 25, 75, 35], delete 75 -> Left-heavy on 50, left child 25 is right-heavy -> LR rotation
+      vals = [50, 25, 75, 35];
+      let st = createAVLFromValues(vals);
+      const delSteps = generateAVLDeleteSteps(st, 75);
+      setTreeState(delSteps[delSteps.length - 1].state);
+      setSteps(delSteps);
+      return;
+    }
+    if (scenario === 'Del-RL') {
+      // Build tree [50, 25, 75, 60], delete 25 -> Right-heavy on 50, right child 75 is left-heavy -> RL rotation
+      vals = [50, 25, 75, 60];
+      let st = createAVLFromValues(vals);
+      const delSteps = generateAVLDeleteSteps(st, 25);
+      setTreeState(delSteps[delSteps.length - 1].state);
+      setSteps(delSteps);
+      return;
+    }
+
     let st = { nodes: {}, rootId: null };
     const allSteps = [];
     for (const v of vals) {
@@ -359,7 +409,7 @@ export default function AvlTreePage() {
     <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
       {/* Insert Control */}
       <div className="flex items-center gap-1 px-2 py-1 bg-surface border border-border rounded-lg text-xs">
-        <span className="text-text-muted font-medium">Key:</span>
+        <span className="text-text-muted font-medium">Ins:</span>
         <input
           type="number"
           value={inputVal}
@@ -379,13 +429,35 @@ export default function AvlTreePage() {
         </Button>
       </div>
 
+      {/* Delete Control */}
+      <div className="flex items-center gap-1 px-2 py-1 bg-surface border border-border rounded-lg text-xs">
+        <span className="text-text-muted font-medium">Del:</span>
+        <input
+          type="number"
+          value={deleteVal}
+          onChange={(e) => setDeleteVal(e.target.value)}
+          className="w-12 px-1 py-0.5 rounded bg-background border border-border text-text-primary text-xs font-mono text-center focus:outline-none focus:border-red-500"
+          title="Node value to delete"
+        />
+        <Button
+          variant="danger"
+          size="sm"
+          onClick={handleDelete}
+          title="Delete node with auto-rebalancing"
+          className="h-6 px-2 text-[11px] gap-1 bg-red-600/90 hover:bg-red-600 text-white"
+        >
+          <Trash2 className="h-3 w-3" />
+          <span>Delete</span>
+        </Button>
+      </div>
+
       {/* Preset Rotation Scenarios */}
       <div className="hidden sm:flex items-center gap-1 px-1.5 py-0.5 bg-surface border border-border rounded-lg text-[11px]">
-        <span className="text-text-muted font-medium px-1">Trigger:</span>
+        <span className="text-text-muted font-medium px-1">Ins:</span>
         <button
           type="button"
           onClick={() => triggerScenario('LL')}
-          className="px-1.5 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
+          className="px-1 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
           title="Trigger Left-Left (Right Rotation)"
         >
           LL
@@ -393,7 +465,7 @@ export default function AvlTreePage() {
         <button
           type="button"
           onClick={() => triggerScenario('RR')}
-          className="px-1.5 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
+          className="px-1 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
           title="Trigger Right-Right (Left Rotation)"
         >
           RR
@@ -401,7 +473,7 @@ export default function AvlTreePage() {
         <button
           type="button"
           onClick={() => triggerScenario('LR')}
-          className="px-1.5 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
+          className="px-1 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
           title="Trigger Left-Right (Double Rotation)"
         >
           LR
@@ -409,8 +481,42 @@ export default function AvlTreePage() {
         <button
           type="button"
           onClick={() => triggerScenario('RL')}
-          className="px-1.5 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
+          className="px-1 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
           title="Trigger Right-Left (Double Rotation)"
+        >
+          RL
+        </button>
+        <span className="text-border mx-0.5">|</span>
+        <span className="text-text-muted font-medium px-0.5">Del:</span>
+        <button
+          type="button"
+          onClick={() => triggerScenario('Del-LL')}
+          className="px-1 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
+          title="Trigger Deletion LL Rebalancing"
+        >
+          LL
+        </button>
+        <button
+          type="button"
+          onClick={() => triggerScenario('Del-RR')}
+          className="px-1 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
+          title="Trigger Deletion RR Rebalancing"
+        >
+          RR
+        </button>
+        <button
+          type="button"
+          onClick={() => triggerScenario('Del-LR')}
+          className="px-1 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
+          title="Trigger Deletion LR Rebalancing"
+        >
+          LR
+        </button>
+        <button
+          type="button"
+          onClick={() => triggerScenario('Del-RL')}
+          className="px-1 py-0.5 rounded text-text-secondary hover:text-primary hover:bg-surface-hover font-mono"
+          title="Trigger Deletion RL Rebalancing"
         >
           RL
         </button>

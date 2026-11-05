@@ -5,6 +5,7 @@ export * from './HashTableVisualizer';
 export * from './ArrayVisualizer';
 export * from './PriorityQueueVisualizer';
 export * from './CircularQueueVisualizer';
-
-
-
+export * from './TrieVisualizer';
+export * from './SegmentTreeVisualizer';
+export * from './FenwickTreeVisualizer';
+export * from './DsuVisualizer';

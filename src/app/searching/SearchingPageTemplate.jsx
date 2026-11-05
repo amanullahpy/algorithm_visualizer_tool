@@ -14,6 +14,41 @@ const SearchingVisualizer = dynamic(
     ssr: false,
   }
 );
+const SublistSearchVisualizer = dynamic(
+  () => import('@/components/visualizers/searching').then((m) => m.SublistSearchVisualizer),
+  {
+    loading: () => <VisualizerSkeleton variant="searching" height={360} showControls={false} />,
+    ssr: false,
+  }
+);
+const AnswerSearchVisualizer = dynamic(
+  () => import('@/components/visualizers/searching').then((m) => m.AnswerSearchVisualizer),
+  {
+    loading: () => <VisualizerSkeleton variant="searching" height={360} showControls={false} />,
+    ssr: false,
+  }
+);
+const TwoPointersVisualizer = dynamic(
+  () => import('@/components/visualizers/searching').then((m) => m.TwoPointersVisualizer),
+  {
+    loading: () => <VisualizerSkeleton variant="searching" height={360} showControls={false} />,
+    ssr: false,
+  }
+);
+const SlidingWindowVisualizer = dynamic(
+  () => import('@/components/visualizers/searching').then((m) => m.SlidingWindowVisualizer),
+  {
+    loading: () => <VisualizerSkeleton variant="searching" height={360} showControls={false} />,
+    ssr: false,
+  }
+);
+const HashSearchVisualizer = dynamic(
+  () => import('@/components/visualizers/searching').then((m) => m.HashSearchVisualizer),
+  {
+    loading: () => <VisualizerSkeleton variant="searching" height={360} showControls={false} />,
+    ssr: false,
+  }
+);
 import { SEARCHING_ALGORITHMS } from './searchingData';
 import { Dices, Sliders, Edit3, X, Check, Target, Play } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -36,7 +71,12 @@ export default function SearchingPageTemplate({ algoKey }) {
   const [array, setArray] = useState(() => [
     12, 19, 24, 33, 42, 49, 55, 63, 71, 78, 85, 92, 99, 108
   ]);
-  const [target, setTarget] = useState(55);
+  const [target, setTarget] = useState(() => {
+    if (algoKey === 'two_pointers') return 78;
+    if (algoKey === 'sliding_window') return 99;
+    if (algoKey === 'binary_search_on_answer') return 3;
+    return 55;
+  });
 
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
   const [customInputText, setCustomInputText] = useState('10, 20, 30, 40, 50, 60, 70, 80');
@@ -59,14 +99,34 @@ export default function SearchingPageTemplate({ algoKey }) {
   const handleRandomize = useCallback(() => {
     const newArr = generateArray(arraySize, config.requiresSorted);
     setArray(newArr);
-    // Pick a target from the new array with 80% probability, or a missing one with 20%
-    if (Math.random() > 0.2 && newArr.length > 0) {
-      const randomIdx = Math.floor(Math.random() * newArr.length);
-      setTarget(newArr[randomIdx]);
+    if (algoKey === 'binary_search_on_answer') {
+      setTarget(Math.floor(Math.random() * 3) + 2);
+    } else if (algoKey === 'two_pointers' && newArr.length >= 2) {
+      if (Math.random() > 0.2) {
+        const i = Math.floor(Math.random() * (newArr.length / 2));
+        const j = Math.floor(Math.random() * (newArr.length / 2)) + Math.floor(newArr.length / 2);
+        setTarget(newArr[i] + newArr[j]);
+      } else {
+        setTarget(Math.floor(Math.random() * 150) + 10);
+      }
+    } else if (algoKey === 'sliding_window' && newArr.length >= 3) {
+      if (Math.random() > 0.2) {
+        const start = Math.floor(Math.random() * (newArr.length - 2));
+        const len = Math.floor(Math.random() * 2) + 2;
+        const subSum = newArr.slice(start, start + len).reduce((a, b) => a + b, 0);
+        setTarget(subSum);
+      } else {
+        setTarget(Math.floor(Math.random() * 150) + 10);
+      }
     } else {
-      setTarget(Math.floor(Math.random() * 99) + 1);
+      if (Math.random() > 0.2 && newArr.length > 0) {
+        const randomIdx = Math.floor(Math.random() * newArr.length);
+        setTarget(newArr[randomIdx]);
+      } else {
+        setTarget(Math.floor(Math.random() * 99) + 1);
+      }
     }
-  }, [arraySize, config.requiresSorted]);
+  }, [arraySize, config.requiresSorted, algoKey]);
 
   const handleSizeChange = (newSize) => {
     const size = Math.max(5, Math.min(25, Number(newSize) || 14));
@@ -116,9 +176,9 @@ export default function SearchingPageTemplate({ algoKey }) {
   };
 
   const controlsPanel = (
-    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+    <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
       {/* Target input with immediate Search execution */}
-      <div className="flex items-center gap-1.5 px-2 py-1 bg-surface border border-border rounded-lg text-xs">
+      <div className="flex items-center gap-1.5 px-2.5 py-1 bg-surface border border-border rounded-lg text-xs shrink-0">
         <Target className="h-3.5 w-3.5 text-primary shrink-0" />
         <span className="text-text-muted font-medium">Target:</span>
         <input
@@ -151,10 +211,10 @@ export default function SearchingPageTemplate({ algoKey }) {
         size="sm"
         onClick={handleRandomize}
         title="Generate random array & target"
-        className="h-8 px-2.5 text-xs gap-1.5"
+        className="h-8 px-2.5 text-xs gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <Dices className="h-3.5 w-3.5 text-primary" />
-        <span className="hidden sm:inline">Randomize</span>
+        <Dices className="h-3.5 w-3.5 text-primary shrink-0" />
+        <span className="whitespace-nowrap">Randomize</span>
       </Button>
 
       <Button
@@ -162,14 +222,14 @@ export default function SearchingPageTemplate({ algoKey }) {
         size="sm"
         onClick={() => setIsCustomModalOpen(true)}
         title="Input custom numbers"
-        className="h-8 px-2.5 text-xs gap-1.5"
+        className="h-8 px-2.5 text-xs gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <Edit3 className="h-3.5 w-3.5 text-primary" />
-        <span className="hidden sm:inline">Custom Input</span>
+        <Edit3 className="h-3.5 w-3.5 text-primary shrink-0" />
+        <span className="whitespace-nowrap">Custom Input</span>
       </Button>
 
-      <div className="hidden md:flex items-center gap-2 pl-2 border-l border-border text-xs">
-        <Sliders className="h-3.5 w-3.5 text-text-muted" />
+      <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface border border-border text-xs shrink-0">
+        <Sliders className="h-3.5 w-3.5 text-text-muted shrink-0" />
         <span className="text-text-muted">Size:</span>
         <input
           type="range"
@@ -177,10 +237,10 @@ export default function SearchingPageTemplate({ algoKey }) {
           max="25"
           value={arraySize}
           onChange={(e) => handleSizeChange(e.target.value)}
-          className="w-16 accent-primary cursor-pointer"
+          className="w-16 sm:w-20 accent-primary cursor-pointer"
           title={`Array size: ${arraySize}`}
         />
-        <span className="text-text-primary font-mono w-4">{arraySize}</span>
+        <span className="text-text-primary font-mono w-4 text-center">{arraySize}</span>
       </div>
     </div>
   );
@@ -203,12 +263,49 @@ export default function SearchingPageTemplate({ algoKey }) {
           controlsPanel={controlsPanel}
         >
           <div className="w-full h-full flex flex-col justify-center items-center">
-            <SearchingVisualizer
-              currentStep={playback.currentStep || steps[0]}
-              initialArray={array}
-              target={target}
-              className="w-full max-w-5xl"
-            />
+            {algoKey === 'sublist_search' ? (
+              <SublistSearchVisualizer
+                currentStep={playback.currentStep || steps[0]}
+                initialArray={array}
+                target={target}
+                className="w-full max-w-5xl"
+              />
+            ) : algoKey === 'binary_search_on_answer' ? (
+              <AnswerSearchVisualizer
+                currentStep={playback.currentStep || steps[0]}
+                initialArray={array}
+                target={target}
+                className="w-full max-w-5xl"
+              />
+            ) : algoKey === 'two_pointers' ? (
+              <TwoPointersVisualizer
+                currentStep={playback.currentStep || steps[0]}
+                initialArray={array}
+                target={target}
+                className="w-full max-w-5xl"
+              />
+            ) : algoKey === 'sliding_window' ? (
+              <SlidingWindowVisualizer
+                currentStep={playback.currentStep || steps[0]}
+                initialArray={array}
+                target={target}
+                className="w-full max-w-5xl"
+              />
+            ) : algoKey === 'hash_search' ? (
+              <HashSearchVisualizer
+                currentStep={playback.currentStep || steps[0]}
+                initialArray={array}
+                target={target}
+                className="w-full max-w-5xl"
+              />
+            ) : (
+              <SearchingVisualizer
+                currentStep={playback.currentStep || steps[0]}
+                initialArray={array}
+                target={target}
+                className="w-full max-w-5xl"
+              />
+            )}
           </div>
         </WorkspaceLayout>
       </div>

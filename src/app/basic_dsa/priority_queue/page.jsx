@@ -331,10 +331,10 @@ export default function PriorityQueuePage() {
         onClick={handleExtract}
         disabled={heap.length === 0}
         title={`Extract ${mode === 'max' ? 'maximum' : 'minimum'} element`}
-        className="h-8 px-2.5 text-xs text-accent-swap hover:bg-accent-swap/10 border-accent-swap/30 gap-1"
+        className="h-8 px-2.5 text-xs text-accent-swap hover:bg-accent-swap/10 border-accent-swap/30 gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <ArrowDown className="h-3.5 w-3.5 text-accent-swap" />
-        <span>{`Extract ${mode === 'max' ? 'Max' : 'Min'}`}</span>
+        <ArrowDown className="h-3.5 w-3.5 text-accent-swap shrink-0" />
+        <span className="whitespace-nowrap">{`Extract ${mode === 'max' ? 'Max' : 'Min'}`}</span>
       </Button>
 
       {/* Randomize / Heapify Button */}
@@ -343,10 +343,10 @@ export default function PriorityQueuePage() {
         size="sm"
         onClick={handleRandomize}
         title="Generate random binary heap"
-        className="h-8 px-2.5 text-xs gap-1"
+        className="h-8 px-2.5 text-xs gap-1.5 shrink-0 whitespace-nowrap"
       >
-        <Dices className="h-3.5 w-3.5 text-primary" />
-        <span className="hidden sm:inline">Randomize</span>
+        <Dices className="h-3.5 w-3.5 text-primary shrink-0" />
+        <span className="whitespace-nowrap">Randomize</span>
       </Button>
     </div>
   );

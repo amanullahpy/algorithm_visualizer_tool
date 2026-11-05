@@ -138,13 +138,13 @@ export const Tabs: React.FC<TabsProps> = ({
             onKeyDown={(e) => handleKeyDown(e, index)}
             title={tab.label}
             className={`${
-              isFullWidth ? 'w-full min-w-0 flex-1' : 'inline-flex'
+              isFullWidth ? 'flex flex-row flex-1 w-full min-w-0' : 'inline-flex flex-row'
             } items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap cursor-pointer transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${getTabStyles(
               isActive
             )}`}
           >
-            {tab.icon && <span className="shrink-0">{tab.icon}</span>}
-            <span className="truncate">
+            {tab.icon && <span className="shrink-0 inline-flex items-center">{tab.icon}</span>}
+            <span className="truncate whitespace-nowrap">
               {tab.shortLabel ? (
                 <>
                   <span className="hidden xl:inline">{tab.label}</span>

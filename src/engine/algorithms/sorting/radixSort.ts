@@ -1,9 +1,29 @@
 import { Step, StepType } from '../../types';
+import { createSortingSnapshot } from './sortingSnapshot';
+
+export type RadixSortPhase = 'distribute' | 'collect' | 'complete';
+
+export interface RadixBucketItem {
+  originalIndex: number;
+  value: number;
+  shiftedVal?: number;
+}
+
+export interface RadixSortStateExtension {
+  buckets?: RadixBucketItem[][];
+  digitPlace?: number;
+  exp?: number;
+  digitName?: string;
+  phase?: RadixSortPhase;
+  offset?: number;
+  pass?: number;
+}
 
 /**
  * Pure deterministic step generator for Radix Sort (LSD - Least Significant Digit).
  * Distributes elements into 10 buckets (0-9) per digit place, collecting stably.
  * Supports negative numbers via offset normalization.
+ * Enriched with 10 buckets snapshot, digitPlace, exp, digitName, and phase.
  */
 export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[] {
   const steps: Step<number[]>[] = [];
@@ -20,13 +40,15 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
     activeIndices?: number[],
     secondaryIndices?: number[],
     pointers?: Record<string, number | string>,
-    codeLine?: number
+    codeLine?: number,
+    extension?: RadixSortStateExtension
   ) => {
+    const snapshot = createSortingSnapshot(arr, extension);
     steps.push({
       stepIndex: steps.length,
       totalSteps: 0,
       type,
-      state: [...arr],
+      state: snapshot,
       activeIndices: activeIndices ? [...activeIndices] : undefined,
       secondaryIndices: secondaryIndices ? [...secondaryIndices] : undefined,
       pointers: pointers ? { ...pointers } : undefined,
@@ -40,18 +62,60 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
     });
   };
 
+  const emptyBuckets = (): RadixBucketItem[][] =>
+    Array.from({ length: 10 }, () => []);
+
   if (n === 0) {
-    pushStep('complete', 'Empty array is already sorted.', [], undefined, undefined, 10);
+    pushStep('complete', 'Empty array is already sorted.', [], undefined, undefined, 10, {
+      buckets: emptyBuckets(),
+      digitPlace: 0,
+      exp: 1,
+      digitName: 'none',
+      phase: 'complete',
+    });
     steps[0].totalSteps = 1;
     return steps;
   }
 
   if (n === 1) {
-    pushStep('start', 'Single-element array is trivially sorted.', [0], undefined, { i: 0 }, 1);
-    pushStep('complete', 'Radix Sort complete. Single element is sorted.', [0], undefined, { i: 0 }, 10);
+    pushStep(
+      'start',
+      'Single-element array is trivially sorted.',
+      [0],
+      undefined,
+      { i: 0 },
+      1,
+      {
+        buckets: emptyBuckets(),
+        digitPlace: 0,
+        exp: 1,
+        digitName: 'ones',
+        phase: 'distribute',
+      }
+    );
+    pushStep(
+      'complete',
+      'Radix Sort complete. Single element is sorted.',
+      [0],
+      undefined,
+      { i: 0 },
+      10,
+      {
+        buckets: emptyBuckets(),
+        digitPlace: 0,
+        exp: 1,
+        digitName: 'ones',
+        phase: 'complete',
+      }
+    );
     steps.forEach((s) => (s.totalSteps = steps.length));
     return steps;
   }
+
+  // Normalize for negative numbers if any exist
+  const minVal = Math.min(...arr);
+  const offset = minVal < 0 ? -minVal : 0;
+  const shiftedArr = arr.map((x) => x + offset);
 
   pushStep(
     'start',
@@ -59,13 +123,16 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
     Array.from({ length: n }, (_, i) => i),
     undefined,
     undefined,
-    1
+    1,
+    {
+      buckets: emptyBuckets(),
+      digitPlace: 0,
+      exp: 1,
+      digitName: 'ones',
+      phase: 'distribute',
+      offset,
+    }
   );
-
-  // Normalize for negative numbers if any exist
-  const minVal = Math.min(...arr);
-  const offset = minVal < 0 ? -minVal : 0;
-  const shiftedArr = arr.map((x) => x + offset);
 
   if (offset > 0) {
     pushStep(
@@ -74,7 +141,15 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
       undefined,
       undefined,
       { minVal, offset },
-      2
+      2,
+      {
+        buckets: emptyBuckets(),
+        digitPlace: 0,
+        exp: 1,
+        digitName: 'ones',
+        phase: 'distribute',
+        offset,
+      }
     );
   }
 
@@ -87,12 +162,15 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
   while (Math.floor(maxVal / exp) > 0) {
     const digitPlaceName =
       exp === 1
-        ? "ones (10^0)"
+        ? 'ones (10^0)'
         : exp === 10
-        ? "tens (10^1)"
+        ? 'tens (10^1)'
         : exp === 100
-        ? "hundreds (10^2)"
+        ? 'hundreds (10^2)'
         : `10^${Math.log10(exp)}`;
+
+    // Buckets 0-9 for this pass
+    const buckets: RadixBucketItem[][] = emptyBuckets();
 
     pushStep(
       'pivot',
@@ -100,13 +178,15 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
       undefined,
       undefined,
       { pass, exp, place: digitPlaceName },
-      3
-    );
-
-    // Buckets 0-9
-    const buckets: { originalIndex: number; value: number; shiftedVal: number }[][] = Array.from(
-      { length: 10 },
-      () => []
+      3,
+      {
+        buckets: buckets.map((b) => [...b]),
+        digitPlace: pass - 1,
+        exp,
+        digitName: digitPlaceName,
+        phase: 'distribute',
+        pass,
+      }
     );
 
     for (let i = 0; i < n; i++) {
@@ -122,7 +202,15 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
         [i],
         undefined,
         { index: i, value: arr[i], digit, bucket: digit },
-        4
+        4,
+        {
+          buckets: buckets.map((b) => [...b]),
+          digitPlace: pass - 1,
+          exp,
+          digitName: digitPlaceName,
+          phase: 'distribute',
+          pass,
+        }
       );
     }
 
@@ -131,7 +219,7 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
     for (let digit = 0; digit < 10; digit++) {
       for (const item of buckets[digit]) {
         arr[outIdx] = item.value;
-        shiftedArr[outIdx] = item.shiftedVal;
+        shiftedArr[outIdx] = item.shiftedVal!;
         swaps++;
         operations++;
 
@@ -141,7 +229,15 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
           [outIdx],
           undefined,
           { index: outIdx, value: item.value, bucket: digit },
-          6
+          6,
+          {
+            buckets: buckets.map((b) => [...b]),
+            digitPlace: pass - 1,
+            exp,
+            digitName: digitPlaceName,
+            phase: 'collect',
+            pass,
+          }
         );
         outIdx++;
       }
@@ -153,7 +249,15 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
       Array.from({ length: n }, (_, k) => k),
       undefined,
       { pass, exp },
-      7
+      7,
+      {
+        buckets: buckets.map((b) => [...b]),
+        digitPlace: pass - 1,
+        exp,
+        digitName: digitPlaceName,
+        phase: 'collect',
+        pass,
+      }
     );
 
     exp *= 10;
@@ -167,7 +271,14 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
     Array.from({ length: n }, (_, i) => i),
     Array.from({ length: n }, (_, i) => i),
     undefined,
-    9
+    9,
+    {
+      buckets: emptyBuckets(),
+      digitPlace: pass - 1,
+      exp,
+      digitName: 'complete',
+      phase: 'complete',
+    }
   );
 
   pushStep(
@@ -176,7 +287,14 @@ export function generateRadixSortSteps(initialArray: number[]): Step<number[]>[]
     Array.from({ length: n }, (_, i) => i),
     Array.from({ length: n }, (_, i) => i),
     undefined,
-    10
+    10,
+    {
+      buckets: emptyBuckets(),
+      digitPlace: pass - 1,
+      exp,
+      digitName: 'complete',
+      phase: 'complete',
+    }
   );
 
   const total = steps.length;

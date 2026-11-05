@@ -1083,6 +1083,546 @@ export const KNOWLEDGE_BASE: Record<string, Partial<ArticleKnowledge>> = {
     ],
   },
 
+  shell_sort: {
+    overview:
+      'Shell Sort is an in-place comparison sort that generalizes Insertion Sort by allowing the exchange of elements that are far apart. Using a decreasing sequence of gap values (such as Ciura or Shell sequences), it sorts distant sub-arrays first, progressively reducing the number of inversions so that final gap-1 passes execute in nearly linear time.',
+    howItWorks: [
+      'Gap Sequence Selection: Begins with a large gap h and reduces h systematically towards 1.',
+      'h-Sorting: For a given gap h, the array is partitioned into h interleaved sub-arrays, each sorted via insertion sort.',
+      'Inversion Elimination: Swapping elements spaced h positions apart eliminates multiple local inversions in a single move.',
+      'Final Pass Acceleration: When h reaches 1, the array is already nearly sorted, allowing standard insertion sort to finish in O(n) time.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Select Gap Sequence', detail: 'Initialize gap h from predefined sequence (e.g., Ciura [701, 301, 132, 57, 23, 10, 4, 1]) filtered to values < n.' },
+      { step: '2. Perform h-Sort Pass', detail: 'For i from h to n - 1, compare A[i] with A[i - h] and shift elements across stride h.' },
+      { step: '3. Reduce Gap Size', detail: 'Select the next smaller gap in the sequence.' },
+      { step: '4. Final Insertion Pass', detail: 'Complete final pass with gap h = 1 to guarantee full ascending order.' },
+    ],
+    invariants: [
+      'h-Sorted Invariant: After an h-sort pass, A[i] ≤ A[i + h] for all valid indices i, and this property is preserved during subsequent passes.',
+    ],
+    advantages: [
+      'Substantially faster than standard O(n²) Insertion Sort (O(n^(4/3)) to O(n log² n) depending on gap sequence).',
+      'In-place algorithm requiring O(1) auxiliary memory.',
+      'Zero recursion overhead; highly efficient on medium-sized arrays.',
+      'Adaptive: faster on already partially sorted datasets.',
+    ],
+    disadvantages: [
+      'Unstable: may alter the relative order of duplicate items due to long-distance swaps.',
+      'Performance strongly depends on the choice of gap sequence.',
+    ],
+    realWorldApplications: [
+      { title: 'Embedded Firmware & RTOS', description: 'Used in microcontrollers and Linux kernel routines where stack memory is strictly constrained.' },
+      { title: 'Standard C Library (uClibc)', description: 'Implemented in lightweight embedded C libraries where quicksort recursion stack is prohibitive.' },
+    ],
+    whenToUse: [
+      'When memory overhead is tightly restricted and O(1) auxiliary space is required.',
+      'When medium arrays (n < 5000) need sorting without recursive call stacks.',
+    ],
+    whenToAvoid: [
+      'When strict sorting stability is mandatory.',
+      'When sorting millions of items (use Merge Sort or Quick Sort).',
+    ],
+    relatedAlgorithms: [
+      { name: 'Insertion Sort', path: '/sorting/insertion_sort', category: 'Sorting' },
+      { name: 'Comb Sort', path: '/sorting/comb_sort', category: 'Sorting' },
+      { name: 'Quick Sort', path: '/sorting/quicksort', category: 'Sorting' },
+    ],
+  },
+
+  tim_sort: {
+    overview:
+      'TimSort is a high-performance adaptive hybrid sorting algorithm derived from Merge Sort and Insertion Sort, designed by Tim Peters in 2002 for Python. It exploits natural ordered subsequences ("runs") in real-world data, extends short runs using binary insertion sort, and merges runs using a strictly balanced stack collapse invariant.',
+    howItWorks: [
+      'minRun Calculation: Determines a minimum run size (typically 32 to 64) such that N/minRun is at or just below a power of two.',
+      'Natural Run Detection: Scans linearly to identify contiguous ascending runs, reversing strictly descending runs in place.',
+      'Binary Insertion Extension: If a run is shorter than minRun, extends it using binary insertion sort.',
+      'Stack Collapse Invariants: Pushes runs onto a stack, merging runs when invariants A > B + C or B > C are violated to maintain balanced merge trees.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Compute minRun Threshold', detail: 'Calculate minRun based on array length n.' },
+      { step: '2. Detect & Extend Natural Runs', detail: 'Find contiguous monotonic runs; reverse descending runs; pad short runs via binary insertion sort.' },
+      { step: '3. Push Run onto Stack', detail: 'Track run starting index and length on the active run stack.' },
+      { step: '4. Maintain Invariants & Merge', detail: 'Merge adjacent runs when collapse criteria trigger until a single sorted run covers the entire array.' },
+    ],
+    invariants: [
+      'Stack Invariant 1: runLen[i - 2] > runLen[i - 1] + runLen[i].',
+      'Stack Invariant 2: runLen[i - 1] > runLen[i].',
+    ],
+    advantages: [
+      'Optimal O(n) best-case time complexity on partially sorted data.',
+      'Strictly stable: preserves original relative order of equal keys.',
+      'Guaranteed O(n log n) worst-case time complexity with low constant factors.',
+      'Industry standard default sort in Python, Java (Arrays.sort for objects), Android, and V8 JavaScript.',
+    ],
+    disadvantages: [
+      'Requires O(n) auxiliary memory for merge buffer allocation.',
+      'Significantly higher code complexity than basic sorting algorithms.',
+    ],
+    realWorldApplications: [
+      { title: 'Python Standard Library', description: 'Default sorting implementation for list.sort() and sorted().' },
+      { title: 'Java Standard Library', description: 'Default algorithm for Collections.sort() and Arrays.sort(Object[]).' },
+      { title: 'V8 JavaScript Engine', description: 'Powering Array.prototype.sort() for stable object sorting.' },
+    ],
+    whenToUse: [
+      'When sorting real-world data containing pre-existing ordered segments.',
+      'When guaranteed stability and worst-case O(n log n) performance are mandatory.',
+    ],
+    whenToAvoid: [
+      'When O(1) auxiliary memory is strictly required.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Merge Sort', path: '/sorting/merge_sort', category: 'Sorting' },
+      { name: 'Insertion Sort', path: '/sorting/insertion_sort', category: 'Sorting' },
+      { name: 'Intro Sort', path: '/sorting/intro_sort', category: 'Sorting' },
+    ],
+  },
+
+  comb_sort: {
+    overview:
+      'Comb Sort is a significant enhancement over Bubble Sort designed by Włodzimierz Dobosiewicz in 1980 and popularized by Stephen Lacey and Richard Box. By using a shrink factor of 1.3 to reduce the comparison gap on each pass, Comb Sort rapidly moves small values located near the end of the array ("turtles") toward the front.',
+    howItWorks: [
+      'Large Initial Gap: Initializes gap = floor(n / 1.3), comparing elements widely separated across the array.',
+      'Turtle Elimination: Swapping widely separated elements moves small values near the tail directly toward the head in single operations.',
+      'Shrink Factor 1.3: Decreases the gap by dividing by 1.3 after each iteration, which empirically eliminates inversions most efficiently.',
+      'Comb Sort 11 Rule: If the gap calculates to 9 or 10, it is rounded up to 11 to eliminate turtle clusters before the final gap-1 passes.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Initialize Gap', detail: 'Set gap = floor(n / 1.3).' },
+      { step: '2. Apply Rule 11', detail: 'If gap == 9 or gap == 10, set gap = 11.' },
+      { step: '3. Stride Comparison & Swap', detail: 'Compare A[i] and A[i + gap] across array; swap if A[i] > A[i + gap].' },
+      { step: '4. Terminate on Gap 1', detail: 'Repeat until gap == 1 and an entire pass completes with zero swaps.' },
+    ],
+    invariants: [
+      'Gap Monotonicity: Gap shrinks strictly monotonically toward 1 on each pass.',
+    ],
+    advantages: [
+      'Dramatic performance improvement over Bubble Sort (O(n log n) average vs O(n²)).',
+      'In-place sort requiring O(1) auxiliary space.',
+      'Simple implementation with minimal constant memory overhead.',
+    ],
+    disadvantages: [
+      'Unstable: large gap swaps can alter relative order of duplicate elements.',
+      'Worst-case performance is still O(n²) on specific adversarial inputs.',
+    ],
+    realWorldApplications: [
+      { title: 'Graphic Subsystems & CAD', description: 'Simple low-memory rendering pipelines where microcode simplicity is vital.' },
+      { title: 'Hardware Microcontrollers', description: 'Embedded microprocessors with limited flash memory incapable of storing recursive quicksort routines.' },
+    ],
+    whenToUse: [
+      'When an in-place, non-recursive sort faster than Bubble Sort or Insertion Sort is desired.',
+    ],
+    whenToAvoid: [
+      'When stable sorting is required or input size exceeds millions of elements.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Bubble Sort', path: '/sorting/bubble_sort', category: 'Sorting' },
+      { name: 'Shell Sort', path: '/sorting/shell_sort', category: 'Sorting' },
+      { name: 'Cocktail Shaker Sort', path: '/sorting/cocktail_shaker_sort', category: 'Sorting' },
+    ],
+  },
+
+  cocktail_shaker_sort: {
+    overview:
+      'Cocktail Shaker Sort (Bidirectional Bubble Sort) extends Bubble Sort by traversing the array alternately in both directions. In each pass, it bubbles the maximum unsorted value forward to the right boundary, then reverses direction to sink the minimum unsorted value backward to the left boundary.',
+    howItWorks: [
+      'Bidirectional Traversal: Swaps between forward scan (left-to-right) and backward scan (right-to-left).',
+      'Dual Narrowing Boundaries: Maintained via left pointer (starts at 0) and right pointer (starts at n-1) that contract toward the center.',
+      'Turtle Mitigation: Solves Bubble Sort\'s turtle problem where small items near the end take n passes to reach the beginning.',
+      'Early Termination: Halts immediately if a complete bidirectional pass finishes with zero swaps.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Forward Pass', detail: 'Bubble largest element from left boundary to right boundary; decrement right boundary.' },
+      { step: '2. Check Swaps', detail: 'If no swaps occurred in forward pass, array is sorted; break.' },
+      { step: '3. Backward Pass', detail: 'Sink smallest element from right boundary down to left boundary; increment left boundary.' },
+      { step: '4. Repeat until Converged', detail: 'Continue until left boundary meets or exceeds right boundary.' },
+    ],
+    invariants: [
+      'Double Boundary Sortedness: Elements A[0..left-1] and A[right+1..n-1] are permanently sorted at all times.',
+    ],
+    advantages: [
+      'Faster than standard Bubble Sort on arrays where small elements reside near the end.',
+      'Strictly stable: maintains the relative order of duplicate items.',
+      'In-place sort requiring O(1) auxiliary space.',
+      'O(n) best-case time complexity on sorted inputs.',
+    ],
+    disadvantages: [
+      'Still O(n²) average and worst-case time complexity.',
+      'Significantly slower than O(n log n) algorithms on general unsorted data.',
+    ],
+    realWorldApplications: [
+      { title: 'Pedagogical Algorithm Demonstrations', description: 'Teaching bidirectional traversal and loop invariant shrinking in computer science courses.' },
+    ],
+    whenToUse: [
+      'When educational clarity or double-ended bubbling is needed.',
+      'When arrays are nearly sorted with outliers at both boundaries.',
+    ],
+    whenToAvoid: [
+      'In any production sorting scenario on large datasets.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Bubble Sort', path: '/sorting/bubble_sort', category: 'Sorting' },
+      { name: 'Comb Sort', path: '/sorting/comb_sort', category: 'Sorting' },
+      { name: 'Gnome Sort', path: '/sorting/gnome_sort', category: 'Sorting' },
+    ],
+  },
+
+  gnome_sort: {
+    overview:
+      'Gnome Sort (originally proposed by Hamid Sarbazi-Azad as Stupid Sort and renamed by Dick Grune) is an elementary in-place sorting algorithm inspired by a garden gnome inspecting a line of flower pots: if the current pot is in order with the previous one, the gnome steps forward; if not, the gnome swaps them and steps backward.',
+    howItWorks: [
+      'Single Index Pointer: Operates with a single pointer pos starting at index 0.',
+      'Forward Step on Order: If pos == 0 or A[pos] >= A[pos - 1], advances pos by 1.',
+      'Backward Step on Inversion: If A[pos] < A[pos - 1], swaps the pair and decrements pos by 1.',
+      'Conceptual Equivalence: Functions analogously to Insertion Sort, but moves elements using repeated adjacent swaps instead of shifting.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Position Check', detail: 'If pos == 0, advance pos to 1.' },
+      { step: '2. Order Inspection', detail: 'Compare A[pos] with A[pos - 1].' },
+      { step: '3. Forward or Backward Step', detail: 'If ordered, pos++. If inverted, swap A[pos] and A[pos - 1], then pos--.' },
+      { step: '4. Termination', detail: 'Complete when pos reaches array length n.' },
+    ],
+    invariants: [
+      'Prefix Verification: The sub-array A[0..pos-1] has been verified to be sorted whenever the gnome steps forward.',
+    ],
+    advantages: [
+      'Extremely simple code with no nested loops required.',
+      'In-place sorting with O(1) auxiliary memory.',
+      'Stable sorting behavior.',
+      'O(n) best-case time on already-sorted arrays.',
+    ],
+    disadvantages: [
+      'O(n²) average and worst-case time complexity.',
+      'High number of swap operations compared to standard Insertion Sort.',
+    ],
+    realWorldApplications: [
+      { title: 'Embedded Tiny Microcontrollers', description: 'Micro-controllers with ultra-constrained code memory (sub-kilobyte ROM).' },
+    ],
+    whenToUse: [
+      'When code size must be minimized to absolute bare minimum instructions.',
+      'When data is already sorted or nearly sorted.',
+    ],
+    whenToAvoid: [
+      'When sorting large datasets.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Insertion Sort', path: '/sorting/insertion_sort', category: 'Sorting' },
+      { name: 'Bubble Sort', path: '/sorting/bubble_sort', category: 'Sorting' },
+      { name: 'Cocktail Shaker Sort', path: '/sorting/cocktail_shaker_sort', category: 'Sorting' },
+    ],
+  },
+
+  cycle_sort: {
+    overview:
+      'Cycle Sort is an in-place, unstable sorting algorithm that is theoretically optimal in terms of memory writes: it minimizes the total number of writes to the original array, performing at most n - 1 writes in the worst case. It operates by decomposing the array permutation into disjoint cyclic orbits and rotating each cycle into place.',
+    howItWorks: [
+      'Cyclic Decomposition: Any permutation of elements can be decomposed into disjoint cyclic paths.',
+      'Rank Counting: Computes the correct target index of an item by counting how many elements in the array are strictly smaller.',
+      'Direct Displacement: Places the item directly into its calculated target position, taking the displaced element into hand.',
+      'Cycle Closure: Continues displacing elements along the cyclic path until returning to the cycle leader.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Select Cycle Leader', detail: 'Set cycleStart from 0 to n - 2; hold item = A[cycleStart].' },
+      { step: '2. Find Destination Position', detail: 'Count elements smaller than item in A[cycleStart + 1..n - 1] to determine pos.' },
+      { step: '3. Skip Duplicates', detail: 'If A[pos] == item, increment pos to handle duplicates.' },
+      { step: '4. Swap & Complete Orbit', detail: 'Swap item into A[pos] and continue cycling until pos == cycleStart.' },
+    ],
+    invariants: [
+      'Write Optimality Invariant: Each element is written to its final destination memory slot at most once.',
+    ],
+    advantages: [
+      'Optimal memory writes: at most n - 1 writes in the worst case, and 0 writes on sorted data.',
+      'In-place sort requiring O(1) auxiliary space.',
+      'Ideal for systems with high write costs (flash memory, EEPROM).',
+    ],
+    disadvantages: [
+      'O(n²) time complexity in all cases (requires O(n²) comparisons to compute ranks).',
+      'Unstable: equal keys can be displaced non-sequentially.',
+    ],
+    realWorldApplications: [
+      { title: 'Flash Memory & Solid State Writes', description: 'Storage media where write cycles cause physical wear and degrade cell longevity.' },
+      { title: 'EEPROM Microcontrollers', description: 'Embedded systems with hard limits on write endurance.' },
+    ],
+    whenToUse: [
+      'When memory write operations are extremely expensive or physically degrade the storage medium.',
+    ],
+    whenToAvoid: [
+      'When comparison time dominates or when stable sorting is required.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Selection Sort', path: '/sorting/selection_sort', category: 'Sorting' },
+      { name: 'Pigeonhole Sort', path: '/sorting/pigeonhole_sort', category: 'Sorting' },
+      { name: 'Counting Sort', path: '/sorting/counting_sort', category: 'Sorting' },
+    ],
+  },
+
+  pigeonhole_sort: {
+    overview:
+      'Pigeonhole Sort is a non-comparison integer sorting algorithm suitable when the range between the minimum and maximum element (range = max - min + 1) is approximately the same as the number of elements n. It sets up an array of "pigeonholes" for each possible value, populates the holes, and sweeps through them linearly.',
+    howItWorks: [
+      'Range Discovery: Identifies the minimum and maximum elements to determine the total pigeonhole count range.',
+      'Hole Allocation: Allocates an array of lists/counts of size range, indexed by (val - min).',
+      'Distribution: Iterates over the input array, placing each element into its corresponding pigeonhole slot.',
+      'Linear Sweep: Traverses pigeonhole slots in order from 0 to range - 1, collecting elements back into the array.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Find Min and Max', detail: 'Scan array to compute minimum and maximum values; range = max - min + 1.' },
+      { step: '2. Allocate Pigeonholes', detail: 'Create an array of empty lists indexed from 0 to range - 1.' },
+      { step: '3. Scatter Elements', detail: 'For each element val, append to pigeonhole at index val - min.' },
+      { step: '4. Gather Sorted Array', detail: 'Iterate through pigeonholes in order and write elements back sequentially.' },
+    ],
+    invariants: [
+      'Hole Ordering Invariant: All elements in hole h are identical in value and strictly less than all elements in hole h + 1.',
+    ],
+    advantages: [
+      'Linear time complexity O(n + range), extremely fast when range is small.',
+      'Stable sorting behavior preserves duplicate item ordering.',
+      'Conceptually straightforward non-comparison sorting mechanism.',
+    ],
+    disadvantages: [
+      'Memory consumption O(range) becomes catastrophic when range >> n (e.g. [1, 1000000]).',
+      'Restricted to integer keys.',
+    ],
+    realWorldApplications: [
+      { title: 'Sensor Range Binning', description: 'Sorting discrete ADC sensor readings with known bounded ranges (e.g., 8-bit values 0-255).' },
+      { title: 'Exam Grade Ranking', description: 'Ranking student test scores bounded between 0 and 100.' },
+    ],
+    whenToUse: [
+      'When key range (max - min) is comparable to or smaller than array length n.',
+    ],
+    whenToAvoid: [
+      'When range is significantly larger than n (use Quick Sort or Radix Sort).',
+    ],
+    relatedAlgorithms: [
+      { name: 'Counting Sort', path: '/sorting/counting_sort', category: 'Sorting' },
+      { name: 'Bucket Sort', path: '/sorting/bucket_sort', category: 'Sorting' },
+      { name: 'Radix Sort', path: '/sorting/radix_sort', category: 'Sorting' },
+    ],
+  },
+
+  tree_sort: {
+    overview:
+      'Tree Sort is a sorting algorithm that builds a Binary Search Tree (BST) from the elements of the input array and then performs an In-Order traversal (Left-Root-Right) to emit elements in sorted ascending order. Its performance depends directly on the balance of the resulting search tree.',
+    howItWorks: [
+      'BST Construction: Sequentially inserts each element from the array into a Binary Search Tree.',
+      'Binary Search Property: For each node, all keys in its left subtree are smaller, and all keys in its right subtree are greater or equal.',
+      'In-Order Traversal: Traverses the constructed BST recursively: visit left child, process current node, visit right child.',
+      'Sorted Emission: Due to BST invariants, in-order traversal naturally yields elements in non-decreasing order.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Initialize Empty BST', detail: 'Create an empty root node pointer.' },
+      { step: '2. Insert All Elements', detail: 'Insert each array item into the BST following binary search insertion rules.' },
+      { step: '3. In-Order Traversal', detail: 'Perform Left-Root-Right traversal recursively starting at the root.' },
+      { step: '4. Populate Output Array', detail: 'Write each visited node value sequentially into the destination array.' },
+    ],
+    invariants: [
+      'BST Invariant: For any node X, all keys in X.left < X.val ≤ all keys in X.right.',
+      'In-Order Sortedness: An in-order walk of a valid BST produces a monotonically non-decreasing sequence.',
+    ],
+    advantages: [
+      'O(n log n) average time complexity with self-balancing tree variants (AVL, Red-Black).',
+      'Naturally supports online sorting where data arrives continuously in real time.',
+      'Dual data structure utility: provides both a sorted list and an active search index.',
+    ],
+    disadvantages: [
+      'Degenerates to O(n²) worst-case time on already-sorted data if unbalanced BST is used.',
+      'Requires O(n) pointer memory overhead for tree node child references.',
+    ],
+    realWorldApplications: [
+      { title: 'Online Streaming Sorters', description: 'Processing continuous incoming telemetry feeds where queries and insertions occur concurrently.' },
+      { title: 'Database B-Tree Index Builders', description: 'Generating indexed table stores from bulk record data.' },
+    ],
+    whenToUse: [
+      'When data is arriving incrementally and dynamic sorted lookups are needed.',
+    ],
+    whenToAvoid: [
+      'When maximum memory efficiency is required (use Heap Sort or Quick Sort).',
+    ],
+    relatedAlgorithms: [
+      { name: 'Heap Sort', path: '/sorting/heap_sort', category: 'Sorting' },
+      { name: 'Binary Search', path: '/searching/binary_search', category: 'Searching' },
+      { name: 'Quick Sort', path: '/sorting/quicksort', category: 'Sorting' },
+    ],
+  },
+
+  strand_sort: {
+    overview:
+      'Strand Sort is a recursive or iterative sorting algorithm that repeatedly pulls ordered sub-sequences ("strands") from an unsorted pool of elements and merges them into an accumulating sorted output list. It achieves linear O(n) performance on already sorted lists.',
+    howItWorks: [
+      'Unsorted Pool: Maintained as a list containing elements that have not yet been incorporated into strands.',
+      'Greedy Strand Extraction: Pulls the first element into a new strand, then scans the pool, extracting any elements greater than or equal to the last strand item.',
+      'Two-Way Merge: Merges the newly extracted strand into the accumulating sorted master list.',
+      'Iterative Repeat: Continues extracting and merging until the unsorted pool is completely exhausted.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Initialize Output List', detail: 'Set output = [] and pool = copy(input).' },
+      { step: '2. Extract Active Strand', detail: 'Pull first pool item into strand; greedily append non-decreasing items from pool.' },
+      { step: '3. Merge into Output', detail: 'Execute two-way sorted merge of active strand with current output list.' },
+      { step: '4. Repeat until Pool Empty', detail: 'Continue until all elements reside in the output list.' },
+    ],
+    invariants: [
+      'Strand Monotonicity: Each extracted strand is strictly non-decreasing.',
+      'Output Sortedness: The accumulated output list remains sorted after every merge step.',
+    ],
+    advantages: [
+      'O(n) best-case time complexity when input is already sorted.',
+      'Stable sorting behavior preserves duplicate item ordering.',
+      'Highly efficient when implemented on linked lists due to O(1) removal without element shifting.',
+    ],
+    disadvantages: [
+      'O(n²) worst-case time complexity on reverse-sorted inputs (each strand has length 1).',
+      'Requires auxiliary list storage for the remainder pool, active strand, and output.',
+    ],
+    realWorldApplications: [
+      { title: 'Linked List Sorters', description: 'Ideal for singly-linked lists where nodes can be spliced and merged with pointer rewiring.' },
+    ],
+    whenToUse: [
+      'When sorting data structures organized as linked lists rather than contiguous arrays.',
+      'When input contains long runs of pre-sorted elements.',
+    ],
+    whenToAvoid: [
+      'On reverse-sorted arrays or when contiguous array shifting overhead is high.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Merge Sort', path: '/sorting/merge_sort', category: 'Sorting' },
+      { name: 'Insertion Sort', path: '/sorting/insertion_sort', category: 'Sorting' },
+      { name: 'TimSort', path: '/sorting/tim_sort', category: 'Sorting' },
+    ],
+  },
+
+  pancake_sort: {
+    overview:
+      'Pancake Sort is a mathematical sorting algorithm in which the only allowable operation is reversing elements from the beginning of the list up to a given index k ("flipping a prefix with a spatula"). It is famous for its connection to prefix reversal combinatorial mathematics studied by Bill Gates and Christos Papadimitriou.',
+    howItWorks: [
+      'Spatula Flip Operation: Reverses the sub-array A[0..k] in place.',
+      'Unsorted Suffix Boundary: Operates with a contracting boundary currSize from n down to 2.',
+      'Flip 1 (Bring Max to Front): Finds maximum element in A[0..currSize - 1] and flips prefix of size maxIdx + 1 so max is at index 0.',
+      'Flip 2 (Place Max at Suffix): Flips prefix of size currSize, placing the maximum element at index currSize - 1.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Set Boundary', detail: 'Initialize currSize = n.' },
+      { step: '2. Locate Maximum', detail: 'Find index maxIdx of maximum value in A[0..currSize - 1].' },
+      { step: '3. Flip Max to Index 0', detail: 'If maxIdx != 0, flip prefix [0..maxIdx].' },
+      { step: '4. Flip Max to Target Suffix', detail: 'Flip prefix [0..currSize - 1] to place max at currSize - 1; decrement currSize.' },
+    ],
+    invariants: [
+      'Prefix Reversal Invariant: Any prefix flip preserves the multiset of array elements.',
+      'Suffix Sortedness: Elements from index currSize to n - 1 are in their final sorted positions.',
+    ],
+    advantages: [
+      'Guaranteed to sort in at most 2n - 3 prefix reversals.',
+      'Operates with extremely constrained primitive actions (prefix reversals only).',
+      'Important theoretical model in computational biology and genome rearrangement.',
+    ],
+    disadvantages: [
+      'O(n²) time complexity due to repeated prefix scans and reversals.',
+      'Unstable sorting behavior.',
+    ],
+    realWorldApplications: [
+      { title: 'Comparative Genomics', description: 'Modeling synteny block reversals and evolutionary mutations between species genomes.' },
+      { title: 'Automated Robotic Flippers', description: 'Sorting physical stackable items where only top-spatula inversion is mechanically feasible.' },
+    ],
+    whenToUse: [
+      'In mathematical combinatorial studies and genome rearrangement analysis.',
+      'When hardware actuators only support prefix inversion.',
+    ],
+    whenToAvoid: [
+      'In conventional software sorting where direct indexed writes and swaps are available.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Selection Sort', path: '/sorting/selection_sort', category: 'Sorting' },
+      { name: 'Bubble Sort', path: '/sorting/bubble_sort', category: 'Sorting' },
+      { name: 'Cycle Sort', path: '/sorting/cycle_sort', category: 'Sorting' },
+    ],
+  },
+
+  stooge_sort: {
+    overview:
+      'Stooge Sort is a recursive sorting algorithm with an unusually high time complexity of O(n^(log 3 / log 1.5)) ≈ O(n^2.7095). It sorts an array by comparing endpoints, swapping them if out of order, and recursively sorting the first 2/3, the last 2/3, and the first 2/3 again.',
+    howItWorks: [
+      'Endpoint Comparison: If the first element is greater than the last element, swap them.',
+      'Recursive Partitioning: If the partition length is 3 or greater, calculate third length t = floor(length / 3).',
+      'Overlapping Recursion 1: Recursively sort the first 2/3 (indices low to high - t).',
+      'Overlapping Recursion 2: Recursively sort the last 2/3 (indices low + t to high).',
+      'Overlapping Recursion 3: Recursively sort the first 2/3 again to ensure correct overall ordering.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Compare Endpoints', detail: 'If A[low] > A[high], swap A[low] and A[high].' },
+      { step: '2. Check Base Case', detail: 'If high - low + 1 < 3, return.' },
+      { step: '3. Calculate Third Size', detail: 't = floor((high - low + 1) / 3).' },
+      { step: '4. Overlapping Recursion', detail: 'Recurse on [low..high - t], then [low + t..high], then [low..high - t] again.' },
+    ],
+    invariants: [
+      'Two-Thirds Overlap Invariant: The largest elements are guaranteed to move into the upper third after the first two recursive calls, and the final call settles the lower two thirds.',
+    ],
+    advantages: [
+      'Fascinating theoretical recursive structure used in complexity analysis education.',
+      'In-place sort requiring no auxiliary memory beyond the recursion stack.',
+    ],
+    disadvantages: [
+      'Extremely slow: O(n^2.71) time complexity is slower than even Bubble Sort.',
+      'Deep recursion call stack O(log n).',
+    ],
+    realWorldApplications: [
+      { title: 'Algorithm Complexity Benchmarking', description: 'Used as an adversarial pedagogical example when teaching Master Theorem and recursion trees.' },
+    ],
+    whenToUse: [
+      'Strictly for theoretical computer science education and recursive analysis.',
+    ],
+    whenToAvoid: [
+      'In all production applications.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Merge Sort', path: '/sorting/merge_sort', category: 'Sorting' },
+      { name: 'Quick Sort', path: '/sorting/quicksort', category: 'Sorting' },
+      { name: 'Bubble Sort', path: '/sorting/bubble_sort', category: 'Sorting' },
+    ],
+  },
+
+  intro_sort: {
+    overview:
+      'Introsort (Introspective Sort) is a hybrid sorting algorithm invented by David Musser in 1997. It begins with Quick Sort to take advantage of its fast average-case performance, monitors recursion depth, and switches to Heap Sort if depth exceeds 2 × floor(log2(n)) to eliminate Quick Sort\'s O(n²) worst-case degradation. Small sub-arrays are sorted via Insertion Sort.',
+    howItWorks: [
+      'Quick Sort Primary: Partitions sub-arrays using median-of-three or Lomuto/Hoare partitioning.',
+      'Depth Limit Monitoring: Computes depth limit = 2 × floor(log2(n)). Increments depth on each recursive call.',
+      'Heap Sort Fallback: If recursion depth reaches 0, immediately switches that partition to Heap Sort, guaranteeing O(n log n) worst-case time.',
+      'Insertion Sort for Small Slices: Partitions with size ≤ 5 elements switch to Insertion Sort for optimal low-overhead processing.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Set Depth Limit', detail: 'Calculate maxDepth = 2 * floor(log2(n)).' },
+      { step: '2. Check Subarray Size', detail: 'If high - low + 1 <= 5, sort partition with Insertion Sort.' },
+      { step: '3. Check Depth Limit', detail: 'If depthLimit == 0, sort partition with Heap Sort.' },
+      { step: '4. Quick Sort Partition', detail: 'Otherwise, partition array around pivot and recurse with depthLimit - 1.' },
+    ],
+    invariants: [
+      'Worst-Case Bound Invariant: Maximum comparison count is strictly bounded by O(n log n) due to the Heap Sort safety net.',
+    ],
+    advantages: [
+      'Guaranteed O(n log n) worst-case time with the high average-case speed of Quick Sort.',
+      'In-place sort requiring only O(log n) stack space.',
+      'Defeats Quick Sort killer adversarial test patterns (anti-quicksort payloads).',
+      'The standard default sorting algorithm for C++ std::sort in libstdc++ and LLVM libc++.',
+    ],
+    disadvantages: [
+      'Unstable: equal elements can be reordered during Quicksort and Heapsort phases.',
+    ],
+    realWorldApplications: [
+      { title: 'C++ Standard Library (std::sort)', description: 'The official implementation underlying std::sort in GCC libstdc++ and Clang libc++.' },
+      { title: 'Microsoft .NET Runtime', description: 'Used in Array.Sort and List.Sort for primitive generic types.' },
+    ],
+    whenToUse: [
+      'When building high-performance systems where both average speed and worst-case O(n log n) safety are required.',
+    ],
+    whenToAvoid: [
+      'When sorting stability is required (use TimSort or Merge Sort).',
+    ],
+    relatedAlgorithms: [
+      { name: 'Quick Sort', path: '/sorting/quicksort', category: 'Sorting' },
+      { name: 'Heap Sort', path: '/sorting/heap_sort', category: 'Sorting' },
+      { name: 'TimSort', path: '/sorting/tim_sort', category: 'Sorting' },
+    ],
+  },
+
   // ==========================================
   // SEARCHING ALGORITHMS
   // ==========================================
@@ -1373,6 +1913,213 @@ export const KNOWLEDGE_BASE: Record<string, Partial<ArticleKnowledge>> = {
     ],
   },
 
+  sublist_search: {
+    overview:
+      'Sublist Search (Subarray / Pattern Matching) determines whether a contiguous sequence of elements (pattern) appears within a larger host list (main list), returning the starting index of the first match or verifying presence.',
+    howItWorks: [
+      'Sliding Pattern Alignment: Compares pattern from index 0 across all valid start positions i in [0..n-m].',
+      'Prefix Verification: Checks element pairs main[i+j] and pattern[j] sequentially.',
+      'Mismatch Recovery: On mismatch at offset j, resets sublist pointer and advances main list window by 1.',
+      'Early Termination: Terminates immediately once all m elements match or if remaining main list is shorter than pattern.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Length Validation', detail: 'Verify pattern length m <= main list length n. If m > n, match is impossible.' },
+      { step: '2. Align Pattern Window', detail: 'Align pattern starting at main index i.' },
+      { step: '3. Compare Elements', detail: 'Iterate j from 0 to m-1; compare main[i+j] with pattern[j].' },
+      { step: '4. Match or Shift', detail: 'If all m elements match, return i. On mismatch, advance i and repeat.' },
+    ],
+    invariants: [
+      'Window Invariant: Any candidate occurrence must begin at an index 0 <= i <= n - m.',
+    ],
+    advantages: [
+      'Simple and intuitive implementation requiring O(1) auxiliary space.',
+      'Works on generic arrays and linked lists without pre-computation.',
+    ],
+    disadvantages: [
+      'Worst-case O(n · m) time complexity on redundant repetitive patterns (KMP improves this to O(n + m)).',
+    ],
+    realWorldApplications: [
+      { title: 'Text & Keyword Searching', description: 'Finding exact phrases or substrings in documents and codebases.' },
+      { title: 'Packet Payload Inspection', description: 'Network security firewalls matching signature byte patterns in streaming packets.' },
+    ],
+    whenToUse: [
+      'When searching for small patterns in moderate-sized sequences.',
+    ],
+    whenToAvoid: [
+      'When searching large texts repeatedly with long repetitive patterns (use KMP or Boyer-Moore).',
+    ],
+    relatedAlgorithms: [
+      { name: 'Linear Search', path: '/searching/linear_search', category: 'Searching' },
+      { name: 'Sliding Window Search', path: '/searching/sliding_window', category: 'Searching' },
+    ],
+  },
+
+  binary_search_on_answer: {
+    overview:
+      'Binary Search on Answer solves optimization problems by binary searching over the domain of possible answers [low, high] rather than search array elements. It relies on a monotonic predicate isFeasible(x) where if x is feasible, all values greater (or lesser) than x are also feasible.',
+    howItWorks: [
+      'Monotonic Predicate: Identifies a decision function isFeasible(capacity) that is strictly monotonic.',
+      'Domain Identification: Defines lower bound low (min possible answer) and upper bound high (max possible answer).',
+      'Midpoint Evaluation: Computes mid and evaluates predicate in polynomial time (typically O(n)).',
+      'Search Space Halving: Shrinks domain to [low..mid-1] or [mid+1..high] based on predicate outcome.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Bound Answer Range', detail: 'Set low = max(arr) and high = sum(arr).' },
+      { step: '2. Compute Mid Candidate', detail: 'Calculate mid = Math.floor((low + high) / 2).' },
+      { step: '3. Verify Feasibility', detail: 'Simulate allocation: count partitions needed with max capacity mid.' },
+      { step: '4. Update Domain', detail: 'If feasible, record best answer = mid and test lower half high = mid - 1. Else low = mid + 1.' },
+    ],
+    invariants: [
+      'Monotonicity Invariant: For all x >= optimal, isFeasible(x) is true; for all x < optimal, isFeasible(x) is false.',
+    ],
+    advantages: [
+      'Turns complex NP-hard looking minimax optimization problems into straightforward O(n log(range)) algorithms.',
+      'Guaranteed convergence to the globally optimal threshold.',
+    ],
+    disadvantages: [
+      'Requires problem to exhibit strict monotonicity with respect to the predicate.',
+    ],
+    realWorldApplications: [
+      { title: 'Resource & Capacity Planning', description: 'Finding minimum truck capacity to ship packages across D days (LeetCode 1011).' },
+      { title: 'Painter Partition & Book Allocation', description: 'Equitably distributing workload across K workers to minimize peak time.' },
+    ],
+    whenToUse: [
+      'When asked to find the minimum possible maximum, or maximum possible minimum value.',
+    ],
+    whenToAvoid: [
+      'When the feasibility predicate is non-monotonic or exhibits local oscillations.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Binary Search', path: '/searching/binary_search', category: 'Searching' },
+      { name: 'Ternary Search', path: '/searching/ternary_search', category: 'Searching' },
+    ],
+  },
+
+  two_pointers: {
+    overview:
+      'The Two Pointers Technique uses two converging or co-directional index references to traverse a sequence simultaneously. In sorted array target sum problems, starting one pointer at the beginning and the other at the end achieves optimal O(n) linear search without hash table memory.',
+    howItWorks: [
+      'Opposing Convergence: Left pointer starts at index 0 (smallest); right pointer starts at index n-1 (largest).',
+      'Current Sum Evaluation: Calculates sum = arr[left] + arr[right].',
+      'Directional Shift: If sum < target, left++ increases the sum; if sum > target, right-- decreases the sum.',
+      'Linear Convergence: Pointers move monotonically inward, inspecting each element at most once.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Initialize Pointers', detail: 'Set left = 0 and right = n - 1 on sorted array.' },
+      { step: '2. Compute Sum', detail: 'Evaluate sum = arr[left] + arr[right].' },
+      { step: '3. Compare with Target', detail: 'If sum == target, return [left, right]. If sum < target, left++. If sum > target, right--.' },
+      { step: '4. Terminate', detail: 'Continue while left < right. If left >= right, no such pair exists.' },
+    ],
+    invariants: [
+      'Search Boundary Invariant: If a valid pair exists, its indices must reside within [left, right].',
+    ],
+    advantages: [
+      'O(n) linear time without allocating auxiliary memory: runs in strictly O(1) extra space.',
+      'Exceptional cache locality and minimal branch misprediction.',
+    ],
+    disadvantages: [
+      'Requires array to be pre-sorted: if unsorted, sorting costs O(n log n).',
+    ],
+    realWorldApplications: [
+      { title: 'Sorted Two-Sum / Three-Sum', description: 'Finding numbers that sum to a zero or target balance in financial ledgers.' },
+      { title: 'Container with Most Water', description: 'Computing maximum geometric area enclosed between vertical coordinate lines.' },
+    ],
+    whenToUse: [
+      'When searching pairs in sorted data where auxiliary hash memory is restricted.',
+    ],
+    whenToAvoid: [
+      'When data is unsorted and queried only once (hash map offers O(n) without sorting).',
+    ],
+    relatedAlgorithms: [
+      { name: 'Binary Search', path: '/searching/binary_search', category: 'Searching' },
+      { name: 'Sliding Window Search', path: '/searching/sliding_window', category: 'Searching' },
+    ],
+  },
+
+  sliding_window: {
+    overview:
+      'The Sliding Window Technique maintains an active contiguous subsegment [left..right] that dynamically expands and contracts to search for target sums, maximum metrics, or substring properties in amortized O(n) linear time.',
+    howItWorks: [
+      'Right Boundary Expansion: Iterates right pointer from 0 to n-1, adding new elements into running window state.',
+      'Left Boundary Contraction: When window sum exceeds target or violates constraints, advances left pointer to shrink window.',
+      'Running State Maintenance: Updates state incrementally (add incoming element, subtract outgoing element) in O(1).',
+      'Amortized O(n) Efficiency: Both pointers move strictly forward, yielding 2n operations total.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Initialize Window', detail: 'Set left = 0, currentSum = 0.' },
+      { step: '2. Expand Right', detail: 'Add arr[right] to currentSum.' },
+      { step: '3. Contract Left', detail: 'While currentSum > target and left < right, subtract arr[left] and increment left.' },
+      { step: '4. Check Target', detail: 'If currentSum == target, return window range [left..right].' },
+    ],
+    invariants: [
+      'Contiguity Invariant: Active window [left..right] always represents an uninterrupted subsegment.',
+    ],
+    advantages: [
+      'Converts brute-force O(n²) nested loop searches into single-pass O(n) algorithms.',
+      'O(1) extra memory overhead.',
+    ],
+    disadvantages: [
+      'Variable-size window expansion/contraction requires positive numbers for monotonic sum behavior.',
+    ],
+    realWorldApplications: [
+      { title: 'Network Congestion & Rate Limiting', description: 'Sliding window protocol regulating TCP packet throughput.' },
+      { title: 'Financial Moving Averages', description: 'Computing rolling metrics and volume thresholds over real-time tick data.' },
+    ],
+    whenToUse: [
+      'When searching for contiguous subarrays or substrings with target constraints.',
+    ],
+    whenToAvoid: [
+      'When searching non-contiguous subsequences or when negative numbers break monotonicity.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Two Pointers Search', path: '/searching/two_pointers', category: 'Searching' },
+      { name: 'Sublist Search', path: '/searching/sublist_search', category: 'Searching' },
+    ],
+  },
+
+  hash_search: {
+    overview:
+      'Hash-Based Search uses a hash function to map arbitrary keys directly to bucket indices in a hash table. It achieves average O(1) constant-time search detection, resolving collisions via separate chaining or open addressing.',
+    howItWorks: [
+      'Direct Key Hashing: Computes bucket slot h = hash(key) = (key % m + m) % m in O(1) time.',
+      'Instant Bucket Navigation: Directly accesses bucket array index without sequential comparisons.',
+      'Collision Resolution: In separate chaining, traverses the linked chain of elements sharing the same hash slot.',
+      'Constant-Time Performance: When load factor α = n/m is low, chains are short (1-2 items), yielding O(1) average lookup.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Compute Hash Index', detail: 'Evaluate h = hash(target) = ((target % m) + m) % m.' },
+      { step: '2. Inspect Bucket Slot', detail: 'Check bucket[h]. If empty, target is absent in O(1) time.' },
+      { step: '3. Traverse Collision Chain', detail: 'Iterate entries in bucket[h]; compare each element value with target.' },
+      { step: '4. Return Result', detail: 'If match found, return original index. If chain exhausted, return -1.' },
+    ],
+    invariants: [
+      'Deterministic Mapping Invariant: If key exists in table, it must reside in bucket[hash(key)].',
+    ],
+    advantages: [
+      'Average O(1) constant-time search: drastically faster than O(n) linear search or O(log n) binary search.',
+      'Does not require data to be sorted.',
+    ],
+    disadvantages: [
+      'Requires auxiliary O(n) memory for hash table buckets and pointers.',
+      'Worst-case O(n) if pathological hash collisions occur.',
+    ],
+    realWorldApplications: [
+      { title: 'Database Index & In-Memory Caches', description: 'Redis key lookups, Memcached, and database hash join algorithms.' },
+      { title: 'Compiler Symbol Tables', description: 'Looking up variable identifiers and functions in programming language compilers.' },
+    ],
+    whenToUse: [
+      'When frequent lookups are performed on large datasets and auxiliary memory is available.',
+    ],
+    whenToAvoid: [
+      'When memory is extremely constrained or when range queries (min, max, successor) are required.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Hash Table', path: '/basic_dsa/hash_table', category: 'Data Structures' },
+      { name: 'Linear Search', path: '/searching/linear_search', category: 'Searching' },
+      { name: 'Binary Search', path: '/searching/binary_search', category: 'Searching' },
+    ],
+  },
+
   bfs: {
     overview:
       'Breadth-First Search (BFS) is a fundamental graph and tree traversal algorithm. It explores vertices level by level in concentric circles outward from a starting source node, discovering all immediate neighbors at depth d before moving on to nodes at depth d + 1. It guarantees the shortest path on unweighted graphs.',
@@ -1462,4 +2209,246 @@ export const KNOWLEDGE_BASE: Record<string, Partial<ArticleKnowledge>> = {
       { name: 'Stack', path: '/basic_dsa/stack', category: 'Data Structures' },
     ],
   },
+
+  red_black_tree: {
+    overview:
+      'A Red-Black Tree is a self-balancing Binary Search Tree where each node stores an extra color bit (RED or BLACK). By enforcing five structural invariants, the tree ensures no simple path from the root to any leaf is more than twice as long as any other path, strictly bounding worst-case operations to O(log n) while requiring fewer rotations during modifications than AVL trees.',
+    howItWorks: [
+      'Color Invariant: Every node is either RED or BLACK. Root is unconditionally BLACK.',
+      'Sentinel Leaves: All leaf nodes (NIL) are considered BLACK.',
+      'No Consecutive Reds: If a node is RED, both of its children must be BLACK.',
+      'Equal Black-Height: Every path from a node to descendant leaves contains the exact same number of black nodes.',
+      'Insert Fixup: Inserts as RED node; resolves double-red conflicts via uncle recoloring (Case 1) or triangle/line rotations (Cases 2 & 3).',
+      'Delete Fixup: Resolves double-black deficiencies through sibling rotations and recolorings across 4 standard cases.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Standard BST Insertion / Deletion', detail: 'Locate position and insert new node colored RED, or splice out node during deletion.' },
+      { step: '2. Invariant Check', detail: 'Check if insertion created two consecutive RED nodes, or if deletion removed a BLACK node.' },
+      { step: '3. Uncle / Sibling Inspection', detail: 'Inspect uncle color (for insert) or sibling color and children (for delete).' },
+      { step: '4. Recoloring & Rotations', detail: 'Apply appropriate recoloring and single/double rotations to restore all 5 invariants.' },
+    ],
+    invariants: [
+      '1. Every node is either red or black.',
+      '2. The root is always black.',
+      '3. Every leaf (NIL) is black.',
+      '4. If a node is red, both its children are black (no consecutive red nodes).',
+      '5. For each node, all simple paths from the node to descendant leaves contain the same number of black nodes.',
+    ],
+    advantages: [
+      'Guaranteed O(log n) search, insert, and delete performance bounded by 2 log₂(n + 1).',
+      'Requires at most 2 rotations on insert and at most 3 rotations on delete (faster write throughput than AVL).',
+      'Industry standard balancing engine powering high-performance associative containers.',
+    ],
+    disadvantages: [
+      'Slightly taller tree height than strictly balanced AVL trees, resulting in marginally slower lookup times.',
+      'Complex case-based fixup implementation logic.',
+      'Stores color metadata alongside left, right, and parent pointers.',
+    ],
+    realWorldApplications: [
+      { title: 'C++ STL std::map & std::set', description: 'Underlying self-balancing search tree in standard associative template libraries.' },
+      { title: 'Linux Completely Fair Scheduler (CFS)', description: 'Indexes runnable tasks ordered by execution virtual runtime in an RB-Tree.' },
+      { title: 'Java java.util.TreeMap', description: 'Red-Black tree backing NavigableMap and NavigableSet interfaces.' },
+    ],
+    whenToUse: [
+      'When operations involve a balanced mix of search, insertion, and deletion.',
+      'When predictable worst-case latency is mandatory for transactional data.',
+    ],
+    whenToAvoid: [
+      'When reads overwhelmingly dominate writes (use AVL Tree for shallower search depth).',
+      'When keys are simple strings (use Trie for prefix matching).',
+    ],
+    relatedAlgorithms: [
+      { name: 'AVL Tree', path: '/trees/avl_tree', category: 'Trees' },
+      { name: 'B-Tree', path: '/basic_dsa/b_tree', category: 'Trees' },
+      { name: 'Binary Search', path: '/searching/binary_search', category: 'Searching' },
+    ],
+  },
+
+  trie: {
+    overview:
+      'A Trie (Prefix Tree) is an ordered tree data structure used to store an associative array where keys are sequences (usually strings). Unlike a binary search tree, no node in the tree stores the key associated with that node; instead, its position in the tree defines the key with which it is associated. All descendants of a node share a common string prefix, enabling sub-millisecond retrieval, prefix searching, and predictive autocompletion.',
+    howItWorks: [
+      'Shared Prefixes: Strings sharing common prefixes traverse identical branches starting from the ROOT node.',
+      'Character Transitions: Each directed edge corresponds to an individual character in the key.',
+      'End of Word Flag: Nodes contain an isEndOfWord boolean flag distinguishing complete dictionary words from intermediate sub-prefixes.',
+      'Subtree Discovery: All completions of a given prefix string reside in the subtree rooted at that prefix node.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Root Initialization', detail: 'Begin traversal from the empty string ROOT node.' },
+      { step: '2. Character Traversal', detail: 'For each character in the word, follow the corresponding child edge or allocate a new child node if absent.' },
+      { step: '3. Terminal Flag Setting', detail: 'At the final character node, set isEndOfWord = true to mark word completion.' },
+      { step: '4. Prefix Query / Pruning', detail: 'For prefix search: traverse prefix and collect subtree words. For delete: unmark flag and prune leaf branches bottom-up.' },
+    ],
+    invariants: [
+      'Prefix Equivalence Invariant: Two keys share identical ancestor nodes if and only if they share that common character prefix.',
+      'Depth Invariant: The depth of any node is strictly equal to the length of the prefix it represents.',
+    ],
+    advantages: [
+      'Ultra-fast O(L) search, insert, and delete where L is key length, completely independent of dictionary size.',
+      'Instant prefix autocompletion and wildcard matching.',
+      'Zero hash collisions compared to hash tables.',
+    ],
+    disadvantages: [
+      'High pointer memory footprint when storing sparse vocabulary without prefix overlap.',
+      'Restricted to sequential string or discrete symbol key types.',
+    ],
+    realWorldApplications: [
+      { title: 'Search Engine Autocomplete', description: 'Suggesting candidate query completions in sub-millisecond windows.' },
+      { title: 'IP Routing Longest Prefix Match (LPM)', description: 'Hardware routers resolving destination IP subnets to network interfaces.' },
+      { title: 'Spell Checkers & Predictive Text', description: 'Identifying invalid words and suggesting close vocabulary branches.' },
+    ],
+    whenToUse: [
+      'When building search suggestions, autocomplete, or spell checking.',
+      'When prefix filtering operations (startsWith) are frequently executed.',
+    ],
+    whenToAvoid: [
+      'When keys have zero common prefixes or are large arbitrary binary objects.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Hash Table', path: '/basic_dsa/hash_table', category: 'Data Structures' },
+      { name: 'Binary Search', path: '/searching/binary_search', category: 'Searching' },
+    ],
+  },
+
+  segment_tree: {
+    overview:
+      'A Segment Tree is a binary tree used for storing intervals or segments. It allows querying which of the stored segments contain a given point, or performing aggregate associative operations (such as Range Sum, Range Minimum, or Range Maximum) over an arbitrary array range in O(log n) time, while supporting point and range updates with identical logarithmic efficiency.',
+    howItWorks: [
+      'Interval Partitioning: Root represents [0..n-1]. Each node [L..R] divides into left child [L..mid] and right child [mid+1..R].',
+      'Leaf Base Cases: Nodes with L == R correspond to individual array elements array[L].',
+      'Associative Merging: Internal nodes store the associative combination of their two children (e.g. sum = left.sum + right.sum).',
+      'Canonical Decomposition: Any range query [qL..qR] is decomposed into at most 2 disjoint canonical nodes per tree level.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Divide and Conquer Build', detail: 'Recursively build left and right subtrees, combining leaf values up to root in O(n) total time.' },
+      { step: '2. Range Overlap Evaluation', detail: 'Classify node interval against query: Disjoint (prune), Total Overlap (return sum), or Partial (recurse).' },
+      { step: '3. Result Aggregation', detail: 'Sum results from left and right child queries and return total.' },
+      { step: '4. Point Update', detail: 'Traverse down to leaf, modify element, and recompute ancestor sums back up to root.' },
+    ],
+    invariants: [
+      'Range Partition Invariant: For every internal node [L..R], left.R + 1 == right.L and left.L == L and right.R == R.',
+      'Canonical Covering Invariant: Any contiguous range [qL..qR] is covered by a unique minimal set of disjoint segment tree nodes.',
+    ],
+    advantages: [
+      'Versatile: supports any associative operation (Sum, Min, Max, GCD, Matrix Multiplication).',
+      'Guaranteed O(log n) query and update latency.',
+      'Extensible to lazy propagation for O(log n) range updates.',
+    ],
+    disadvantages: [
+      'Requires up to 4n linear memory buffer.',
+      'Higher constant overhead compared to Fenwick Tree for simple range sums.',
+    ],
+    realWorldApplications: [
+      { title: 'Geographic Information Systems (GIS)', description: 'Window bounding box spatial range queries over map points.' },
+      { title: 'Financial Time Series', description: 'Dynamic rolling volatility, max drawdown, and running volume tallies.' },
+      { title: 'Graphics & Ray Tracing', description: 'Bounding Volume Hierarchy (BVH) interval intersection tests.' },
+    ],
+    whenToUse: [
+      'When arrays experience frequent interleaved point/range updates and range queries.',
+      'When queries involve non-invertible operations like Range Minimum Query (RMQ).',
+    ],
+    whenToAvoid: [
+      'When the array is completely static (use Sparse Table for O(1) RMQ or Prefix Sums for O(1) sums).',
+      'When only point updates and prefix sums are needed (use Fenwick Tree for simpler 1D buffer).',
+    ],
+    relatedAlgorithms: [
+      { name: 'Fenwick Tree', path: '/basic_dsa/fenwick_tree', category: 'Data Structures' },
+      { name: 'AVL Tree', path: '/trees/avl_tree', category: 'Trees' },
+    ],
+  },
+
+  fenwick_tree: {
+    overview:
+      'A Fenwick Tree (Binary Indexed Tree / BIT) is an exceptionally compact data structure that efficiently maintains prefix sums of a dynamic array of numbers. Invented by Peter Fenwick in 1994, it uses bitwise operations on two\'s complement binary representations (LSB = i & -i) to store cumulative sub-interval sums in a flat array of size n+1, executing both prefix sum queries and point updates in O(log n) time with zero pointer memory overhead.',
+    howItWorks: [
+      '1-Based LSB Indexing: Each node at index i is responsible for the sub-interval [i - (i & -i) + 1 .. i].',
+      'LSB Isolation: The expression (i & -i) isolates the lowest set bit (the largest power of 2 dividing i).',
+      'Prefix Sum Peeling: To query prefix sum [1..i], accumulate tree[i] and peel off the lowest bit: i -= (i & -i) until i = 0.',
+      'Point Update Climbing: To add delta to array[i], add delta to tree[i] and advance to parent intervals: i += (i & -i) until i > n.',
+    ],
+    stepWalkthrough: [
+      { step: '1. Isolate LSB', detail: 'Compute lowest set bit via bitwise AND with two\'s complement negation: lsb = i & (-i).' },
+      { step: '2. Accumulate or Modify', detail: 'For query: add tree[i] to running sum. For update: add delta to tree[i].' },
+      { step: '3. Bitwise Hop', detail: 'For query: step down (i -= lsb). For update: step up (i += lsb).' },
+      { step: '4. Range Query', detail: 'Compute range sum [L..R] as query(R) - query(L - 1).' },
+    ],
+    invariants: [
+      'Binary Power Invariant: The length of the interval covered by index i is exactly 2^k where k is the index of the lowest set bit in i.',
+      'Disjoint Covering Invariant: The path from index i to 0 visits a strictly disjoint partition of intervals summing to prefix(i).',
+    ],
+    advantages: [
+      'Exact O(n) memory consumption with zero pointer overhead (a flat primitive array of size n+1).',
+      'Extremely high CPU cache performance and minimal constant execution factor.',
+      'Very concise code implementation (under 15 lines of code).',
+    ],
+    disadvantages: [
+      'Restricted to invertible group operations (such as addition, multiplication, XOR).',
+      'Difficult to compute Range Minimum/Maximum queries without extensions.',
+    ],
+    realWorldApplications: [
+      { title: 'Competitive Gaming Leaderboards', description: 'Maintaining real-time ranking and frequency distributions of millions of player scores.' },
+      { title: 'Inversion Counting', description: 'Counting inverted pairs in an array in O(n log n) time during sorting and permutation analysis.' },
+      { title: 'Data Compression (Arithmetic Coding)', description: 'Tracking adaptive cumulative symbol frequencies in statistical compression engines.' },
+    ],
+    whenToUse: [
+      'When calculating running prefix/range sums with frequent element modifications.',
+      'When memory efficiency and execution speed are paramount.',
+    ],
+    whenToAvoid: [
+      'When operations are non-invertible (e.g. Range Minimum Query; use Segment Tree).',
+    ],
+    relatedAlgorithms: [
+      { name: 'Segment Tree', path: '/basic_dsa/segment_tree', category: 'Data Structures' },
+      { name: 'Binary Search', path: '/searching/binary_search', category: 'Searching' },
+    ],
+  },
+
+  dsu: {
+    overview:
+      'Disjoint Set Union (DSU), also known as Union-Find, is a data structure that tracks a set of elements partitioned into a number of disjoint (non-overlapping) subsets. It provides near-constant time operations to determine which subset an element belongs to (find) and join two subsets into a single subset (union). Combining Path Compression with Union by Rank achieves an amortized time complexity of O(alpha(n)) per operation, where alpha is the inverse Ackermann function (effectively alpha(n) < 5 for all practical universe sizes).',
+    howItWorks: [
+      'Forest Representation: Subsets are represented as trees of directed parent pointers. The root node represents the canonical set identifier.',
+      'Root Representative: A node is a set root if and only if parent[x] == x.',
+      'Path Compression: During find(x), the algorithm traverses up to the root, then flattens the tree by rewiring all visited nodes directly to the root.',
+      'Union by Rank: When merging two sets, the root with smaller rank is attached as a child of the root with larger rank, keeping tree depth minimal.',
+    ],
+    stepWalkthrough: [
+      { step: '1. makeSet(n)', detail: 'Initialize n singleton elements with parent[i] = i and rank[i] = 0.' },
+      { step: '2. find(x) with Path Compression', detail: 'Climb parent pointers to locate root representative, then rewire all traversed nodes directly to root.' },
+      { step: '3. Root Comparison', detail: 'In union(x, y): compute rootX = find(x) and rootY = find(y). If rootX == rootY, abort (already in same set).' },
+      { step: '4. Union by Rank Attachment', detail: 'Attach smaller rank root under larger rank root. If ranks are tied, attach rootY under rootX and increment rank[rootX].' },
+    ],
+    invariants: [
+      'Partition Invariant: Every element belongs to exactly one subset; subsets are pairwise disjoint.',
+      'Root Invariant: Exactly one canonical representative exists per connected component satisfying parent[root] == root.',
+    ],
+    advantages: [
+      'Amortized near-constant time O(alpha(n)) per operation (effectively O(1)).',
+      'Minimal memory overhead: requires only two 1D integer arrays (parent and rank).',
+      'Core foundation of Kruskal\'s Minimum Spanning Tree and dynamic connectivity.',
+    ],
+    disadvantages: [
+      'Cannot split previously merged sets (monotonically non-decreasing connectivity).',
+      'Restricted to undirected equivalence relations.',
+    ],
+    realWorldApplications: [
+      { title: 'Kruskal\'s Minimum Spanning Tree', description: 'Cycle detection while iteratively adding minimal-weight edges in graph theory.' },
+      { title: 'Network Connectivity & Percolation', description: 'Tracking dynamic physical cluster connections in materials science and social graphs.' },
+      { title: 'Image Segmentation', description: 'Connected component labeling grouping contiguous pixels of similar color into segments.' },
+    ],
+    whenToUse: [
+      'When determining whether two elements belong to the same component.',
+      'When iteratively merging clusters or detecting cycles in undirected graphs.',
+    ],
+    whenToAvoid: [
+      'When directed edge reachability is required (use BFS, DFS, or Tarjan).',
+      'When operations require separating or splitting existing sets.',
+    ],
+    relatedAlgorithms: [
+      { name: 'Breadth-First Search', path: '/searching/bfs', category: 'Searching' },
+      { name: 'Depth-First Search', path: '/searching/dfs', category: 'Searching' },
+      { name: 'Graph Workbench', path: '/basic_dsa/graph_list_matrix', category: 'Graphs' },
+    ],
+  },
 };
+

@@ -171,7 +171,7 @@ describe('Milestone M12: Responsive Workspace Layout, Tabs & Educational Article
       expect(html).toContain('w-[360px]');
       expect(html).toContain('lg:w-[380px]');
       expect(html).toContain('xl:w-[420px]');
-      expect(html).toContain('grid-template-columns:repeat(4, minmax(0, 1fr))');
+      expect(html).toContain('grid-template-columns:repeat(3, minmax(0, 1fr))');
     });
   });
 

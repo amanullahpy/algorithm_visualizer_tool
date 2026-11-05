@@ -49,4 +49,5 @@ export interface WorkspaceLayoutProps {
   controlsPanel?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
+  showSidePseudocode?: boolean;
 }

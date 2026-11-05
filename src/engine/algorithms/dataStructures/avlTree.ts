@@ -17,7 +17,7 @@ export interface AVLTreeState {
   highlightNodeIds?: string[];
   imbalancedNodeId?: string | null;
   rotationType?: 'LL' | 'RR' | 'LR' | 'RL' | null;
-  phase?: 'searching' | 'inserting' | 'rebalancing' | 'rotating' | 'complete';
+  phase?: 'searching' | 'inserting' | 'deleting' | 'rebalancing' | 'rotating' | 'complete';
   operationName?: string;
 }
 
@@ -513,6 +513,484 @@ export function generateAVLInsertSteps(
     },
     codeLine: 6,
     explanation: `[1/3 What] Insertion of key (${key}) complete with full AVL height balancing verified.\n[2/3 Why] All nodes strictly satisfy |Balance Factor| ≤ 1.\n[3/3 Next] Tree height guaranteed within 1.44 log₂(n); ready for next operation.`,
+    metrics: { comparisons, operations },
+  });
+
+  const total = steps.length;
+  steps.forEach((s) => (s.totalSteps = total));
+  return steps;
+}
+
+/**
+ * Generates steps for AVL Tree Deletion with in-order successor resolution
+ * and upward self-balancing rotations.
+ */
+export function generateAVLDeleteSteps(
+  currentState: AVLTreeState,
+  key: number
+): Step<AVLTreeState>[] {
+  const steps: Step<AVLTreeState>[] = [];
+  const nodes = cloneNodes(currentState.nodes);
+  let rootId = currentState.rootId;
+
+  let comparisons = 0;
+  let operations = 0;
+
+  if (!rootId || !nodes[rootId]) {
+    steps.push({
+      stepIndex: 0,
+      totalSteps: 1,
+      type: 'not_found',
+      state: {
+        nodes: cloneNodes(nodes),
+        rootId: null,
+        highlightNodeIds: [],
+        phase: 'complete',
+        operationName: `Delete (${key}) - Tree Empty`,
+      },
+      codeLine: 1,
+      explanation: `[1/3 What] Tree is empty.\n[2/3 Why] Cannot delete key (${key}) from an empty tree.\n[3/3 Next] Operation terminates with zero changes.`,
+      metrics: { comparisons: 0, operations: 0 },
+    });
+    return steps;
+  }
+
+  // 1. Search phase to locate target node and record path
+  const pathIds: string[] = [];
+  let currId: string | null = rootId;
+  let targetId: string | null = null;
+
+  while (currId && nodes[currId]) {
+    pathIds.push(currId);
+    const currNode: AVLNodeData = nodes[currId];
+    comparisons++;
+
+    steps.push({
+      stepIndex: steps.length,
+      totalSteps: 0,
+      type: 'compare',
+      state: {
+        nodes: cloneNodes(nodes),
+        rootId,
+        highlightNodeIds: [currId],
+        phase: 'searching',
+        operationName: `Searching for (${key}) at (${currNode.key})`,
+      },
+      codeLine: 2,
+      explanation: `[1/3 What] Comparing delete target key (${key}) with current node (${currNode.key}).\n[2/3 Why] Standard BST search traversal to locate node for deletion.\n[3/3 Next] ${
+        key === currNode.key
+          ? `Target found! Prepare node removal.`
+          : key < currNode.key
+          ? `Key is smaller, traverse left child.`
+          : `Key is larger, traverse right child.`
+      }`,
+      metrics: { comparisons, operations },
+    });
+
+    if (key === currNode.key) {
+      targetId = currId;
+      break;
+    } else if (key < currNode.key) {
+      currId = currNode.leftId;
+    } else {
+      currId = currNode.rightId;
+    }
+  }
+
+  if (!targetId) {
+    steps.push({
+      stepIndex: steps.length,
+      totalSteps: 0,
+      type: 'not_found',
+      state: {
+        nodes: cloneNodes(nodes),
+        rootId,
+        highlightNodeIds: [],
+        phase: 'complete',
+        operationName: `Key (${key}) Not Found`,
+      },
+      codeLine: 3,
+      explanation: `[1/3 What] Key (${key}) was not found in the AVL tree.\n[2/3 Why] Reached null pointer without finding a matching key.\n[3/3 Next] No modifications performed.`,
+      metrics: { comparisons, operations },
+    });
+    const total = steps.length;
+    steps.forEach((s) => (s.totalSteps = total));
+    return steps;
+  }
+
+  // Target found
+  operations++;
+  const targetNode = nodes[targetId];
+
+  let rebalancePathIds: string[] = [];
+
+  if (!targetNode.leftId && !targetNode.rightId) {
+    // Leaf node
+    const parentId = pathIds.length > 1 ? pathIds[pathIds.length - 2] : null;
+    if (!parentId) {
+      rootId = null;
+    } else {
+      const parent = nodes[parentId];
+      if (parent.leftId === targetId) parent.leftId = null;
+      if (parent.rightId === targetId) parent.rightId = null;
+    }
+    delete nodes[targetId];
+    rebalancePathIds = pathIds.slice(0, -1);
+
+    layoutAVLTree(nodes, rootId);
+    steps.push({
+      stepIndex: steps.length,
+      totalSteps: 0,
+      type: 'delete',
+      state: {
+        nodes: cloneNodes(nodes),
+        rootId,
+        highlightNodeIds: parentId ? [parentId] : [],
+        phase: 'deleting',
+        operationName: `Deleted Leaf Node (${key})`,
+      },
+      codeLine: 4,
+      explanation: `[1/3 What] Node (${key}) is a leaf with no children.\n[2/3 Why] Can be severed immediately from its parent.\n[3/3 Next] Recompute ancestor heights and rebalance.`,
+      metrics: { comparisons, operations },
+    });
+  } else if (!targetNode.leftId || !targetNode.rightId) {
+    // Single child
+    const childId = targetNode.leftId || targetNode.rightId!;
+    const parentId = pathIds.length > 1 ? pathIds[pathIds.length - 2] : null;
+
+    if (!parentId) {
+      rootId = childId;
+    } else {
+      const parent = nodes[parentId];
+      if (parent.leftId === targetId) parent.leftId = childId;
+      if (parent.rightId === targetId) parent.rightId = childId;
+    }
+    delete nodes[targetId];
+    rebalancePathIds = pathIds.slice(0, -1);
+    rebalancePathIds.push(childId);
+
+    layoutAVLTree(nodes, rootId);
+    steps.push({
+      stepIndex: steps.length,
+      totalSteps: 0,
+      type: 'delete',
+      state: {
+        nodes: cloneNodes(nodes),
+        rootId,
+        highlightNodeIds: [childId],
+        phase: 'deleting',
+        operationName: `Bypassed Node (${key}) with Child (${nodes[childId].key})`,
+      },
+      codeLine: 4,
+      explanation: `[1/3 What] Node (${key}) has exactly one child (${nodes[childId].key}).\n[2/3 Why] Spliced child directly into parent's pointer.\n[3/3 Next] Rebalance ancestors from spliced point up to root.`,
+      metrics: { comparisons, operations },
+    });
+  } else {
+    // Two children: find in-order successor (min node in right subtree)
+    const succPath: string[] = [];
+    let succParentId: string = targetId;
+    let succId: string = targetNode.rightId!;
+
+    while (nodes[succId].leftId) {
+      succPath.push(succId);
+      succParentId = succId;
+      succId = nodes[succId].leftId!;
+    }
+    succPath.push(succId);
+
+    const succNode = nodes[succId];
+    steps.push({
+      stepIndex: steps.length,
+      totalSteps: 0,
+      type: 'split',
+      state: {
+        nodes: cloneNodes(nodes),
+        rootId,
+        highlightNodeIds: [targetId, succId],
+        phase: 'searching',
+        operationName: `Found In-Order Successor (${succNode.key}) for (${key})`,
+      },
+      codeLine: 5,
+      explanation: `[1/3 What] Node (${key}) has 2 children. Located in-order successor (${succNode.key}) (smallest in right subtree).\n[2/3 Why] The in-order successor maintains the binary search tree ordering invariant.\n[3/3 Next] Replace (${key}) value with (${succNode.key}) and splice out successor.`,
+      metrics: { comparisons, operations },
+    });
+
+    targetNode.key = succNode.key;
+
+    const succChildId = succNode.rightId;
+    if (succParentId === targetId) {
+      targetNode.rightId = succChildId;
+    } else {
+      nodes[succParentId].leftId = succChildId;
+    }
+    delete nodes[succId];
+
+    rebalancePathIds = Array.from(new Set([...pathIds, ...succPath.slice(0, -1)]));
+
+    layoutAVLTree(nodes, rootId);
+    steps.push({
+      stepIndex: steps.length,
+      totalSteps: 0,
+      type: 'delete',
+      state: {
+        nodes: cloneNodes(nodes),
+        rootId,
+        highlightNodeIds: [targetId],
+        phase: 'deleting',
+        operationName: `Replaced (${key}) with Successor (${succNode.key})`,
+      },
+      codeLine: 6,
+      explanation: `[1/3 What] Successor key (${succNode.key}) copied to target position; successor node removed.\n[2/3 Why] Preserves binary search order with successor having at most one child.\n[3/3 Next] Unwind ancestor stack and rebalance tree if any balance factor exceeds ±1.`,
+      metrics: { comparisons, operations },
+    });
+  }
+
+  function rightRotateDel(yId: string): string {
+    const y = nodes[yId];
+    const xId = y.leftId!;
+    const x = nodes[xId];
+    const T2 = x.rightId;
+
+    x.rightId = yId;
+    y.leftId = T2;
+
+    updateNodeMeta(nodes, yId);
+    updateNodeMeta(nodes, xId);
+    return xId;
+  }
+
+  function leftRotateDel(xId: string): string {
+    const x = nodes[xId];
+    const yId = x.rightId!;
+    const y = nodes[yId];
+    const T2 = y.leftId;
+
+    y.leftId = xId;
+    x.rightId = T2;
+
+    updateNodeMeta(nodes, xId);
+    updateNodeMeta(nodes, yId);
+    return yId;
+  }
+
+  function balanceSubtreeDel(subRootId: string): string {
+    updateNodeMeta(nodes, subRootId);
+    const node = nodes[subRootId];
+    const bf = node.balanceFactor;
+
+    if (bf > 1) {
+      const leftChild = nodes[node.leftId!];
+      if (leftChild.balanceFactor >= 0) {
+        operations++;
+        steps.push({
+          stepIndex: steps.length,
+          totalSteps: 0,
+          type: 'partition',
+          state: {
+            nodes: cloneNodes(nodes),
+            rootId,
+            highlightNodeIds: [subRootId, node.leftId!],
+            imbalancedNodeId: subRootId,
+            rotationType: 'LL',
+            phase: 'rebalancing',
+            operationName: `LL Imbalance at (${node.key}) [BF = ${bf}] after Deletion`,
+          },
+          codeLine: 7,
+          explanation: `[1/3 What] LL Imbalance after deletion at node (${node.key}): Balance Factor = ${bf} > 1 and left child BF ≥ 0.\n[2/3 Why] Deletion from right subtree caused left heavy imbalance.\n[3/3 Next] Perform single Right Rotation on (${node.key}).`,
+          metrics: { comparisons, operations },
+        });
+
+        const rotatedId = rightRotateDel(subRootId);
+        layoutAVLTree(nodes, rootId === subRootId ? rotatedId : rootId);
+
+        steps.push({
+          stepIndex: steps.length,
+          totalSteps: 0,
+          type: 'swap',
+          state: {
+            nodes: cloneNodes(nodes),
+            rootId: rootId === subRootId ? rotatedId : rootId,
+            highlightNodeIds: [rotatedId],
+            rotationType: 'LL',
+            phase: 'rotating',
+            operationName: `Right Rotation (LL) on (${node.key}) Complete`,
+          },
+          codeLine: 8,
+          explanation: `[1/3 What] Right Rotation completed: (${nodes[rotatedId].key}) is now subtree root.\n[2/3 Why] Height reduced and balance restored.\n[3/3 Next] Continue checking ancestors up to root.`,
+          metrics: { comparisons, operations },
+        });
+
+        return rotatedId;
+      } else {
+        operations += 2;
+        steps.push({
+          stepIndex: steps.length,
+          totalSteps: 0,
+          type: 'partition',
+          state: {
+            nodes: cloneNodes(nodes),
+            rootId,
+            highlightNodeIds: [subRootId, node.leftId!],
+            imbalancedNodeId: subRootId,
+            rotationType: 'LR',
+            phase: 'rebalancing',
+            operationName: `LR Imbalance at (${node.key}) [BF = ${bf}] after Deletion`,
+          },
+          codeLine: 7,
+          explanation: `[1/3 What] LR Imbalance at node (${node.key}): Balance Factor = ${bf} > 1 and left child is right-heavy.\n[2/3 Why] Left child's right subtree is taller.\n[3/3 Next] Left Rotate (${leftChild.key}) then Right Rotate (${node.key}).`,
+          metrics: { comparisons, operations },
+        });
+
+        node.leftId = leftRotateDel(node.leftId!);
+        const rotatedId = rightRotateDel(subRootId);
+        layoutAVLTree(nodes, rootId === subRootId ? rotatedId : rootId);
+
+        steps.push({
+          stepIndex: steps.length,
+          totalSteps: 0,
+          type: 'swap',
+          state: {
+            nodes: cloneNodes(nodes),
+            rootId: rootId === subRootId ? rotatedId : rootId,
+            highlightNodeIds: [rotatedId],
+            rotationType: 'LR',
+            phase: 'rotating',
+            operationName: `LR Double Rotation Complete on (${node.key})`,
+          },
+          codeLine: 8,
+          explanation: `[1/3 What] Double rotation (LR) completed: node (${nodes[rotatedId].key}) is subtree root.\n[2/3 Why] Both subtrees now strictly balanced.\n[3/3 Next] Continue checking ancestors.`,
+          metrics: { comparisons, operations },
+        });
+
+        return rotatedId;
+      }
+    } else if (bf < -1) {
+      const rightChild = nodes[node.rightId!];
+      if (rightChild.balanceFactor <= 0) {
+        operations++;
+        steps.push({
+          stepIndex: steps.length,
+          totalSteps: 0,
+          type: 'partition',
+          state: {
+            nodes: cloneNodes(nodes),
+            rootId,
+            highlightNodeIds: [subRootId, node.rightId!],
+            imbalancedNodeId: subRootId,
+            rotationType: 'RR',
+            phase: 'rebalancing',
+            operationName: `RR Imbalance at (${node.key}) [BF = ${bf}] after Deletion`,
+          },
+          codeLine: 7,
+          explanation: `[1/3 What] RR Imbalance at node (${node.key}): Balance Factor = ${bf} < -1 and right child BF ≤ 0.\n[2/3 Why] Deletion from left subtree caused right heavy imbalance.\n[3/3 Next] Perform single Left Rotation on (${node.key}).`,
+          metrics: { comparisons, operations },
+        });
+
+        const rotatedId = leftRotateDel(subRootId);
+        layoutAVLTree(nodes, rootId === subRootId ? rotatedId : rootId);
+
+        steps.push({
+          stepIndex: steps.length,
+          totalSteps: 0,
+          type: 'swap',
+          state: {
+            nodes: cloneNodes(nodes),
+            rootId: rootId === subRootId ? rotatedId : rootId,
+            highlightNodeIds: [rotatedId],
+            rotationType: 'RR',
+            phase: 'rotating',
+            operationName: `Left Rotation (RR) on (${node.key}) Complete`,
+          },
+          codeLine: 8,
+          explanation: `[1/3 What] Left Rotation completed: (${nodes[rotatedId].key}) is now subtree root.\n[2/3 Why] Restored balance factor to {-1, 0, 1}.\n[3/3 Next] Continue checking ancestors.`,
+          metrics: { comparisons, operations },
+        });
+
+        return rotatedId;
+      } else {
+        operations += 2;
+        steps.push({
+          stepIndex: steps.length,
+          totalSteps: 0,
+          type: 'partition',
+          state: {
+            nodes: cloneNodes(nodes),
+            rootId,
+            highlightNodeIds: [subRootId, node.rightId!],
+            imbalancedNodeId: subRootId,
+            rotationType: 'RL',
+            phase: 'rebalancing',
+            operationName: `RL Imbalance at (${node.key}) [BF = ${bf}] after Deletion`,
+          },
+          codeLine: 7,
+          explanation: `[1/3 What] RL Imbalance at node (${node.key}): Balance Factor = ${bf} < -1 and right child is left-heavy.\n[2/3 Why] Right child's left subtree is taller.\n[3/3 Next] Right Rotate (${rightChild.key}) then Left Rotate (${node.key}).`,
+          metrics: { comparisons, operations },
+        });
+
+        node.rightId = rightRotateDel(node.rightId!);
+        const rotatedId = leftRotateDel(subRootId);
+        layoutAVLTree(nodes, rootId === subRootId ? rotatedId : rootId);
+
+        steps.push({
+          stepIndex: steps.length,
+          totalSteps: 0,
+          type: 'swap',
+          state: {
+            nodes: cloneNodes(nodes),
+            rootId: rootId === subRootId ? rotatedId : rootId,
+            highlightNodeIds: [rotatedId],
+            rotationType: 'RL',
+            phase: 'rotating',
+            operationName: `RL Double Rotation Complete on (${node.key})`,
+          },
+          codeLine: 8,
+          explanation: `[1/3 What] Double rotation (RL) completed: node (${nodes[rotatedId].key}) is subtree root.\n[2/3 Why] Subtree balance factors restored.\n[3/3 Next] Continue checking ancestors.`,
+          metrics: { comparisons, operations },
+        });
+
+        return rotatedId;
+      }
+    }
+
+    return subRootId;
+  }
+
+  for (let i = rebalancePathIds.length - 1; i >= 0; i--) {
+    const id = rebalancePathIds[i];
+    if (!nodes[id]) continue;
+    const balancedId = balanceSubtreeDel(id);
+
+    if (i === 0 || id === rootId) {
+      rootId = balancedId;
+    } else {
+      const parentId = rebalancePathIds[i - 1];
+      if (parentId && nodes[parentId]) {
+        const parent = nodes[parentId];
+        if (parent.leftId === id) parent.leftId = balancedId;
+        if (parent.rightId === id) parent.rightId = balancedId;
+      }
+    }
+  }
+
+  if (rootId && nodes[rootId]) {
+    rootId = balanceSubtreeDel(rootId);
+  }
+
+  layoutAVLTree(nodes, rootId);
+
+  steps.push({
+    stepIndex: steps.length,
+    totalSteps: 0,
+    type: 'complete',
+    state: {
+      nodes: cloneNodes(nodes),
+      rootId,
+      highlightNodeIds: [],
+      phase: 'complete',
+      operationName: `Delete (${key}) Complete`,
+    },
+    codeLine: 9,
+    explanation: `[1/3 What] Deletion of key (${key}) complete with AVL height balancing preserved.\n[2/3 Why] All nodes strictly satisfy |Balance Factor| ≤ 1.\n[3/3 Next] Tree remains balanced with height O(log n); ready for next operation.`,
     metrics: { comparisons, operations },
   });
 

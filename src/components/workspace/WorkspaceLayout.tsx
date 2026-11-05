@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import {
   Code2,
@@ -11,7 +11,6 @@ import {
   PanelRightOpen,
   Maximize2,
   Minimize2,
-  SlidersHorizontal,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -39,11 +38,12 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
   controlsPanel,
   children,
   className = '',
+  showSidePseudocode = false,
 }) => {
-  // Collapsible side panel state (defaults to open on desktop, collapsed on mobile)
+  const [activeTab, setActiveTab] = useState<string>(
+    showSidePseudocode ? 'pseudocode' : 'narrative'
+  );
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-  const [activeTab, setActiveTab] = useState<string>('pseudocode');
-  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [isCanvasFullscreen, setIsCanvasFullscreen] = useState(false);
 
   // Maintain step history for narrative log
@@ -70,33 +70,44 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
     }
   }, [playback.currentStepIndex, currentStep]);
 
-  const educationalTabs: TabItem[] = [
-    {
-      id: 'pseudocode',
-      label: 'Pseudocode',
-      shortLabel: 'Pseudo',
-      icon: <Code2 className="h-3.5 w-3.5 shrink-0" />,
-      badge: currentStep?.codeLine ? `L${currentStep.codeLine}` : undefined,
-    },
-    {
-      id: 'code',
-      label: 'Code',
-      shortLabel: 'Code',
-      icon: <FileCode className="h-3.5 w-3.5 shrink-0" />,
-    },
-    {
-      id: 'narrative',
-      label: 'Narrative',
-      shortLabel: 'Narrative',
-      icon: <Activity className="h-3.5 w-3.5 shrink-0" />,
-    },
-    {
-      id: 'complexity',
-      label: 'Complexity',
-      shortLabel: 'Complexity',
-      icon: <TrendingUp className="h-3.5 w-3.5 shrink-0" />,
-    },
-  ];
+  // Sidebar tabs: defaults to Narrative, Code, and Complexity to eliminate duplicate
+  // pseudocode next to the visualizer (pseudocode is fully detailed in the educational article below).
+  const educationalTabs: TabItem[] = useMemo(() => {
+    const tabs: TabItem[] = [];
+
+    if (showSidePseudocode && pseudocode && pseudocode.length > 0) {
+      tabs.push({
+        id: 'pseudocode',
+        label: 'Pseudocode',
+        shortLabel: 'Pseudo',
+        icon: <Code2 className="h-3.5 w-3.5 shrink-0" />,
+        badge: currentStep?.codeLine ? `L${currentStep.codeLine}` : undefined,
+      });
+    }
+
+    tabs.push(
+      {
+        id: 'narrative',
+        label: 'Narrative',
+        shortLabel: 'Narrative',
+        icon: <Activity className="h-3.5 w-3.5 shrink-0" />,
+      },
+      {
+        id: 'code',
+        label: 'Code',
+        shortLabel: 'Code',
+        icon: <FileCode className="h-3.5 w-3.5 shrink-0" />,
+      },
+      {
+        id: 'complexity',
+        label: 'Complexity',
+        shortLabel: 'Complexity',
+        icon: <TrendingUp className="h-3.5 w-3.5 shrink-0" />,
+      }
+    );
+
+    return tabs;
+  }, [showSidePseudocode, pseudocode, currentStep?.codeLine]);
 
   const formatCategoryBadge = (cat: string) => {
     switch (cat.toLowerCase()) {
@@ -194,36 +205,24 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
             )}
           </Button>
 
-          {/* Mobile Educational Drawer Toggle */}
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => setIsMobileDrawerOpen(!isMobileDrawerOpen)}
-            aria-label="Toggle educational panel"
-            className="lg:hidden h-8 px-2.5 text-xs gap-1.5"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>Panels</span>
-          </Button>
-
           {/* Desktop Sidebar Toggle */}
           <Button
             variant="secondary"
             size="sm"
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
             aria-label={isSidebarOpen ? 'Collapse side panel' : 'Expand side panel'}
-            title={isSidebarOpen ? 'Collapse educational panel' : 'Expand educational panel'}
-            className="hidden lg:flex h-8 px-2.5 text-xs gap-1.5"
+            title={isSidebarOpen ? 'Collapse side panel' : 'Expand side panel'}
+            className="hidden lg:flex h-8 px-2.5 text-xs gap-1.5 whitespace-nowrap"
           >
             {isSidebarOpen ? (
               <>
-                <PanelRightClose className="h-4 w-4" />
-                <span>Collapse</span>
+                <PanelRightClose className="h-4 w-4 shrink-0" />
+                <span className="whitespace-nowrap">Collapse</span>
               </>
             ) : (
               <>
-                <PanelRightOpen className="h-4 w-4" />
-                <span>Panels</span>
+                <PanelRightOpen className="h-4 w-4 shrink-0" />
+                <span className="whitespace-nowrap">Panels</span>
               </>
             )}
           </Button>
@@ -333,6 +332,63 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
         )}
       </main>
 
+      {/* Mobile & Tablet Vertically Stacked Educational Panel (<1024px) */}
+      {!isCanvasFullscreen && (
+        <section
+          role="region"
+          aria-label="Educational panels"
+          data-testid="mobile-educational-stacked"
+          className="lg:hidden w-full border-t border-border bg-card/60 backdrop-blur-xs p-3 sm:p-4"
+        >
+          {/* Tab Bar */}
+          <div className="pb-2.5 border-b border-border/80 mb-3">
+            <Tabs
+              tabs={educationalTabs}
+              activeTab={activeTab}
+              onChange={setActiveTab}
+              variant="boxed"
+              size="sm"
+              className="w-full"
+            />
+          </div>
+
+          {/* Stacked Content */}
+          <div className="min-h-[220px] max-h-[440px] overflow-y-auto">
+            {activeTab === 'pseudocode' && (
+              <PseudocodeViewer
+                pseudocode={pseudocode}
+                activeLine={currentStep?.codeLine}
+                className="min-h-[220px]"
+              />
+            )}
+
+            {activeTab === 'code' && (
+              <CodeInspector
+                implementations={implementations}
+                className="min-h-[220px]"
+              />
+            )}
+
+            {activeTab === 'narrative' && (
+              <NarrativeLog
+                currentStep={currentStep}
+                history={stepHistory}
+                onSelectStep={playback.goToStep}
+                className="min-h-[220px]"
+              />
+            )}
+
+            {activeTab === 'complexity' && (
+              <ComplexityCard
+                complexity={complexity}
+                useCases={useCases}
+                className="min-h-[220px]"
+              />
+            )}
+          </div>
+        </section>
+      )}
+
       {/* Comprehensive Educational Article Section Below Canvas */}
       {!isCanvasFullscreen && (
         <EducationalArticle
@@ -344,79 +400,6 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
           pseudocode={pseudocode}
           useCases={useCases}
         />
-      )}
-
-      {/* Mobile & Tablet Bottom Drawer / Sheet */}
-      {isMobileDrawerOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile educational panel"
-          data-testid="mobile-educational-drawer"
-          className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end bg-overlay backdrop-blur-xs animate-in fade-in duration-200"
-        >
-          {/* Backdrop Click to Close */}
-          <div
-            className="flex-1 cursor-pointer"
-            onClick={() => setIsMobileDrawerOpen(false)}
-          />
-
-          {/* Drawer Sheet Body */}
-          <div className="bg-card border-t border-border rounded-t-2xl max-h-[80vh] flex flex-col shadow-2xl overflow-hidden">
-            {/* Handle Bar & Header */}
-            <div className="flex items-center justify-between p-3 border-b border-border bg-surface">
-              <div className="h-1.5 w-12 rounded-full bg-border-strong mx-auto absolute left-1/2 -translate-x-1/2 top-2" />
-              <Tabs
-                tabs={educationalTabs}
-                activeTab={activeTab}
-                onChange={setActiveTab}
-                variant="boxed"
-                size="sm"
-                className="w-full"
-              />
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setIsMobileDrawerOpen(false)}
-                className="h-7 px-2 text-xs ml-2"
-              >
-                Close
-              </Button>
-            </div>
-
-            {/* Mobile Drawer Panel Content */}
-            <div className="flex-1 overflow-y-auto p-3 min-h-[300px]">
-              {activeTab === 'pseudocode' && (
-                <PseudocodeViewer
-                  pseudocode={pseudocode}
-                  activeLine={currentStep?.codeLine}
-                />
-              )}
-
-              {activeTab === 'code' && (
-                <CodeInspector implementations={implementations} />
-              )}
-
-              {activeTab === 'narrative' && (
-                <NarrativeLog
-                  currentStep={currentStep}
-                  history={stepHistory}
-                  onSelectStep={(idx) => {
-                    playback.goToStep(idx);
-                    setIsMobileDrawerOpen(false);
-                  }}
-                />
-              )}
-
-              {activeTab === 'complexity' && (
-                <ComplexityCard
-                  complexity={complexity}
-                  useCases={useCases}
-                />
-              )}
-            </div>
-          </div>
-        </div>
       )}
     </div>
   );

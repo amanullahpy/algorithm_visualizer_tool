@@ -454,10 +454,12 @@ describe('AlgoViz Workspace Architecture & Educational Panels', () => {
       expect(html).toContain('data-testid="educational-sidebar"');
       expect(html).toContain('aria-label="Collapse side panel"');
       expect(html).toContain('role="tab"');
-      expect(html).toContain('Pseudocode');
+      expect(html).toContain('Narrative');
+      expect(html).toContain('Code');
+      expect(html).toContain('Complexity');
     });
 
-    it('synchronizes pseudocode line highlighting in real-time with currentStep.codeLine', () => {
+    it('synchronizes pseudocode line highlighting in real-time with currentStep.codeLine when side pseudocode is enabled', () => {
       const playback = createMockPlayback();
       const step = createMockStep({ codeLine: 5 });
 
@@ -468,6 +470,7 @@ describe('AlgoViz Workspace Architecture & Educational Panels', () => {
           playback={playback}
           currentStep={step}
           pseudocode={samplePseudocode}
+          showSidePseudocode={true}
         >
           <div>Canvas</div>
         </WorkspaceLayout>

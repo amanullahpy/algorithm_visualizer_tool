@@ -3,6 +3,8 @@ import { renderToString } from 'react-dom/server';
 import { describe, it, expect } from 'vitest';
 import SortingAlgorithmsPage from '../app/sorting/page';
 import SearchingAlgorithmsPage from '../app/searching/page';
+import TreesCategoryPage from '../app/trees/page';
+import sitemap from '../app/sitemap';
 import { SortingVisualizer } from '../components/visualizers/sorting/SortingVisualizer';
 import { Step } from '../engine/types';
 
@@ -160,4 +162,55 @@ describe('Milestone M9: Category Hubs Modernization & Hero Visualizer Polish', (
       expect(html).toContain('bg-accent-compare');
     });
   });
+
+  describe('Trees Category Hub (/trees)', () => {
+    it('renders all tree cards including Red-Black Tree and AVL Tree', () => {
+      const html = renderToString(<TreesCategoryPage />);
+      expect(html).toContain('Tree Structures');
+      expect(html).toContain('Hierarchical Structures Hub');
+      expect(html).toContain('Red-Black Tree');
+      expect(html).toContain('href="/trees/red_black_tree"');
+      expect(html).toContain('AVL Tree (Self-Balancing BST)');
+      expect(html).toContain('href="/trees/avl_tree"');
+      expect(html).toContain('Binary Search Tree (BST)');
+      expect(html).toContain('href="/basic_dsa/binary_tree"');
+      expect(html).toContain('B-Tree');
+      expect(html).toContain('href="/basic_dsa/b_tree"');
+    });
+
+    it('renders Red-Black Tree complexity specifications and tag', () => {
+      const html = renderToString(<TreesCategoryPage />);
+      expect(html).toContain('Self-Balancing');
+      expect(html).toContain('CLRS self-balancing binary search tree');
+      expect(html).toContain('Linux kernel Completely Fair Scheduler (CFS)');
+    });
+  });
+
+  describe('Sitemap Technical SEO Registry (sitemap.ts)', () => {
+    it('generates complete sitemap with all 58 routes including the 10 expanded visualizer routes', () => {
+      const entries = sitemap();
+      expect(entries.length).toBe(58);
+
+      const requiredExpandedRoutes = [
+        'https://algoviztool.vercel.app/searching/sublist_search',
+        'https://algoviztool.vercel.app/searching/binary_search_on_answer',
+        'https://algoviztool.vercel.app/searching/two_pointers',
+        'https://algoviztool.vercel.app/searching/sliding_window',
+        'https://algoviztool.vercel.app/searching/hash_search',
+        'https://algoviztool.vercel.app/trees/red_black_tree',
+        'https://algoviztool.vercel.app/basic_dsa/trie',
+        'https://algoviztool.vercel.app/basic_dsa/segment_tree',
+        'https://algoviztool.vercel.app/basic_dsa/fenwick_tree',
+        'https://algoviztool.vercel.app/basic_dsa/dsu',
+      ];
+
+      for (const route of requiredExpandedRoutes) {
+        const found = entries.find((e) => e.url === route);
+        expect(found, `Expected sitemap to contain ${route}`).toBeDefined();
+        expect(found?.changeFrequency).toBe('monthly');
+        expect(found?.priority).toBeGreaterThanOrEqual(0.75);
+      }
+    });
+  });
 });
+

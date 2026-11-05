@@ -6,6 +6,11 @@ import {
   generateExponentialSearchSteps,
   generateTernarySearchSteps,
   generateFibonacciSearchSteps,
+  generateSublistSearchSteps,
+  generateBinarySearchOnAnswerSteps,
+  generateTwoPointersSearchSteps,
+  generateSlidingWindowSearchSteps,
+  generateHashBasedSearchSteps,
 } from '@/engine/algorithms/searching';
 
 export const SEARCHING_ALGORITHMS = {
@@ -595,4 +600,505 @@ def jump_search(arr, target):
       'Non-uniform access cache architectures with golden-ratio locality.',
     ],
   },
+
+  sublist_search: {
+    title: 'Sublist Search',
+    algorithmKey: 'sublist_search',
+    generator: generateSublistSearchSteps,
+    requiresSorted: false,
+    description:
+      'Sublist Search (Pattern Matching) identifies the presence and starting index of a pattern sublist/subarray within a main list by aligning and comparing prefixes.',
+    complexity: {
+      time: {
+        best: 'O(m)',
+        average: 'O(n · m)',
+        worst: 'O(n · m)',
+        explanation: 'Best case O(m) occurs when the pattern matches immediately at the beginning. Worst case O(n · m) occurs on repeated partial matches before mismatch.',
+      },
+      space: {
+        worst: 'O(1)',
+        explanation: 'Requires only index pointers for main list and sublist without auxiliary array allocation.',
+      },
+    },
+    pseudocode: [
+      'procedure sublistSearch(main, pattern):',
+      '  n = length(main), m = length(pattern)',
+      '  for i = 0 to n - m:',
+      '    j = 0',
+      '    while j < m and main[i + j] == pattern[j]:',
+      '      j = j + 1',
+      '    if j == m: return i // pattern matched at index i',
+      '  return -1 // pattern not found',
+    ],
+    implementations: {
+      javascript: `function sublistSearch(mainList, pattern) {
+  const n = mainList.length;
+  const m = pattern.length;
+  if (m === 0) return 0;
+  if (m > n) return -1;
+  for (let i = 0; i <= n - m; i++) {
+    let j = 0;
+    while (j < m && mainList[i + j] === pattern[j]) {
+      j++;
+    }
+    if (j === m) return i;
+  }
+  return -1;
+}`,
+      python: `def sublist_search(main_list, pattern):
+    n, m = len(main_list), len(pattern)
+    if m == 0:
+        return 0
+    if m > n:
+        return -1
+    for i in range(n - m + 1):
+        j = 0
+        while j < m and main_list[i + j] == pattern[j]:
+            j += 1
+        if j == m:
+            return i
+    return -1`,
+      cpp: `int sublistSearch(const std::vector<int>& mainList, const std::vector<int>& pattern) {
+    int n = mainList.size();
+    int m = pattern.size();
+    if (m == 0) return 0;
+    if (m > n) return -1;
+    for (int i = 0; i <= n - m; ++i) {
+        int j = 0;
+        while (j < m && mainList[i + j] == pattern[j]) {
+            ++j;
+        }
+        if (j == m) return i;
+    }
+    return -1;
+}`,
+      java: `public static int sublistSearch(int[] mainList, int[] pattern) {
+    int n = mainList.length;
+    int m = pattern.length;
+    if (m == 0) return 0;
+    if (m > n) return -1;
+    for (int i = 0; i <= n - m; i++) {
+        int j = 0;
+        while (j < m && mainList[i + j] == pattern[j]) {
+            j++;
+        }
+        if (j == m) return i;
+    }
+    return -1;
+}`,
+    },
+    useCases: [
+      'Substring search and text stream keyword detection.',
+      'Subarray signature matching in binary telemetry data.',
+      'DNA nucleotide pattern recognition (e.g. searching for gene promoters).',
+    ],
+  },
+
+  binary_search_on_answer: {
+    title: 'Binary Search on Answer',
+    algorithmKey: 'binary_search_on_answer',
+    generator: generateBinarySearchOnAnswerSteps,
+    requiresSorted: false,
+    description:
+      'Binary Search on Answer applies binary search over a bounded monotonic answer space [low, high] where feasibility is monotonic. It determines the optimal threshold by repeatedly evaluating candidate midpoints with a feasibility predicate.',
+    complexity: {
+      time: {
+        best: 'O(n)',
+        average: 'O(n · log(range))',
+        worst: 'O(n · log(range))',
+        explanation: 'Evaluates feasibility in O(n) across log(high - low) candidate midpoints in the answer space.',
+      },
+      space: {
+        worst: 'O(1)',
+        explanation: 'Uses constant extra memory for domain bounds and accumulator registers.',
+      },
+    },
+    pseudocode: [
+      'procedure binarySearchOnAnswer(weights, K):',
+      '  low = max(weights), high = sum(weights)',
+      '  optimal = high',
+      '  while low <= high:',
+      '    mid = floor((low + high) / 2)',
+      '    if isFeasible(weights, mid, K):',
+      '      optimal = mid',
+      '      high = mid - 1 // try smaller capacity',
+      '    else:',
+      '      low = mid + 1 // capacity too small',
+      '  return optimal',
+    ],
+    implementations: {
+      javascript: `function binarySearchOnAnswer(workloads, k) {
+  let low = Math.max(...workloads);
+  let high = workloads.reduce((a, b) => a + b, 0);
+  let optimal = high;
+
+  function isFeasible(capacity) {
+    let partitions = 1, currentSum = 0;
+    for (const w of workloads) {
+      if (currentSum + w > capacity) {
+        partitions++;
+        currentSum = w;
+      } else {
+        currentSum += w;
+      }
+    }
+    return partitions <= k;
+  }
+
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    if (isFeasible(mid)) {
+      optimal = mid;
+      high = mid - 1;
+    } else {
+      low = mid + 1;
+    }
+  }
+  return optimal;
+}`,
+      python: `def binary_search_on_answer(workloads, k):
+    low = max(workloads)
+    high = sum(workloads)
+    optimal = high
+
+    def is_feasible(capacity):
+        partitions = 1
+        current_sum = 0
+        for w in workloads:
+            if current_sum + w > capacity:
+                partitions += 1
+                current_sum = w
+            else:
+                current_sum += w
+        return partitions <= k
+
+    while low <= high:
+        mid = (low + high) // 2
+        if is_feasible(mid):
+            optimal = mid
+            high = mid - 1
+        else:
+            low = mid + 1
+    return optimal`,
+      cpp: `int binarySearchOnAnswer(const std::vector<int>& workloads, int k) {
+    int low = *std::max_element(workloads.begin(), workloads.end());
+    int high = std::accumulate(workloads.begin(), workloads.end(), 0);
+    int optimal = high;
+
+    auto isFeasible = [&](int capacity) {
+        int partitions = 1, currentSum = 0;
+        for (int w : workloads) {
+            if (currentSum + w > capacity) {
+                partitions++;
+                currentSum = w;
+            } else {
+                currentSum += w;
+            }
+        }
+        return partitions <= k;
+    };
+
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (isFeasible(mid)) {
+            optimal = mid;
+            high = mid - 1;
+        } else {
+            low = mid + 1;
+        }
+    }
+    return optimal;
+}`,
+      java: `public static int binarySearchOnAnswer(int[] workloads, int k) {
+    int low = 0, high = 0;
+    for (int w : workloads) {
+        low = Math.max(low, w);
+        high += w;
+    }
+    int optimal = high;
+
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        int partitions = 1, currentSum = 0;
+        for (int w : workloads) {
+            if (currentSum + w > mid) {
+                partitions++;
+                currentSum = w;
+            } else {
+                currentSum += w;
+            }
+        }
+        if (partitions <= k) {
+            optimal = mid;
+            high = mid - 1;
+        } else {
+            low = mid + 1;
+        }
+    }
+    return optimal;
+}`,
+    },
+    useCases: [
+      'Capacity and resource allocation (e.g., painter partition, package shipping capacity).',
+      'Integer square root and mathematical threshold optimization.',
+      'Job scheduling across fixed worker pools with minimized maximum workload.',
+    ],
+  },
+
+  two_pointers: {
+    title: 'Two Pointers Search',
+    algorithmKey: 'two_pointers',
+    generator: generateTwoPointersSearchSteps,
+    requiresSorted: true,
+    description:
+      'The Two Pointers Technique finds a pair of elements in a sorted array that sum to a target value by converging a left pointer from the start and a right pointer from the end in linear time.',
+    complexity: {
+      time: {
+        best: 'O(1)',
+        average: 'O(n)',
+        worst: 'O(n)',
+        explanation: 'In each iteration at least one pointer advances, inspecting each element at most once for O(n) total comparisons.',
+      },
+      space: {
+        worst: 'O(1)',
+        explanation: 'Operates strictly in-place with two integer index pointers.',
+      },
+    },
+    pseudocode: [
+      'procedure twoPointersSearch(A, target):',
+      '  left = 0, right = length(A) - 1',
+      '  while left < right:',
+      '    sum = A[left] + A[right]',
+      '    if sum == target: return [left, right]',
+      '    else if sum < target: left = left + 1',
+      '    else: right = right - 1',
+      '  return [-1, -1]',
+    ],
+    implementations: {
+      javascript: `function twoPointersSearch(arr, target) {
+  let left = 0;
+  let right = arr.length - 1;
+  while (left < right) {
+    const sum = arr[left] + arr[right];
+    if (sum === target) return [left, right];
+    else if (sum < target) left++;
+    else right--;
+  }
+  return [-1, -1];
+}`,
+      python: `def two_pointers_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+    while left < right:
+        current_sum = arr[left] + arr[right]
+        if current_sum == target:
+            return [left, right]
+        elif current_sum < target:
+            left += 1
+        else:
+            right -= 1
+    return [-1, -1]`,
+      cpp: `std::pair<int, int> twoPointersSearch(const std::vector<int>& arr, int target) {
+    int left = 0;
+    int right = static_cast<int>(arr.size()) - 1;
+    while (left < right) {
+        int sum = arr[left] + arr[right];
+        if (sum == target) return {left, right};
+        else if (sum < target) left++;
+        else right--;
+    }
+    return {-1, -1};
+}`,
+      java: `public static int[] twoPointersSearch(int[] arr, int target) {
+    int left = 0;
+    int right = arr.length - 1;
+    while (left < right) {
+        int sum = arr[left] + arr[right];
+        if (sum == target) return new int[]{left, right};
+        else if (sum < target) left++;
+        else right--;
+    }
+    return new int[]{-1, -1};
+}`,
+    },
+    useCases: [
+      'Sorted Two-Sum problem finding pair complements without hash table overhead.',
+      'Container with Most Water and trapping rainwater calculations.',
+      'Partitioning and palindrome verification in strings.',
+    ],
+  },
+
+  sliding_window: {
+    title: 'Sliding Window Search',
+    algorithmKey: 'sliding_window',
+    generator: generateSlidingWindowSearchSteps,
+    requiresSorted: false,
+    description:
+      'Sliding Window Search locates a contiguous subarray whose elements satisfy a target property (e.g. summing to target) by dynamically expanding a right pointer and contracting a left pointer in amortized linear time.',
+    complexity: {
+      time: {
+        best: 'O(1)',
+        average: 'O(n)',
+        worst: 'O(n)',
+        explanation: 'Both left and right pointers traverse the array from 0 to n at most once, achieving amortized O(n) runtime.',
+      },
+      space: {
+        worst: 'O(1)',
+        explanation: 'Maintains running window sum and boundary pointers in constant space.',
+      },
+    },
+    pseudocode: [
+      'procedure slidingWindowSearch(A, target):',
+      '  left = 0, currentSum = 0',
+      '  for right = 0 to length(A) - 1:',
+      '    currentSum = currentSum + A[right]',
+      '    while currentSum > target and left < right:',
+      '      currentSum = currentSum - A[left]',
+      '      left = left + 1',
+      '    if currentSum == target: return [left, right]',
+      '  return [-1, -1]',
+    ],
+    implementations: {
+      javascript: `function slidingWindowSearch(arr, target) {
+  let left = 0;
+  let currentSum = 0;
+  for (let right = 0; right < arr.length; right++) {
+    currentSum += arr[right];
+    while (currentSum > target && left < right) {
+      currentSum -= arr[left];
+      left++;
+    }
+    if (currentSum === target) return [left, right];
+  }
+  return [-1, -1];
+}`,
+      python: `def sliding_window_search(arr, target):
+    left = 0
+    current_sum = 0
+    for right in range(len(arr)):
+        current_sum += arr[right]
+        while current_sum > target and left < right:
+            current_sum -= arr[left]
+            left += 1
+        if current_sum == target:
+            return [left, right]
+    return [-1, -1]`,
+      cpp: `std::pair<int, int> slidingWindowSearch(const std::vector<int>& arr, int target) {
+    int left = 0;
+    int currentSum = 0;
+    for (int right = 0; right < static_cast<int>(arr.size()); ++right) {
+        currentSum += arr[right];
+        while (currentSum > target && left < right) {
+            currentSum -= arr[left];
+            left++;
+        }
+        if (currentSum == target) return {left, right};
+    }
+    return {-1, -1};
+}`,
+      java: `public static int[] slidingWindowSearch(int[] arr, int target) {
+    int left = 0;
+    int currentSum = 0;
+    for (int right = 0; right < arr.length; right++) {
+        currentSum += arr[right];
+        while (currentSum > target && left < right) {
+            currentSum -= arr[left];
+            left++;
+        }
+        if (currentSum == target) return new int[]{left, right};
+    }
+    return new int[]{-1, -1};
+}`,
+    },
+    useCases: [
+      'Subarray target sum and maximum sum subsegments of bounded size.',
+      'Network streaming rate limiting and packet window tracking.',
+      'Longest substring with k distinct characters or non-repeating characters.',
+    ],
+  },
+
+  hash_search: {
+    title: 'Hash-Based Search',
+    algorithmKey: 'hash_search',
+    generator: generateHashBasedSearchSteps,
+    requiresSorted: false,
+    description:
+      'Hash-Based Search maps target keys into discrete bucket slots using a mathematical hash function hash(val) = val % m, enabling average constant-time O(1) direct lookup and collision chain traversal.',
+    complexity: {
+      time: {
+        best: 'O(1)',
+        average: 'O(1)',
+        worst: 'O(n)',
+        explanation: 'Direct bucket access in O(1). Average chain length is bounded by load factor α = n/m. Degrades to O(n) if all elements hash to a single bucket.',
+      },
+      space: {
+        worst: 'O(n)',
+        explanation: 'Stores hash table bucket pointers and collision chain links.',
+      },
+    },
+    pseudocode: [
+      'procedure hashSearch(table, target, m):',
+      '  h = ((target % m) + m) % m',
+      '  bucket = table[h]',
+      '  for item in bucket:',
+      '    if item.value == target: return item.index',
+      '  return -1',
+    ],
+    implementations: {
+      javascript: `function hashSearch(arr, target, m = 7) {
+  const buckets = Array.from({ length: m }, () => []);
+  for (let i = 0; i < arr.length; i++) {
+    const h = ((arr[i] % m) + m) % m;
+    buckets[h].push({ value: arr[i], index: i });
+  }
+  const targetHash = ((target % m) + m) % m;
+  for (const item of buckets[targetHash]) {
+    if (item.value === target) return item.index;
+  }
+  return -1;
+}`,
+      python: `def hash_search(arr, target, m=7):
+    buckets = [[] for _ in range(m)]
+    for i, val in enumerate(arr):
+        h = ((val % m) + m) % m
+        buckets[h].append((val, i))
+    target_hash = ((target % m) + m) % m
+    for val, idx in buckets[target_hash]:
+        if val == target:
+            return idx
+    return -1`,
+      cpp: `int hashSearch(const std::vector<int>& arr, int target, int m = 7) {
+    std::vector<std::vector<std::pair<int, int>>> buckets(m);
+    for (size_t i = 0; i < arr.size(); ++i) {
+        int h = ((arr[i] % m) + m) % m;
+        buckets[h].push_back({arr[i], static_cast<int>(i)});
+    }
+    int targetHash = ((target % m) + m) % m;
+    for (const auto& item : buckets[targetHash]) {
+        if (item.first == target) return item.second;
+    }
+    return -1;
+}`,
+      java: `public static int hashSearch(int[] arr, int target) {
+    int m = 7;
+    java.util.List<int[]>[] buckets = new java.util.ArrayList[m];
+    for (int i = 0; i < m; i++) buckets[i] = new java.util.ArrayList<>();
+    for (int i = 0; i < arr.length; i++) {
+        int h = ((arr[i] % m) + m) % m;
+        buckets[h].add(new int[]{arr[i], i});
+    }
+    int targetHash = ((target % m) + m) % m;
+    for (int[] item : buckets[targetHash]) {
+        if (item[0] == target) return item[1];
+    }
+    return -1;
+}`,
+    },
+    useCases: [
+      'Dictionary and Symbol Table lookups in programming language compilers.',
+      'In-memory database index caches (e.g., Redis key lookups).',
+      'Duplicate detection and constant-time set membership tests.',
+    ],
+  },
 };
+

@@ -1,9 +1,22 @@
 import { Step, StepType } from '../../types';
+import { createSortingSnapshot } from './sortingSnapshot';
+
+export type CountingSortPhase = 'counting' | 'prefix' | 'placing' | 'complete';
+
+export interface CountingSortStateExtension {
+  countArray?: number[];
+  prefixSums?: number[];
+  outputArray?: (number | null)[];
+  minVal?: number;
+  maxVal?: number;
+  phase?: CountingSortPhase;
+  offset?: number;
+}
 
 /**
  * Pure deterministic step generator for Counting Sort.
  * Stable non-comparison integer sort supporting negative numbers via offset.
- * Fixes old visualizer stability and boundary bugs.
+ * Enriched with frequency counting array, prefix sums, and auxiliary output buffer.
  */
 export function generateCountingSortSteps(initialArray: number[]): Step<number[]>[] {
   const steps: Step<number[]>[] = [];
@@ -20,13 +33,15 @@ export function generateCountingSortSteps(initialArray: number[]): Step<number[]
     activeIndices?: number[],
     secondaryIndices?: number[],
     pointers?: Record<string, number | string>,
-    codeLine?: number
+    codeLine?: number,
+    extension?: CountingSortStateExtension
   ) => {
+    const snapshot = createSortingSnapshot(arr, extension);
     steps.push({
       stepIndex: steps.length,
       totalSteps: 0,
       type,
-      state: [...arr],
+      state: snapshot,
       activeIndices: activeIndices ? [...activeIndices] : undefined,
       secondaryIndices: secondaryIndices ? [...secondaryIndices] : undefined,
       pointers: pointers ? { ...pointers } : undefined,
@@ -41,26 +56,54 @@ export function generateCountingSortSteps(initialArray: number[]): Step<number[]
   };
 
   if (n === 0) {
-    pushStep('complete', 'Empty array is already sorted.', [], undefined, undefined, 10);
+    pushStep('complete', 'Empty array is already sorted.', [], undefined, undefined, 10, {
+      countArray: [],
+      prefixSums: [],
+      outputArray: [],
+      minVal: 0,
+      maxVal: 0,
+      phase: 'complete',
+    });
     steps[0].totalSteps = 1;
     return steps;
   }
 
   if (n === 1) {
-    pushStep('start', 'Single-element array is trivially sorted.', [0], undefined, { i: 0 }, 1);
-    pushStep('complete', 'Counting Sort complete. Single element is sorted.', [0], undefined, { i: 0 }, 10);
+    pushStep(
+      'start',
+      'Single-element array is trivially sorted.',
+      [0],
+      undefined,
+      { i: 0 },
+      1,
+      {
+        countArray: [1],
+        prefixSums: [1],
+        outputArray: [arr[0]],
+        minVal: arr[0],
+        maxVal: arr[0],
+        phase: 'counting',
+      }
+    );
+    pushStep(
+      'complete',
+      'Counting Sort complete. Single element is sorted.',
+      [0],
+      undefined,
+      { i: 0 },
+      10,
+      {
+        countArray: [1],
+        prefixSums: [1],
+        outputArray: [arr[0]],
+        minVal: arr[0],
+        maxVal: arr[0],
+        phase: 'complete',
+      }
+    );
     steps.forEach((s) => (s.totalSteps = steps.length));
     return steps;
   }
-
-  pushStep(
-    'start',
-    `Starting Counting Sort on array of ${n} elements.`,
-    Array.from({ length: n }, (_, i) => i),
-    undefined,
-    undefined,
-    1
-  );
 
   // Find min and max
   let min = arr[0];
@@ -74,6 +117,25 @@ export function generateCountingSortSteps(initialArray: number[]): Step<number[]
   }
 
   const range = max - min + 1;
+  const count = new Array(range).fill(0);
+  const output: (number | null)[] = new Array(n).fill(null);
+
+  pushStep(
+    'start',
+    `Starting Counting Sort on array of ${n} elements.`,
+    Array.from({ length: n }, (_, i) => i),
+    undefined,
+    undefined,
+    1,
+    {
+      countArray: [...count],
+      prefixSums: [...count],
+      outputArray: [...output],
+      minVal: min,
+      maxVal: max,
+      phase: 'counting',
+    }
+  );
 
   pushStep(
     'pivot',
@@ -81,11 +143,16 @@ export function generateCountingSortSteps(initialArray: number[]): Step<number[]
     undefined,
     undefined,
     { min, max, range, offset: min },
-    2
+    2,
+    {
+      countArray: [...count],
+      prefixSums: [...count],
+      outputArray: [...output],
+      minVal: min,
+      maxVal: max,
+      phase: 'counting',
+    }
   );
-
-  // Initialize count array
-  const count = new Array(range).fill(0);
 
   // Count frequencies
   for (let i = 0; i < n; i++) {
@@ -100,13 +167,22 @@ export function generateCountingSortSteps(initialArray: number[]): Step<number[]
       [i],
       undefined,
       { index: i, value: val, countIndex, count: count[countIndex] },
-      4
+      4,
+      {
+        countArray: [...count],
+        prefixSums: [...count],
+        outputArray: [...output],
+        minVal: min,
+        maxVal: max,
+        phase: 'counting',
+      }
     );
   }
 
   // Prefix sums for cumulative count (gives exact stable output positions)
+  const prefix = [...count];
   for (let k = 1; k < range; k++) {
-    count[k] += count[k - 1];
+    prefix[k] += prefix[k - 1];
     operations++;
   }
 
@@ -116,17 +192,24 @@ export function generateCountingSortSteps(initialArray: number[]): Step<number[]
     undefined,
     undefined,
     { range },
-    6
+    6,
+    {
+      countArray: [...count],
+      prefixSums: [...prefix],
+      outputArray: [...output],
+      minVal: min,
+      maxVal: max,
+      phase: 'prefix',
+    }
   );
 
-  // Build stable output array iterating right-to-left
-  const output = new Array(n);
-
+  // Build stable output array iterating right-to-left using working cumulative positions
+  const workingPrefix = [...prefix];
   for (let i = n - 1; i >= 0; i--) {
     const val = arr[i];
     const countIndex = val - min;
-    const targetPos = count[countIndex] - 1;
-    count[countIndex]--;
+    const targetPos = workingPrefix[countIndex] - 1;
+    workingPrefix[countIndex]--;
     output[targetPos] = val;
     operations++;
     swaps++;
@@ -137,13 +220,21 @@ export function generateCountingSortSteps(initialArray: number[]): Step<number[]
       [i],
       [targetPos],
       { from: i, to: targetPos, value: val },
-      7
+      7,
+      {
+        countArray: [...count],
+        prefixSums: [...workingPrefix],
+        outputArray: [...output],
+        minVal: min,
+        maxVal: max,
+        phase: 'placing',
+      }
     );
   }
 
   // Copy output array back to arr
   for (let i = 0; i < n; i++) {
-    arr[i] = output[i];
+    arr[i] = output[i] as number;
     operations++;
 
     pushStep(
@@ -152,7 +243,15 @@ export function generateCountingSortSteps(initialArray: number[]): Step<number[]
       [i],
       Array.from({ length: i }, (_, k) => k),
       { index: i, value: arr[i] },
-      8
+      8,
+      {
+        countArray: [...count],
+        prefixSums: [...workingPrefix],
+        outputArray: [...output],
+        minVal: min,
+        maxVal: max,
+        phase: 'placing',
+      }
     );
   }
 
@@ -163,7 +262,15 @@ export function generateCountingSortSteps(initialArray: number[]): Step<number[]
     Array.from({ length: n }, (_, i) => i),
     Array.from({ length: n }, (_, i) => i),
     undefined,
-    9
+    9,
+    {
+      countArray: [...count],
+      prefixSums: [...workingPrefix],
+      outputArray: [...output],
+      minVal: min,
+      maxVal: max,
+      phase: 'complete',
+    }
   );
 
   pushStep(
@@ -172,7 +279,15 @@ export function generateCountingSortSteps(initialArray: number[]): Step<number[]
     Array.from({ length: n }, (_, i) => i),
     Array.from({ length: n }, (_, i) => i),
     undefined,
-    10
+    10,
+    {
+      countArray: [...count],
+      prefixSums: [...workingPrefix],
+      outputArray: [...output],
+      minVal: min,
+      maxVal: max,
+      phase: 'complete',
+    }
   );
 
   const total = steps.length;
