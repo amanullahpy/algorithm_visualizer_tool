@@ -517,7 +517,7 @@ export default function SortingAlgorithmsPage() {
       {/* Main Content Area */}
       <main id="explore" className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 max-w-7xl flex-1">
         {/* Navigation Tabs */}
-        <div className="flex items-center justify-center gap-2 mb-10 p-1 bg-surface border border-border rounded-xl max-w-lg mx-auto shadow-xs">
+        <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-center gap-2 mb-10 p-1 bg-surface border border-border rounded-xl max-w-lg mx-auto shadow-xs">
           <button
             type="button"
             onClick={() => setActiveTab('algorithms')}

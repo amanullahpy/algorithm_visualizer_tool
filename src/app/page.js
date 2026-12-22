@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import { Logo } from '@/components/brand';
+import Footer from '@/components/common/Footer';
 import { SortingVisualizer } from '@/components/visualizers/sorting';
 import { usePlaybackEngine } from '@/engine/playback/usePlaybackEngine';
 import { generateBubbleSortSteps } from '@/engine/algorithms/sorting/bubbleSort';
@@ -25,10 +25,6 @@ import {
   Cpu,
   History,
   TrendingUp,
-  Sparkles,
-  Github,
-  BookOpen,
-  CheckCircle2,
 } from 'lucide-react';
 
 const INITIAL_PREVIEW_ARRAY = [48, 15, 82, 33, 91, 24, 67, 56, 12, 74];
@@ -63,48 +59,63 @@ export default function HomePage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden border-b border-border">
-        {/* Subtle background glow */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 border-b border-border overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
+            {/* Copy */}
+            <div>
+              <h1 className="text-4xl sm:text-5xl md:text-[3.4rem] font-extrabold tracking-tight text-text-primary leading-[1.08] mb-6">
+                Watch an algorithm think, one step at a time.
+              </h1>
+              <p className="text-base sm:text-lg text-text-secondary leading-relaxed mb-8 max-w-xl">
+                AlgoViz runs each algorithm as a deterministic sequence of steps rather than a timed animation. Scrub forward, rewind, and read the exact line of pseudocode a step executes — nothing is re-simulated, so replaying is instant.
+              </p>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
+                <Link
+                  href="/sorting"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm transition-colors shadow-sm"
+                >
+                  <span>Start with sorting</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/basic_dsa/graph_list_matrix"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-surface hover:bg-surface-hover border border-border text-text-primary font-semibold text-sm transition-colors"
+                >
+                  <Network className="w-4 h-4 text-primary" />
+                  <span>Build a graph</span>
+                </Link>
+              </div>
+            </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border text-xs font-medium text-text-secondary mb-8 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
-            <span>Interactive Algorithmic Workbench</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-accent-sorted" />
-          </div>
-
-          {/* Exact Required Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-text-primary max-w-4xl mx-auto leading-[1.1] mb-6">
-            Understand Algorithms. <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-compare">
-              See How They Work.
-            </span>
-          </h1>
-
-          {/* Compelling Educational Description */}
-          <p className="text-base sm:text-lg md:text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
-            Step forward, backward, and inspect algorithms with deterministic state execution. Explore real-time synchronized pseudocode, Big-O complexity profiles, and interactive graph and tree manipulation.
-          </p>
-
-          {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto">
-            <Link
-              href="/sorting"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-all shadow-sm hover:shadow"
-            >
-              <span>Explore Visualizers</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-
-            <Link
-              href="/basic_dsa/graph_list_matrix"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-surface hover:bg-surface-hover border border-border text-text-primary font-semibold text-sm transition-all shadow-sm"
-            >
-              <Network className="w-4 h-4 text-primary" />
-              <span>Interactive Workspace</span>
-            </Link>
+            {/* A real trace, not a decorative graphic */}
+            <div className="bg-surface rounded-xl border border-border shadow-xl overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-card">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                <span className="ml-2 font-mono text-xs text-text-muted">trace · bubble_sort.step</span>
+              </div>
+              <div className="p-5 font-mono text-[13px] leading-[1.9]">
+                <p className="text-text-muted">&gt; bubbleSort([48, 15, 82, 33, 91, 24])</p>
+                <p className="text-text-secondary">
+                  <span className="text-text-muted">step 1</span> compare 48, 15{' '}
+                  <span className="text-accent-swap font-semibold">swap</span>
+                </p>
+                <p className="text-text-secondary">
+                  <span className="text-text-muted">step 2</span> compare 48, 82 hold
+                </p>
+                <p className="text-text-secondary">
+                  <span className="text-text-muted">step 3</span> compare 82, 33{' '}
+                  <span className="text-accent-swap font-semibold">swap</span>
+                </p>
+                <p className="text-text-secondary">
+                  <span className="text-text-muted">step 4</span> compare 82, 91 hold
+                </p>
+                <p className="text-text-muted">...</p>
+                <p className="text-accent-sorted font-semibold pt-1">sorted — 14 comparisons, 6 swaps</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -282,145 +293,98 @@ export default function HomePage() {
 
       {/* 5 Distinctive Algorithm Categories Section */}
       <section id="categories" className="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="max-w-2xl mb-14">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary mb-4">
-            Five Core Algorithmic Domains
+            Five domains, fifty-plus algorithms
           </h2>
-          <p className="text-sm sm:text-base text-text-secondary">
-            Explore 27+ fully interactive visualizations designed specifically for computer science education.
+          <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
+            Every one of them runs through the same step engine, so moving from a sort to a graph search never means learning a new interface.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 border-t border-l border-border">
           {/* 1. Sorting */}
-          <Link
-            href="/sorting"
-            className="group relative p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-200 shadow-sm hover:shadow-md flex flex-col justify-between"
-          >
+          <Link href="/sorting" className="group border-b border-r border-border p-7 flex flex-col justify-between hover:bg-surface-hover/60 transition-colors">
             <div>
-              <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                <BarChart3 className="w-6 h-6" />
+              <div className="flex items-center gap-2.5 mb-3">
+                <BarChart3 className="w-4 h-4 text-primary" />
+                <h3 className="text-lg font-bold text-text-primary">Sorting</h3>
               </div>
-              <h3 className="text-lg font-bold text-text-primary mb-2 flex items-center justify-between">
-                <span>Sorting Algorithms</span>
-                <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all" />
-              </h3>
-              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4">
-                Watch comparison and non-comparison sorting algorithms sort datasets in real time. Inspect comparisons, swaps, pivots, and auxiliary memory.
+              <p className="text-sm text-text-secondary leading-relaxed mb-5">
+                Comparison and non-comparison sorts, in real time. Inspect comparisons, swaps, pivots, and auxiliary memory as they happen.
               </p>
             </div>
-            <div className="pt-4 border-t border-border flex flex-wrap gap-1.5 text-[11px] text-text-muted font-medium">
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Bubble</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Quick</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Merge</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Heap</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Radix</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">+4 more</span>
+            <div className="flex items-center justify-between gap-3 pt-4 border-t border-border">
+              <p className="font-mono text-[11px] text-text-muted truncate">bubble, quick, merge, heap, radix +4</p>
+              <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0" />
             </div>
           </Link>
 
           {/* 2. Searching */}
-          <Link
-            href="/searching"
-            className="group relative p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-200 shadow-sm hover:shadow-md flex flex-col justify-between"
-          >
+          <Link href="/searching" className="group border-b border-r border-border p-7 flex flex-col justify-between hover:bg-surface-hover/60 transition-colors">
             <div>
-              <div className="w-12 h-12 rounded-lg bg-accent-compare/10 text-accent-compare flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                <Search className="w-6 h-6" />
+              <div className="flex items-center gap-2.5 mb-3">
+                <Search className="w-4 h-4 text-accent-compare" />
+                <h3 className="text-lg font-bold text-text-primary">Searching</h3>
               </div>
-              <h3 className="text-lg font-bold text-text-primary mb-2 flex items-center justify-between">
-                <span>Searching Algorithms</span>
-                <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all" />
-              </h3>
-              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4">
-                Trace sequential and interval halving lookups. Visualize pointer shifts, search region eliminations, and golden ratio bounds.
+              <p className="text-sm text-text-secondary leading-relaxed mb-5">
+                Sequential and interval-halving lookups. Watch pointer shifts, region eliminations, and golden-ratio bounds narrow in on a target.
               </p>
             </div>
-            <div className="pt-4 border-t border-border flex flex-wrap gap-1.5 text-[11px] text-text-muted font-medium">
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Binary</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Linear</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Jump</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Interpolation</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Exponential</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">+4 more</span>
+            <div className="flex items-center justify-between gap-3 pt-4 border-t border-border">
+              <p className="font-mono text-[11px] text-text-muted truncate">binary, linear, jump, interpolation +4</p>
+              <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0" />
             </div>
           </Link>
 
           {/* 3. Data Structures */}
-          <Link
-            href="/basic_dsa"
-            className="group relative p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-200 shadow-sm hover:shadow-md flex flex-col justify-between"
-          >
+          <Link href="/basic_dsa" className="group border-b border-r border-border p-7 flex flex-col justify-between hover:bg-surface-hover/60 transition-colors">
             <div>
-              <div className="w-12 h-12 rounded-lg bg-accent-sorted/10 text-accent-sorted flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                <Layers className="w-6 h-6" />
+              <div className="flex items-center gap-2.5 mb-3">
+                <Layers className="w-4 h-4 text-accent-sorted" />
+                <h3 className="text-lg font-bold text-text-primary">Data structures</h3>
               </div>
-              <h3 className="text-lg font-bold text-text-primary mb-2 flex items-center justify-between">
-                <span>Data Structures</span>
-                <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all" />
-              </h3>
-              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4">
-                Inspect contiguous arrays, node-pointer chains, and hash table buckets. Observe push, pop, enqueue, dequeue, and collision resolution.
+              <p className="text-sm text-text-secondary leading-relaxed mb-5">
+                Contiguous arrays, node-pointer chains, and hash buckets. Observe push, pop, enqueue, dequeue, and collision resolution directly.
               </p>
             </div>
-            <div className="pt-4 border-t border-border flex flex-wrap gap-1.5 text-[11px] text-text-muted font-medium">
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Linked List</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Stack</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Queue</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Hash Table</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Doubly Linked</span>
+            <div className="flex items-center justify-between gap-3 pt-4 border-t border-border">
+              <p className="font-mono text-[11px] text-text-muted truncate">linked list, stack, queue, hash table</p>
+              <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0" />
             </div>
           </Link>
 
           {/* 4. Graph Algorithms */}
-          <Link
-            href="/basic_dsa/graph_list_matrix"
-            className="group relative p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-200 shadow-sm hover:shadow-md flex flex-col justify-between"
-          >
+          <Link href="/basic_dsa/graph_list_matrix" className="group border-b border-r border-border p-7 flex flex-col justify-between hover:bg-surface-hover/60 transition-colors">
             <div>
-              <div className="w-12 h-12 rounded-lg bg-accent-pivot/10 text-accent-pivot flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                <Network className="w-6 h-6" />
+              <div className="flex items-center gap-2.5 mb-3">
+                <Network className="w-4 h-4 text-accent-pivot" />
+                <h3 className="text-lg font-bold text-text-primary">Graphs</h3>
               </div>
-              <h3 className="text-lg font-bold text-text-primary mb-2 flex items-center justify-between">
-                <span>Graph Algorithms</span>
-                <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all" />
-              </h3>
-              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4">
-                Interactive node placement and dragging, weighted edges, BFS, DFS, and Dijkstra shortest path with real-time relaxation tables.
+              <p className="text-sm text-text-secondary leading-relaxed mb-5">
+                Drag nodes, draw weighted edges, and run BFS, DFS, Dijkstra, Bellman-Ford, Prim and Kruskal with live relaxation tables.
               </p>
             </div>
-            <div className="pt-4 border-t border-border flex flex-wrap gap-1.5 text-[11px] text-text-muted font-medium">
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Dijkstra Shortest Path</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">BFS</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">DFS</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Interactive Drag</span>
+            <div className="flex items-center justify-between gap-3 pt-4 border-t border-border">
+              <p className="font-mono text-[11px] text-text-muted truncate">bfs, dfs, dijkstra, bellman-ford +3</p>
+              <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0" />
             </div>
           </Link>
 
           {/* 5. Tree Structures */}
-          <Link
-            href="/basic_dsa/binary_tree"
-            className="group relative p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-200 shadow-sm hover:shadow-md flex flex-col justify-between md:col-span-2 lg:col-span-2"
-          >
+          <Link href="/basic_dsa/binary_tree" className="group border-b border-r border-border p-7 flex flex-col justify-between hover:bg-surface-hover/60 transition-colors lg:col-span-2">
             <div>
-              <div className="w-12 h-12 rounded-lg bg-accent-swap/10 text-accent-swap flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-                <GitBranch className="w-6 h-6" />
+              <div className="flex items-center gap-2.5 mb-3">
+                <GitBranch className="w-4 h-4 text-accent-swap" />
+                <h3 className="text-lg font-bold text-text-primary">Trees</h3>
               </div>
-              <h3 className="text-lg font-bold text-text-primary mb-2 flex items-center justify-between">
-                <span>Hierarchical Tree Structures</span>
-                <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all" />
-              </h3>
-              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4">
-                Dynamic SVG coordinate layout mathematically guaranteeing zero subtree overlap. Experience interactive insertion, deletion with in-order successors, and multi-way balanced B-Trees.
+              <p className="text-sm text-text-secondary leading-relaxed mb-5">
+                A coordinate layout that guarantees zero subtree overlap. Insert, delete with in-order successors, and balance multi-way B-Trees.
               </p>
             </div>
-            <div className="pt-4 border-t border-border flex flex-wrap gap-1.5 text-[11px] text-text-muted font-medium">
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Binary Search Tree (BST)</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">B-Tree (Multi-way Balanced)</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">In-Order</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Pre-Order</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Post-Order</span>
-              <span className="px-2 py-0.5 rounded bg-surface border border-border">Level-Order</span>
+            <div className="flex items-center justify-between gap-3 pt-4 border-t border-border">
+              <p className="font-mono text-[11px] text-text-muted truncate">bst, avl, red-black, b-tree, in/pre/post-order</p>
+              <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0" />
             </div>
           </Link>
         </div>
@@ -429,190 +393,60 @@ export default function HomePage() {
       {/* Educational Learning Features Highlight */}
       <section className="py-20 bg-surface/50 border-t border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="max-w-2xl mb-14">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary mb-4">
-              Engineered for Deep Conceptual Learning
+              Built to be inspected, not just watched
             </h2>
-            <p className="text-sm sm:text-base text-text-secondary">
-              AlgoViz is not just an animation tool. It is an educational runtime that bridges visual intuition with code execution.
+            <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
+              AlgoViz treats each visualization as a runtime, not an animation — every frame on screen is a real, replayable program state.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="flex flex-col p-6 rounded-xl bg-card border border-border">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
-                <History className="w-5 h-5" />
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-border">
+            <div className="flex items-start gap-4 p-7 border-b border-r border-border">
+              <History className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-base font-bold text-text-primary mb-1.5">Deterministic step scrubbing</h3>
+                <p className="text-sm text-text-secondary leading-relaxed">
+                  Step backward and forward freely. A pure step-snapshot architecture rules out state races or timer drift.
+                </p>
               </div>
-              <h3 className="text-base font-bold text-text-primary mb-2">Deterministic Step Scrubbing</h3>
-              <p className="text-xs text-text-secondary leading-relaxed">
-                Step backwards and forwards seamlessly. Pure step snapshot architecture ensures no state race conditions or timer desynchronization.
-              </p>
             </div>
 
-            <div className="flex flex-col p-6 rounded-xl bg-card border border-border">
-              <div className="w-10 h-10 rounded-lg bg-accent-compare/10 text-accent-compare flex items-center justify-center mb-4">
-                <Code2 className="w-5 h-5" />
+            <div className="flex items-start gap-4 p-7 border-b border-r border-border">
+              <Code2 className="w-5 h-5 text-accent-compare shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-base font-bold text-text-primary mb-1.5">Synchronized pseudocode</h3>
+                <p className="text-sm text-text-secondary leading-relaxed">
+                  Every step lights up the exact line of pseudocode driving it, with the variables and branches it touches.
+                </p>
               </div>
-              <h3 className="text-base font-bold text-text-primary mb-2">Synchronized Pseudocode</h3>
-              <p className="text-xs text-text-secondary leading-relaxed">
-                Every visualization step illuminates the exact corresponding line in pseudocode, showing variables and branches in action.
-              </p>
             </div>
 
-            <div className="flex flex-col p-6 rounded-xl bg-card border border-border">
-              <div className="w-10 h-10 rounded-lg bg-accent-sorted/10 text-accent-sorted flex items-center justify-center mb-4">
-                <Cpu className="w-5 h-5" />
+            <div className="flex items-start gap-4 p-7 border-b border-r border-border">
+              <Cpu className="w-5 h-5 text-accent-sorted shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-base font-bold text-text-primary mb-1.5">Multi-language code</h3>
+                <p className="text-sm text-text-secondary leading-relaxed">
+                  Compare verified implementations side by side in JavaScript, Python, C++, and Java, with real syntax highlighting.
+                </p>
               </div>
-              <h3 className="text-base font-bold text-text-primary mb-2">Multi-Language Code</h3>
-              <p className="text-xs text-text-secondary leading-relaxed">
-                Compare verified, production implementations side-by-side in JavaScript, Python, C++, and Java with syntax highlighting.
-              </p>
             </div>
 
-            <div className="flex flex-col p-6 rounded-xl bg-card border border-border">
-              <div className="w-10 h-10 rounded-lg bg-accent-pivot/10 text-accent-pivot flex items-center justify-center mb-4">
-                <TrendingUp className="w-5 h-5" />
+            <div className="flex items-start gap-4 p-7 border-b border-r border-border">
+              <TrendingUp className="w-5 h-5 text-accent-pivot shrink-0 mt-0.5" />
+              <div>
+                <h3 className="text-base font-bold text-text-primary mb-1.5">Big-O and use cases</h3>
+                <p className="text-sm text-text-secondary leading-relaxed">
+                  Best, average, and worst-case time and space bounds, next to the real-world problems each algorithm solves.
+                </p>
               </div>
-              <h3 className="text-base font-bold text-text-primary mb-2">Big-O & Use Cases</h3>
-              <p className="text-xs text-text-secondary leading-relaxed">
-                Analyze best, average, and worst-case time complexities and space bounds alongside practical industry applications.
-              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Comprehensive Modern Footer */}
-      <footer className="bg-card text-text-secondary border-t border-border mt-auto pt-16 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
-            {/* Brand column */}
-            <div className="col-span-2">
-              <div className="mb-4">
-                <Logo
-                  variant="secondary"
-                  size="md"
-                  href="/"
-                  withSubtitle={true}
-                  subtitle="Algorithm Visualization Lab"
-                />
-              </div>
-              <p className="text-xs text-text-muted leading-relaxed max-w-sm mb-4">
-                An open-source interactive algorithm visualization platform built with Next.js, TypeScript, Tailwind CSS, and Vitest. Designed for engineers and students worldwide.
-              </p>
-              <div className="flex items-center gap-2 text-xs text-text-muted">
-                <CheckCircle2 className="w-3.5 h-3.5 text-accent-sorted" />
-                <span>Deterministic Step Engine 2.0</span>
-              </div>
-            </div>
-
-            {/* Categories */}
-            <div>
-              <h4 className="text-xs font-bold text-text-primary uppercase tracking-wider mb-4">
-                Categories
-              </h4>
-              <ul className="space-y-2 text-xs">
-                <li>
-                  <Link href="/sorting" className="hover:text-primary transition-colors">
-                    Sorting Algorithms
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/searching" className="hover:text-primary transition-colors">
-                    Searching Algorithms
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/basic_dsa" className="hover:text-primary transition-colors">
-                    Data Structures
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/basic_dsa/graph_list_matrix" className="hover:text-primary transition-colors">
-                    Graph Algorithms
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/basic_dsa/binary_tree" className="hover:text-primary transition-colors">
-                    Tree Structures
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Popular Visualizers */}
-            <div>
-              <h4 className="text-xs font-bold text-text-primary uppercase tracking-wider mb-4">
-                Popular Visualizers
-              </h4>
-              <ul className="space-y-2 text-xs">
-                <li>
-                  <Link href="/sorting/quicksort" className="hover:text-primary transition-colors">
-                    Quicksort
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/sorting/merge_sort" className="hover:text-primary transition-colors">
-                    Merge Sort
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/basic_dsa/graph_list_matrix" className="hover:text-primary transition-colors">
-                    Dijkstra Algorithm
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/basic_dsa/binary_tree" className="hover:text-primary transition-colors">
-                    Binary Search Tree
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/basic_dsa/hash_table" className="hover:text-primary transition-colors">
-                    Hash Table
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Resources */}
-            <div>
-              <h4 className="text-xs font-bold text-text-primary uppercase tracking-wider mb-4">
-                Resources
-              </h4>
-              <ul className="space-y-2 text-xs">
-                <li>
-                  <a
-                    href="https://github.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary transition-colors inline-flex items-center gap-1.5"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    <span>Source Code</span>
-                  </a>
-                </li>
-                <li>
-                  <Link href="/sorting" className="hover:text-primary transition-colors inline-flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>Complexity Charts</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/basic_dsa/graph_list_matrix" className="hover:text-primary transition-colors">
-                    Interactive Graphs
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Copyright bar */}
-          <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
-            <p>&copy; {new Date().getFullYear()} AlgoViz Platform. Open source developer tool.</p>
-            <p>Built with Next.js 14, TypeScript & Tailwind CSS.</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

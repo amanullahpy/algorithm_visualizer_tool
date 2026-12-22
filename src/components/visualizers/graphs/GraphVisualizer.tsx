@@ -26,6 +26,22 @@ import {
   generateDijkstraSteps,
   DijkstraState,
 } from '@/engine/algorithms/graphs/dijkstra';
+import {
+  generateTopologicalSortSteps,
+  TopoSortState,
+} from '@/engine/algorithms/graphs/topologicalSort';
+import {
+  generateKruskalSteps,
+  KruskalState,
+} from '@/engine/algorithms/graphs/kruskal';
+import {
+  generatePrimSteps,
+  PrimState,
+} from '@/engine/algorithms/graphs/prim';
+import {
+  generateBellmanFordSteps,
+  BellmanFordState,
+} from '@/engine/algorithms/graphs/bellmanFord';
 import { usePlaybackEngine } from '@/engine/playback/usePlaybackEngine';
 import { Step } from '@/engine/types';
 
@@ -71,17 +87,36 @@ export const DISCONNECTED_GRAPH: GraphData = {
   ],
 };
 
+export type GraphAlgorithmKey = 'bfs' | 'dfs' | 'dijkstra' | 'bellmanford' | 'topo' | 'kruskal' | 'prim';
+
+const ALGORITHM_LABELS: Record<GraphAlgorithmKey, string> = {
+  bfs: 'BFS',
+  dfs: 'DFS',
+  dijkstra: 'DIJKSTRA',
+  bellmanford: 'BELLMAN-FORD',
+  topo: 'TOPO SORT',
+  kruskal: 'KRUSKAL MST',
+  prim: 'PRIM MST',
+};
+
 export interface GraphVisualizerProps {
   initialGraph?: GraphData;
-  initialAlgorithm?: 'bfs' | 'dfs' | 'dijkstra';
+  initialAlgorithm?: GraphAlgorithmKey;
 }
+
+const LegendItem: React.FC<{ label: string; swatch?: string; dim?: boolean }> = ({ label, swatch, dim }) => (
+  <span className={`inline-flex items-center gap-1.5 ${dim ? 'opacity-60' : ''}`}>
+    {swatch && <span className={`inline-block w-2.5 h-2.5 rounded-full ${swatch}`} />}
+    <span>{label}</span>
+  </span>
+);
 
 export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
   initialGraph = SAMPLE_GRAPH,
   initialAlgorithm = 'dijkstra',
 }) => {
   const [graph, setGraph] = useState<GraphData>(initialGraph);
-  const [algorithm, setAlgorithm] = useState<'bfs' | 'dfs' | 'dijkstra'>(initialAlgorithm);
+  const [algorithm, setAlgorithm] = useState<GraphAlgorithmKey>(initialAlgorithm);
   const [startNode, setStartNode] = useState<string>('A');
   const [targetNode, setTargetNode] = useState<string>('F');
   const [edgeWeight, setEdgeWeight] = useState<string>('3');
@@ -103,9 +138,33 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
   });
 
   const activeStep = playback.currentStep;
-  const bfsState = algorithm === 'bfs' ? (activeStep?.state as BFSState) : null;
-  const dfsState = algorithm === 'dfs' ? (activeStep?.state as DFSState) : null;
-  const dijkstraState = algorithm === 'dijkstra' ? (activeStep?.state as DijkstraState) : null;
+  const rawState = activeStep?.state as any;
+  // usePlaybackEngine syncs `steps` via an effect, so for one render after an
+  // algorithm switch `activeStep` can still hold the PREVIOUS algorithm's step
+  // (wrong shape). Checking a shape-specific field (not just `algorithm`)
+  // keeps every derived state null until the step actually matches.
+  const bfsState = algorithm === 'bfs' && rawState?.queue !== undefined ? (rawState as BFSState) : null;
+  const dfsState = algorithm === 'dfs' && rawState?.callStack !== undefined ? (rawState as DFSState) : null;
+  const dijkstraState =
+    algorithm === 'dijkstra' && rawState?.distances !== undefined && rawState?.hasNegativeCycle === undefined
+      ? (rawState as DijkstraState)
+      : null;
+  const bellmanFordState =
+    algorithm === 'bellmanford' && rawState?.hasNegativeCycle !== undefined ? (rawState as BellmanFordState) : null;
+  const topoState = algorithm === 'topo' && rawState?.inDegree !== undefined ? (rawState as TopoSortState) : null;
+  const kruskalState =
+    algorithm === 'kruskal' && rawState?.sortedEdges !== undefined ? (rawState as KruskalState) : null;
+  const primState =
+    algorithm === 'prim' && rawState?.frontierEdges !== undefined ? (rawState as PrimState) : null;
+
+  // Switching algorithms must clear any in-flight steps: a stale step's state
+  // object has a different shape (e.g. a Topo Sort state has no `mstEdges`),
+  // and rendering it under the newly selected algorithm would crash.
+  const handleSwitchAlgorithm = (next: GraphAlgorithmKey) => {
+    playback.reset();
+    setSteps([]);
+    setAlgorithm(next);
+  };
 
   // Run selected algorithm
   const handleRunAlgorithm = () => {
@@ -117,6 +176,18 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
       setSteps(generated);
     } else if (algorithm === 'dijkstra') {
       const generated = generateDijkstraSteps(graph, startNode, targetNode);
+      setSteps(generated);
+    } else if (algorithm === 'bellmanford') {
+      const generated = generateBellmanFordSteps(graph, startNode, targetNode);
+      setSteps(generated);
+    } else if (algorithm === 'topo') {
+      const generated = generateTopologicalSortSteps(graph);
+      setSteps(generated);
+    } else if (algorithm === 'kruskal') {
+      const generated = generateKruskalSteps(graph);
+      setSteps(generated);
+    } else if (algorithm === 'prim') {
+      const generated = generatePrimSteps(graph, startNode);
       setSteps(generated);
     }
   };
@@ -197,24 +268,29 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
     }));
   };
 
+  const runAlgorithmOn = (targetGraph: GraphData, start: string, target: string) => {
+    if (algorithm === 'bfs') return generateBFSSteps(targetGraph, start);
+    if (algorithm === 'dfs') return generateDFSSteps(targetGraph, start);
+    if (algorithm === 'dijkstra') return generateDijkstraSteps(targetGraph, start, target);
+    if (algorithm === 'bellmanford') return generateBellmanFordSteps(targetGraph, start, target);
+    if (algorithm === 'topo') return generateTopologicalSortSteps(targetGraph);
+    if (algorithm === 'kruskal') return generateKruskalSteps(targetGraph);
+    return generatePrimSteps(targetGraph, start);
+  };
+
   const handleReset = () => {
     playback.reset();
     setGraph(initialGraph);
-    setSteps(generateDijkstraSteps(initialGraph, startNode, targetNode));
+    setSteps(runAlgorithmOn(initialGraph, startNode, targetNode));
   };
 
   const handleLoadPreset = (preset: 'sample' | 'disconnected') => {
     const chosen = preset === 'sample' ? SAMPLE_GRAPH : DISCONNECTED_GRAPH;
+    const lastNodeId = chosen.nodes[chosen.nodes.length - 1].id;
     setGraph(chosen);
     setStartNode('A');
-    setTargetNode(chosen.nodes[chosen.nodes.length - 1].id);
-    if (algorithm === 'dijkstra') {
-      setSteps(generateDijkstraSteps(chosen, 'A', chosen.nodes[chosen.nodes.length - 1].id));
-    } else if (algorithm === 'bfs') {
-      setSteps(generateBFSSteps(chosen, 'A'));
-    } else {
-      setSteps(generateDFSSteps(chosen, 'A'));
-    }
+    setTargetNode(lastNodeId);
+    setSteps(runAlgorithmOn(chosen, 'A', lastNodeId));
   };
 
   return (
@@ -228,16 +304,16 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
           <div>
             <h2 className="text-lg font-bold tracking-tight">Interactive Graph Visualizer</h2>
             <p className="text-xs text-text-secondary">
-              Directed/undirected weighted graphs with interactive node placement, dragging & live path finding
+              Directed/undirected weighted graphs with interactive node placement, dragging, shortest paths, topological ordering & minimum spanning trees
             </p>
           </div>
         </div>
 
         {/* Algorithm Tabs */}
-        <div className="flex items-center bg-surface border border-border rounded-lg p-1 text-xs">
+        <div className="flex flex-wrap items-center gap-y-1 bg-surface border border-border rounded-lg p-1 text-xs">
           <button
             type="button"
-            onClick={() => setAlgorithm('bfs')}
+            onClick={() => handleSwitchAlgorithm('bfs')}
             className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
               algorithm === 'bfs'
                 ? 'bg-primary text-primary-foreground shadow-sm'
@@ -248,7 +324,7 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => setAlgorithm('dfs')}
+            onClick={() => handleSwitchAlgorithm('dfs')}
             className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
               algorithm === 'dfs'
                 ? 'bg-primary text-primary-foreground shadow-sm'
@@ -259,7 +335,7 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => setAlgorithm('dijkstra')}
+            onClick={() => handleSwitchAlgorithm('dijkstra')}
             className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
               algorithm === 'dijkstra'
                 ? 'bg-primary text-primary-foreground shadow-sm'
@@ -268,30 +344,76 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
           >
             Dijkstra
           </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchAlgorithm('bellmanford')}
+            className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              algorithm === 'bellmanford'
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            Bellman-Ford
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchAlgorithm('topo')}
+            className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              algorithm === 'topo'
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            Topo Sort
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchAlgorithm('kruskal')}
+            className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              algorithm === 'kruskal'
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            Kruskal MST
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchAlgorithm('prim')}
+            className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              algorithm === 'prim'
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            Prim MST
+          </button>
         </div>
       </div>
 
       {/* Configuration & Action Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 my-4 p-3 bg-surface rounded-lg border border-border text-xs">
         <div className="flex flex-wrap items-center gap-3">
-          {/* Start Node Selector */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-text-secondary font-medium">Start:</span>
-            <select
-              value={startNode}
-              onChange={e => setStartNode(e.target.value)}
-              className="px-2.5 py-1.5 rounded bg-background border border-border font-medium text-text-primary"
-            >
-              {graph.nodes.map(n => (
-                <option key={n.id} value={n.id}>
-                  Node {n.label}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/* Start Node Selector (not needed for whole-graph algorithms) */}
+          {algorithm !== 'topo' && algorithm !== 'kruskal' && (
+            <div className="flex items-center gap-1.5">
+              <span className="text-text-secondary font-medium">Start:</span>
+              <select
+                value={startNode}
+                onChange={e => setStartNode(e.target.value)}
+                className="px-2.5 py-1.5 rounded bg-background border border-border font-medium text-text-primary"
+              >
+                {graph.nodes.map(n => (
+                  <option key={n.id} value={n.id}>
+                    Node {n.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
-          {/* Target Node Selector for Dijkstra */}
-          {algorithm === 'dijkstra' && (
+          {/* Target Node Selector for Dijkstra & Bellman-Ford */}
+          {(algorithm === 'dijkstra' || algorithm === 'bellmanford') && (
             <div className="flex items-center gap-1.5">
               <span className="text-text-secondary font-medium">Target:</span>
               <select
@@ -314,7 +436,7 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary text-primary-foreground hover:bg-primary/90 font-medium transition shadow-sm"
           >
             <Play className="w-3.5 h-3.5" />
-            Compute {algorithm.toUpperCase()}
+            Compute {ALGORITHM_LABELS[algorithm]}
           </button>
         </div>
 
@@ -457,16 +579,16 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
                 ((activeStep?.state as any).activeEdge.source === edge.source &&
                   (activeStep?.state as any).activeEdge.target === edge.target);
 
-              // Check if in Dijkstra shortest path
+              // Check if in Dijkstra / Bellman-Ford shortest path
+              const shortestPath = dijkstraState?.shortestPath ?? bellmanFordState?.shortestPath ?? [];
               let isInShortestPath = false;
-              if (dijkstraState && dijkstraState.shortestPath.length > 1) {
-                for (let i = 0; i < dijkstraState.shortestPath.length - 1; i++) {
+              if (shortestPath.length > 1) {
+                for (let i = 0; i < shortestPath.length - 1; i++) {
                   if (
-                    (dijkstraState.shortestPath[i] === edge.source &&
-                      dijkstraState.shortestPath[i + 1] === edge.target) ||
+                    (shortestPath[i] === edge.source && shortestPath[i + 1] === edge.target) ||
                     (!graph.directed &&
-                      dijkstraState.shortestPath[i] === edge.target &&
-                      dijkstraState.shortestPath[i + 1] === edge.source)
+                      shortestPath[i] === edge.target &&
+                      shortestPath[i + 1] === edge.source)
                   ) {
                     isInShortestPath = true;
                     break;
@@ -474,11 +596,23 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
                 }
               }
 
+              // Kruskal / Prim MST / rejected edge membership
+              const isMstEdge = !!(kruskalState?.mstEdges ?? primState?.mstEdges)?.some(e => e.id === edge.id);
+              const isRejectedEdge = !!(kruskalState?.rejectedEdges ?? primState?.rejectedEdges)?.some(
+                e => e.id === edge.id
+              );
+
+              // Topological sort: edge already resolved (removed) during processing
+              const isResolvedTopoEdge = !!topoState?.resolvedEdges?.some(
+                e => e.source === edge.source && e.target === edge.target
+              );
+
               let strokeColor = 'var(--border)';
               let strokeWidth = 2;
+              let strokeOpacity = 1;
               let markerEnd = graph.directed ? 'url(#arrowhead-normal)' : undefined;
 
-              if (isInShortestPath) {
+              if (isInShortestPath || isMstEdge) {
                 strokeColor = 'var(--accent-sorted)';
                 strokeWidth = 4;
                 markerEnd = graph.directed ? 'url(#arrowhead-shortest)' : undefined;
@@ -486,6 +620,13 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
                 strokeColor = 'var(--primary)';
                 strokeWidth = 3.5;
                 markerEnd = graph.directed ? 'url(#arrowhead-active)' : undefined;
+              } else if (isRejectedEdge) {
+                strokeColor = 'var(--accent-compare)';
+                strokeWidth = 2;
+                strokeOpacity = 0.35;
+              } else if (isResolvedTopoEdge) {
+                strokeColor = 'var(--border)';
+                strokeOpacity = 0.3;
               }
 
               const midX = (srcNode.x + tgtNode.x) / 2;
@@ -500,6 +641,7 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
                     y2={tgtNode.y}
                     stroke={strokeColor}
                     strokeWidth={strokeWidth}
+                    strokeOpacity={strokeOpacity}
                     markerEnd={markerEnd}
                     className="transition-colors duration-200"
                   />
@@ -538,10 +680,13 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
               const isTarget = node.id === targetNode;
 
               const activeNodeId = (activeStep?.state as any)?.currentNode;
-              const isActive = activeNodeId === node.id;
+              const isActive = algorithm !== 'kruskal' && activeNodeId === node.id;
 
               const visitedNodes: string[] = (activeStep?.state as any)?.visitedNodes ?? [];
               const isVisited = visitedNodes.includes(node.id);
+
+              const topoOrderIndex = topoState?.order?.indexOf(node.id);
+              const isInTopoOrder = topoState ? (topoOrderIndex ?? -1) >= 0 : false;
 
               let fillColor = 'var(--surface)';
               let strokeColor = 'var(--border)';
@@ -551,6 +696,10 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
                 fillColor = 'var(--primary)';
                 strokeColor = 'var(--primary)';
                 textColor = 'var(--primary-foreground)';
+              } else if (isInTopoOrder) {
+                fillColor = 'var(--surface-hover)';
+                strokeColor = 'var(--accent-sorted)';
+                textColor = 'var(--text-primary)';
               } else if (isVisited) {
                 fillColor = 'var(--surface-hover)';
                 strokeColor = 'var(--accent-sorted)';
@@ -583,6 +732,20 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
                   >
                     {node.label}
                   </text>
+                  {isInTopoOrder && (
+                    <g transform={`translate(${node.x + 16}, ${node.y - 16})`} pointerEvents="none">
+                      <circle r="9" fill="var(--accent-sorted)" />
+                      <text
+                        textAnchor="middle"
+                        dy="3.5"
+                        fontSize="10"
+                        fontWeight="bold"
+                        fill="var(--background)"
+                      >
+                        {(topoOrderIndex ?? 0) + 1}
+                      </text>
+                    </g>
+                  )}
                 </g>
               );
             })}
@@ -596,9 +759,17 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
             <span>
               {algorithm === 'dijkstra'
                 ? 'Distance Table'
+                : algorithm === 'bellmanford'
+                ? 'Distance Table (Bellman-Ford)'
                 : algorithm === 'bfs'
                 ? 'BFS Queue & Levels'
-                : 'DFS Call Stack'}
+                : algorithm === 'dfs'
+                ? 'DFS Call Stack'
+                : algorithm === 'topo'
+                ? 'In-Degree & Order'
+                : algorithm === 'kruskal'
+                ? 'Sorted Edges & MST'
+                : 'Frontier Edges & MST'}
             </span>
           </div>
 
@@ -661,6 +832,67 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
                 <div className="mt-2 p-2 rounded bg-accent-sorted/15 border border-accent-sorted text-accent-sorted text-[11px] font-semibold">
                   Path: {dijkstraState.shortestPath.join(' ➔ ')} (Cost:{' '}
                   {dijkstraState.distances ? dijkstraState.distances[targetNode] : 0})
+                </div>
+              )}
+            </div>
+          )}
+
+          {algorithm === 'bellmanford' && bellmanFordState && (
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between px-2 py-1.5 rounded bg-background border border-border text-[11px]">
+                <span className="font-semibold text-text-secondary">Pass:</span>
+                <span className="font-mono font-bold text-text-primary">
+                  {bellmanFordState.iteration} / {bellmanFordState.maxIterations}
+                </span>
+              </div>
+
+              <table className="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr className="border-b border-border text-text-secondary">
+                    <th className="py-1">Node</th>
+                    <th className="py-1">Dist</th>
+                    <th className="py-1">Prev</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {graph.nodes.map(n => {
+                    const dist = bellmanFordState.distances ? bellmanFordState.distances[n.id] : Infinity;
+                    const prev = bellmanFordState.previous ? bellmanFordState.previous[n.id] : null;
+                    const isCur = bellmanFordState.currentNode === n.id;
+                    const isNegativeCycle = bellmanFordState.negativeCycleNodes?.includes(n.id) ?? false;
+
+                    return (
+                      <tr
+                        key={n.id}
+                        className={`border-b border-border/40 ${
+                          isNegativeCycle
+                            ? 'text-accent-compare font-bold'
+                            : isCur
+                            ? 'bg-primary/20 font-bold'
+                            : dist !== Infinity
+                            ? 'text-accent-sorted'
+                            : ''
+                        }`}
+                      >
+                        <td className="py-1">{n.label}</td>
+                        <td className="py-1">{dist === Infinity ? '∞' : dist}</td>
+                        <td className="py-1">{prev ?? '-'}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+
+              {bellmanFordState.hasNegativeCycle && (
+                <div className="mt-2 p-2 rounded bg-accent-compare/15 border border-accent-compare text-accent-compare text-[11px] font-semibold">
+                  Negative-weight cycle detected at: [{bellmanFordState.negativeCycleNodes.join(', ')}]. No stable shortest path exists.
+                </div>
+              )}
+
+              {!bellmanFordState.hasNegativeCycle && (bellmanFordState.shortestPath?.length ?? 0) > 0 && (
+                <div className="mt-2 p-2 rounded bg-accent-sorted/15 border border-accent-sorted text-accent-sorted text-[11px] font-semibold">
+                  Path: {bellmanFordState.shortestPath.join(' ➔ ')} (Cost:{' '}
+                  {bellmanFordState.distances ? bellmanFordState.distances[targetNode] : 0})
                 </div>
               )}
             </div>
@@ -734,7 +966,219 @@ export const GraphVisualizer: React.FC<GraphVisualizerProps> = ({
               </div>
             </div>
           )}
+
+          {algorithm === 'topo' && topoState && (
+            <div className="flex flex-col gap-2">
+              <table className="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr className="border-b border-border text-text-secondary">
+                    <th className="py-1">Node</th>
+                    <th className="py-1">In-Degree</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {graph.nodes.map(n => {
+                    const isResolved = topoState.order.includes(n.id);
+                    const isCur = topoState.currentNode === n.id;
+                    return (
+                      <tr
+                        key={n.id}
+                        className={`border-b border-border/40 ${
+                          isCur ? 'bg-primary/20 font-bold' : isResolved ? 'text-accent-sorted' : ''
+                        }`}
+                      >
+                        <td className="py-1">{n.label}</td>
+                        <td className="py-1">{topoState.inDegree[n.id] ?? 0}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+
+              <div className="mt-2 pt-2 border-t border-border">
+                <span className="font-semibold text-text-secondary">Zero In-Degree Queue:</span>
+                <div className="flex flex-wrap gap-1 mt-1">
+                  {(topoState.queue?.length ?? 0) === 0 ? (
+                    <span className="text-text-secondary italic">Empty</span>
+                  ) : (
+                    topoState.queue.map((nodeId, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2 py-1 rounded bg-primary text-primary-foreground font-bold font-mono text-xs"
+                      >
+                        {nodeId}
+                      </span>
+                    ))
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-2 pt-2 border-t border-border">
+                <span className="font-semibold text-text-secondary">Topological Order:</span>
+                <p className="mt-1 font-mono text-primary font-bold text-xs">
+                  {topoState.order.length > 0 ? topoState.order.join(' ➔ ') : '—'}
+                </p>
+              </div>
+
+              {topoState.hasCycle && topoState.order.length < graph.nodes.length && (
+                <div className="mt-2 p-2 rounded bg-accent-compare/15 border border-accent-compare text-accent-compare text-[11px] font-semibold">
+                  Cycle detected — no valid topological order exists.
+                </div>
+              )}
+            </div>
+          )}
+
+          {algorithm === 'kruskal' && kruskalState && (
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between px-2 py-1.5 rounded bg-background border border-border text-[11px]">
+                <span className="font-semibold text-text-secondary">MST Weight:</span>
+                <span className="font-mono font-bold text-accent-sorted">{kruskalState.totalWeight}</span>
+              </div>
+              <div className="flex items-center justify-between px-2 py-1.5 rounded bg-background border border-border text-[11px]">
+                <span className="font-semibold text-text-secondary">Components Remaining:</span>
+                <span className="font-mono font-bold text-text-primary">{kruskalState.componentsRemaining}</span>
+              </div>
+
+              <div className="mt-1">
+                <span className="font-semibold text-text-secondary">Sorted Edge Queue:</span>
+                <div className="flex flex-col gap-1 mt-1 max-h-32 overflow-y-auto pr-1">
+                  {kruskalState.sortedEdges.map((e, idx) => {
+                    const isAccepted = kruskalState.mstEdges.some(m => m.id === e.id);
+                    const isRejected = kruskalState.rejectedEdges.some(m => m.id === e.id);
+                    const isCurrent = idx === kruskalState.currentEdgeIndex;
+                    return (
+                      <div
+                        key={e.id}
+                        className={`flex items-center justify-between px-1.5 py-0.5 rounded font-mono text-[10px] ${
+                          isCurrent
+                            ? 'bg-primary/20 text-primary font-bold'
+                            : isAccepted
+                            ? 'text-accent-sorted'
+                            : isRejected
+                            ? 'text-accent-compare line-through opacity-60'
+                            : 'text-text-secondary'
+                        }`}
+                      >
+                        <span>{e.source}-{e.target}</span>
+                        <span>w={e.weight ?? 1}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {kruskalState.componentsRemaining === 1 && (
+                <div className="mt-2 p-2 rounded bg-accent-sorted/15 border border-accent-sorted text-accent-sorted text-[11px] font-semibold">
+                  MST complete: {kruskalState.mstEdges.length} edges, total weight {kruskalState.totalWeight}.
+                </div>
+              )}
+            </div>
+          )}
+
+          {algorithm === 'prim' && primState && (
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between px-2 py-1.5 rounded bg-background border border-border text-[11px]">
+                <span className="font-semibold text-text-secondary">MST Weight:</span>
+                <span className="font-mono font-bold text-accent-sorted">{primState.totalWeight}</span>
+              </div>
+              <div className="flex items-center justify-between px-2 py-1.5 rounded bg-background border border-border text-[11px]">
+                <span className="font-semibold text-text-secondary">Vertices in Tree:</span>
+                <span className="font-mono font-bold text-text-primary">
+                  {primState.visitedNodes.length} / {graph.nodes.length}
+                </span>
+              </div>
+
+              <div className="mt-1">
+                <span className="font-semibold text-text-secondary">Frontier (cheapest first):</span>
+                <div className="flex flex-col gap-1 mt-1 max-h-32 overflow-y-auto pr-1">
+                  {[...primState.frontierEdges]
+                    .sort((a, b) => (a.weight ?? 1) - (b.weight ?? 1))
+                    .map((e, idx) => (
+                      <div
+                        key={`${e.id}-${idx}`}
+                        className={`flex items-center justify-between px-1.5 py-0.5 rounded font-mono text-[10px] ${
+                          primState.activeEdge?.id === e.id ? 'bg-primary/20 text-primary font-bold' : 'text-text-secondary'
+                        }`}
+                      >
+                        <span>{e.source}-{e.target}</span>
+                        <span>w={e.weight ?? 1}</span>
+                      </div>
+                    ))}
+                  {primState.frontierEdges.length === 0 && (
+                    <span className="text-text-secondary italic text-[10px]">Empty</span>
+                  )}
+                </div>
+              </div>
+
+              {primState.rejectedEdges.length > 0 && (
+                <div className="mt-1">
+                  <span className="font-semibold text-text-secondary">Rejected (stale):</span>
+                  <div className="flex flex-wrap gap-1 mt-1">
+                    {primState.rejectedEdges.map((e, idx) => (
+                      <span
+                        key={`${e.id}-${idx}`}
+                        className="px-1.5 py-0.5 rounded font-mono text-[10px] text-accent-compare line-through opacity-60"
+                      >
+                        {e.source}-{e.target}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {primState.visitedNodes.length === graph.nodes.length && (
+                <div className="mt-2 p-2 rounded bg-accent-sorted/15 border border-accent-sorted text-accent-sorted text-[11px] font-semibold">
+                  MST complete: {primState.mstEdges.length} edges, total weight {primState.totalWeight}.
+                </div>
+              )}
+            </div>
+          )}
         </div>
+      </div>
+
+      {/* Legend: explains the canvas color-coding for the active algorithm */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-3 py-2 mt-1 rounded-lg bg-surface/50 border border-border/70 text-[11px] text-text-secondary">
+        {algorithm === 'dijkstra' && (
+          <>
+            <LegendItem swatch="bg-primary" label="Currently relaxing" />
+            <LegendItem swatch="bg-accent-sorted" label="Shortest path" />
+            <LegendItem swatch="bg-surface-hover border border-accent-sorted" label="Visited" />
+          </>
+        )}
+        {algorithm === 'bellmanford' && (
+          <>
+            <LegendItem swatch="bg-primary" label="Relaxing from this node" />
+            <LegendItem swatch="bg-accent-sorted" label="Shortest path" />
+            <LegendItem label="Tolerates negative weights; detects negative cycles" />
+          </>
+        )}
+        {(algorithm === 'bfs' || algorithm === 'dfs') && (
+          <>
+            <LegendItem swatch="bg-primary" label="Current node" />
+            <LegendItem swatch="bg-surface-hover border border-accent-sorted" label="Visited" />
+          </>
+        )}
+        {algorithm === 'topo' && (
+          <>
+            <LegendItem swatch="bg-primary" label="Current node" />
+            <LegendItem swatch="bg-accent-sorted" label="Added to order (numbered)" />
+            <LegendItem label="Faded edge = resolved" dim />
+          </>
+        )}
+        {algorithm === 'kruskal' && (
+          <>
+            <LegendItem swatch="bg-accent-sorted" label="Accepted into MST" />
+            <LegendItem swatch="bg-primary" label="Currently inspecting" />
+            <LegendItem swatch="bg-accent-compare" label="Rejected (forms a cycle)" dim />
+          </>
+        )}
+        {algorithm === 'prim' && (
+          <>
+            <LegendItem swatch="bg-accent-sorted" label="Accepted into MST" />
+            <LegendItem swatch="bg-primary" label="Newest tree vertex" />
+            <LegendItem swatch="bg-accent-compare" label="Rejected (stale frontier edge)" dim />
+          </>
+        )}
       </div>
 
       {/* Narrative Explanation Banner */}

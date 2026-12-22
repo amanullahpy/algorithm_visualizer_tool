@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePathname } from 'next/navigation';
 import { FiMenu, FiX, FiHome, FiChevronDown, FiSun, FiMoon } from 'react-icons/fi';
 import { FaSort, FaSearch, FaTable } from 'react-icons/fa';
 import dynamic from 'next/dynamic';
@@ -20,6 +21,7 @@ const Navbar = () => {
     const [openCategory, setOpenCategory] = useState(null);
     const [theme, setTheme] = useState('light');
     const drawerRef = useRef(null);
+    const pathname = usePathname();
 
     // Global keyboard shortcut Ctrl+K / Cmd+K listener
     useEffect(() => {
@@ -176,12 +178,12 @@ const Navbar = () => {
         },
     ];
 
-    // Menu items
+    // Menu items — slug is the path shown in the nav, independent of the real route
     const menuItems = [
-        { name: 'Home', icon: <FiHome />, link: '/' },
-        { name: 'Sorting', icon: <FaSort />, link: '/sorting' },
-        { name: 'Searching', icon: <FaSearch />, link: '/searching' },
-        { name: 'Data Structures', icon: <FaTable />, link: '/basic_dsa' },
+        { name: 'Home', slug: '', icon: <FiHome />, link: '/' },
+        { name: 'Sorting', slug: 'sorting', icon: <FaSort />, link: '/sorting' },
+        { name: 'Searching', slug: 'searching', icon: <FaSearch />, link: '/searching' },
+        { name: 'Data Structures', slug: 'data-structures', icon: <FaTable />, link: '/basic_dsa' },
     ];
 
     return (
@@ -204,17 +206,26 @@ const Navbar = () => {
                         <Logo variant="primary" size="md" href="/" withSubtitle={false} />
                     </motion.div>
 
-                    {/* Desktop Navigation Links */}
-                    <nav className="hidden lg:flex items-center gap-8" aria-label="Main Navigation">
-                        {menuItems.map((item, index) => (
-                            <Link
-                                key={index}
-                                href={item.link}
-                                className="text-xs font-semibold text-text-secondary hover:text-primary transition-colors duration-150"
-                            >
-                                {item.name}
-                            </Link>
-                        ))}
+                    {/* Desktop Navigation Links — rendered as the route itself, not a label */}
+                    <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+                        {menuItems.map((item, index) => {
+                            const isActive = item.link === '/' ? pathname === '/' : pathname?.startsWith(item.link);
+                            return (
+                                <Link
+                                    key={index}
+                                    href={item.link}
+                                    className={`relative px-3 py-2 font-mono text-[13px] transition-colors duration-150 ${
+                                        isActive ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
+                                    }`}
+                                >
+                                    <span className="text-text-muted">/</span>
+                                    {item.slug}
+                                    {isActive && (
+                                        <span className="absolute left-3 right-3 -bottom-px h-px bg-primary" />
+                                    )}
+                                </Link>
+                            );
+                        })}
                     </nav>
 
                     {/* Right action controls */}
@@ -256,9 +267,9 @@ const Navbar = () => {
 
                         <Link
                             href="/sorting"
-                            className="hidden sm:inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-semibold px-4 py-2 rounded-md transition-colors duration-150 shadow-sm"
+                            className="hidden sm:inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-semibold px-4 py-2 rounded-full transition-colors duration-150 shadow-sm"
                         >
-                            Explore Visualizers
+                            Explore visualizers
                         </Link>
                         
                         <button
@@ -330,7 +341,7 @@ const Navbar = () => {
 
                                 {/* Algorithms Drawer Catalog */}
                                 <div className="pt-3 border-t border-border">
-                                    <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-muted mb-3">Algorithms Catalog</h3>
+                                    <h3 className="text-xs font-semibold text-text-primary mb-3">Browse all algorithms</h3>
                                     <div className="space-y-2">
                                         {categories.map((category, catIndex) => (
                                             <div key={catIndex}>

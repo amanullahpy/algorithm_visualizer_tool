@@ -19,13 +19,13 @@ import {
 export default function GraphsCategoryPage() {
   const graphAlgorithms = [
     {
-      name: 'Interactive Graph Workbench (BFS, DFS, Dijkstra)',
+      name: 'Interactive Graph Workbench (BFS, DFS, Dijkstra, Bellman-Ford, Topo Sort, Prim & Kruskal MST)',
       path: '/basic_dsa/graph_list_matrix',
       tag: 'Interactive 2D',
       tagColor: 'text-primary bg-primary/10 border-primary/20',
-      description: 'Fully interactive graph workspace supporting node creation, drag-and-drop coordinate positioning, directed/undirected edges, edge weight assignment, adjacency matrix/list inspection, and step-by-step BFS, DFS, and Dijkstra shortest path finding with edge relaxation.',
-      useCase: 'Shortest path routing, social graph modeling, and network topology analysis.',
-      complexity: { bfs: 'O(V + E)', dfs: 'O(V + E)', dijkstra: 'O((V + E) log V)', space: 'O(V + E)' },
+      description: 'Fully interactive graph workspace supporting node creation, drag-and-drop coordinate positioning, directed/undirected weighted edges, adjacency matrix/list inspection, and step-by-step BFS, DFS, Dijkstra, Bellman-Ford shortest path (negative weights & cycle detection), Kahn\'s Topological Sort, and Prim\'s/Kruskal\'s Minimum Spanning Tree.',
+      useCase: 'Shortest path routing, build-order scheduling, network design, and social graph modeling.',
+      complexity: { bfs: 'O(V + E)', dfs: 'O(V + E)', dijkstra: 'O((V + E) log V)', bellmanFord: 'O(V * E)', topo: 'O(V + E)', prim: 'O(E log V)', kruskal: 'O(E log E)', space: 'O(V + E)' },
     },
     {
       name: 'Breadth-First Search (BFS)',
@@ -70,7 +70,7 @@ export default function GraphsCategoryPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed mb-8">
-            Interact with dynamic node positioning, weighted edge relaxation, Dijkstra shortest-path calculations, and animated BFS/DFS graph traversals.
+            Interact with dynamic node positioning, weighted edge relaxation, Dijkstra and Bellman-Ford shortest-path calculations, Kahn&apos;s topological ordering, Prim&apos;s and Kruskal&apos;s minimum spanning trees, and animated BFS/DFS graph traversals.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3">

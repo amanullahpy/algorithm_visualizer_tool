@@ -187,15 +187,17 @@ export const StackVisualizer: React.FC<StackVisualizerProps> = ({
                     className={`relative flex items-center justify-between w-full h-10 px-4 rounded-lg border-2 transition-all duration-300 ${itemStyle}`}
                   >
                     <span className="font-mono text-xs text-text-secondary">[{idx}]</span>
-                    <span className="text-base font-black tracking-tight">{item.value}</span>
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-base font-black tracking-tight">{item.value}</span>
 
-                    {/* Top Pointer Arrow Indicator */}
-                    {isTop && (
-                      <div className="absolute -right-28 sm:-right-32 flex items-center gap-1 text-primary text-xs font-bold animate-pulse">
-                        <ArrowLeft className="w-5 h-5 stroke-[2.5]" />
-                        <span>TOP ({idx})</span>
-                      </div>
-                    )}
+                      {/* Top Pointer Indicator (inline so it never overflows the viewport) */}
+                      {isTop && (
+                        <span className="flex items-center gap-1 text-primary text-[10px] sm:text-xs font-bold whitespace-nowrap shrink-0 animate-pulse">
+                          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
+                          TOP
+                        </span>
+                      )}
+                    </div>
                   </div>
                 );
               })

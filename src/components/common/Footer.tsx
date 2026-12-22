@@ -3,136 +3,87 @@
 import React from 'react';
 import Link from 'next/link';
 import { Logo } from '@/components/brand';
-import { Github, CheckCircle2 } from 'lucide-react';
+import { Github } from 'lucide-react';
+
+type Route = { path: string; label: string };
+
+const ROUTE_GROUPS: { heading: string; routes: Route[] }[] = [
+  {
+    heading: 'Browse',
+    routes: [
+      { path: '/sorting', label: 'Sorting' },
+      { path: '/searching', label: 'Searching' },
+      { path: '/basic_dsa', label: 'Data structures' },
+      { path: '/graphs', label: 'Graphs' },
+      { path: '/trees', label: 'Trees' },
+    ],
+  },
+  {
+    heading: 'Frequently opened',
+    routes: [
+      { path: '/sorting/quicksort', label: 'Quicksort' },
+      { path: '/sorting/merge_sort', label: 'Merge sort' },
+      { path: '/basic_dsa/graph_list_matrix', label: 'Dijkstra + Bellman-Ford' },
+      { path: '/basic_dsa/binary_tree', label: 'Binary search tree' },
+      { path: '/trees/avl_tree', label: 'AVL rotations' },
+    ],
+  },
+];
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-card text-text-secondary border-t border-border mt-auto pt-16 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+    <footer className="bg-card text-text-secondary border-t border-border mt-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-12 lg:gap-20">
           {/* Brand column */}
-          <div className="col-span-2">
-            <div className="mb-4">
-              <Logo
-                variant="secondary"
-                size="md"
-                href="/"
-                withSubtitle={true}
-                subtitle="Algorithm Visualization Lab"
-              />
-            </div>
-            <p className="text-xs text-text-muted leading-relaxed max-w-sm mb-4">
-              An interactive educational platform to visualize, learn, and understand algorithms and data structures. Built with Next.js, TypeScript, and Tailwind CSS.
+          <div className="max-w-sm">
+            <Logo variant="secondary" size="md" href="/" withSubtitle={false} />
+            <p className="text-xs text-text-muted leading-relaxed mt-4">
+              Every run is a deterministic sequence of steps — the same input always
+              produces the same trace, so you can step backward as freely as forward.
             </p>
-            <div className="flex items-center gap-2 text-xs text-text-muted">
-              <CheckCircle2 className="w-3.5 h-3.5 text-accent-sorted text-emerald-500" />
-              <span>Deterministic Step Engine 2.0</span>
-            </div>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 mt-5 text-xs text-text-muted hover:text-primary transition-colors"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>Read the source</span>
+            </a>
           </div>
 
-          {/* Categories */}
-          <div>
-            <h4 className="text-xs font-bold text-text-primary uppercase tracking-wider mb-4">
-              Categories
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <Link href="/sorting" className="hover:text-primary transition-colors">
-                  Sorting Algorithms
-                </Link>
-              </li>
-              <li>
-                <Link href="/searching" className="hover:text-primary transition-colors">
-                  Searching Algorithms
-                </Link>
-              </li>
-              <li>
-                <Link href="/basic_dsa" className="hover:text-primary transition-colors">
-                  Data Structures
-                </Link>
-              </li>
-              <li>
-                <Link href="/graphs" className="hover:text-primary transition-colors">
-                  Graph Algorithms
-                </Link>
-              </li>
-              <li>
-                <Link href="/trees" className="hover:text-primary transition-colors">
-                  Tree Hierarchies
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Popular Visualizers */}
-          <div>
-            <h4 className="text-xs font-bold text-text-primary uppercase tracking-wider mb-4">
-              Popular Tools
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <Link href="/sorting/quicksort" className="hover:text-primary transition-colors">
-                  Quicksort
-                </Link>
-              </li>
-              <li>
-                <Link href="/sorting/merge_sort" className="hover:text-primary transition-colors">
-                  Merge Sort
-                </Link>
-              </li>
-              <li>
-                <Link href="/basic_dsa/graph_list_matrix" className="hover:text-primary transition-colors">
-                  Dijkstra Shortest Path
-                </Link>
-              </li>
-              <li>
-                <Link href="/basic_dsa/binary_tree" className="hover:text-primary transition-colors">
-                  Binary Search Tree
-                </Link>
-              </li>
-              <li>
-                <Link href="/trees/avl_tree" className="hover:text-primary transition-colors">
-                  AVL Tree Rotations
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h4 className="text-xs font-bold text-text-primary uppercase tracking-wider mb-4">
-              Resources
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-primary transition-colors inline-flex items-center gap-1.5"
-                >
-                  <Github className="w-3.5 h-3.5" />
-                  <span>GitHub Repository</span>
-                </a>
-              </li>
-              <li>
-                <Link href="/sorting" className="hover:text-primary transition-colors">
-                  Complexity Cheat Sheets
-                </Link>
-              </li>
-              <li>
-                <Link href="/basic_dsa/graph_list_matrix" className="hover:text-primary transition-colors">
-                  Interactive Graph Lab
-                </Link>
-              </li>
-            </ul>
+          {/* Route directory, rendered like a file listing */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-14 gap-y-10">
+            {ROUTE_GROUPS.map((group) => (
+              <nav key={group.heading} aria-label={group.heading}>
+                <h3 className="text-xs font-semibold text-text-primary mb-3">{group.heading}</h3>
+                <ul>
+                  {group.routes.map((route) => (
+                    <li key={route.path}>
+                      <Link
+                        href={route.path}
+                        className="group flex flex-wrap items-baseline gap-x-3 py-1 text-xs"
+                      >
+                        <span className="font-mono text-text-muted group-hover:text-primary transition-colors">
+                          {route.path}
+                        </span>
+                        <span className="text-text-secondary group-hover:text-text-primary transition-colors">
+                          {route.label}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
         </div>
 
-        {/* Copyright bar */}
-        <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
-          <p>&copy; {new Date().getFullYear()} AlgoViz — Algorithm Visualization Lab. Open-source educational tool.</p>
-          <p>Built with Next.js 14, TypeScript &amp; Tailwind CSS.</p>
+        {/* Status bar */}
+        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-text-muted">
+          <p>&copy; {new Date().getFullYear()} AlgoViz. Open source, built to be read.</p>
+          <p className="font-mono text-[11px]">step-engine: deterministic</p>
         </div>
       </div>
     </footer>
